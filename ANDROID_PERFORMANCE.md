@@ -1,0 +1,17 @@
+# ANDROID PERFORMANCE & OPTIMIZATION — TITAN: LAST PILOT
+
+## 1. Chiến Lược Tối Ưu Hóa Đã Áp Dụng Trong Mã Nguồn
+- **Zero-Allocation Render Loop (`TitanGLRenderer.kt`):**
+  - Không khởi tạo `FloatArray`, `Triple`, hay danh sách tạm trong `onDrawFrame()` và `drawArticulatedTitan()`; tái sử dụng mảng đệm `modelMatrix`, `mvpMatrix`, `normalMatrix`, `lightPosEye`, `tmpVec4`.
+  - Chủ động giải phóng VBO cũ bằng `glDeleteBuffers` khi rebuild hình học Mech và reset cache VBO trong `onSurfaceCreated()` khi hệ điều hành tái tạo OpenGL context.
+- **Distance Culling & Graphics Presets (`GameModels.kt` / `TitanGLRenderer.kt`):**
+  - `LOW`: Khoảng cách dựng vật thể 62m, tối đa 24 hạt VFX, chi tiết mức 1.
+  - `MEDIUM`: Khoảng cách dựng vật thể 82m, tối đa 60 hạt VFX, chi tiết mức 2.
+  - `HIGH`: Khoảng cách dựng vật thể 115m, tối đa 120 hạt VFX, chi tiết mức 3.
+- **Audio Pooling & Lifecycle (`ProceduralAudioEngine.kt`):**
+  - Tổng hợp sẵn tệp `.wav` vào `cacheDir/sfx_bank/` trên luồng `Dispatchers.IO` và phát qua `SoundPool(maxStreams = 8)` hỗ trợ stereo pan trái/phải, suy hao theo khoảng cách và khóa chống spam (`minGapMs` 90ms–500ms).
+  - Tạm dừng (`autoPause` / `onPause`) khi màn hình vào nền hoặc chuyển route để tránh hao pin/nhiệt.
+- **Hướng Màn Hình Động:** Hangar chạy Portrait giảm tải viewport 3D; chỉ mở viewport 3D toàn màn hình Landscape khi triển khai nhiệm vụ.
+
+## 2. Giới Hạn Đo Đạc Trong Môi Trường Sandbox
+- Môi trường build cloud hiện tại **không có ADB hoặc thiết bị/Emulator gắn trực tiếp**, nên chưa có số liệu FPS, nhiệt độ hay GPU frame time đo trực tiếp trên phần cứng Android thực tế. Cần chạy kiểm thử thực địa trên thiết bị thật qua bảng `showPerformanceOverlay` tích hợp sẵn trong HUD.

@@ -1,0 +1,11 @@
+config_version=5
+
+[application]
+config/name="TITAN: LAST PILOT"
+config/features=PackedStringArray("4.3", "Mobile")
+run/main_scene="res://scenes/WorldRoot.tscn"
+
+[rendering]
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.043, 0.059, 0.078, 1)

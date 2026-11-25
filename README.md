@@ -1,11 +1,23 @@
-<div align="center">
+# TITAN: LAST PILOT
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**TITAN: LAST PILOT** là trò chơi hành động phiêu lưu 3D khoa học viễn tưởng hậu tận thế dành cho Android, kết hợp hai chế độ chơi song hành trong cùng một thế giới thành phố đổ nát: **Human Mode** (sinh tồn, ẩn nấp, chui lối hẹp, thu thập tài nguyên) và **Titan Mode** (điều khiển cỗ máy chiến đấu khổng lồ với hệ thống hư hại 9 bộ phận và tùy biến mô-đun liên Mech).
 
-  <h1>Built with AI Studio</h2>
+## Điểm Nổi Bật Đã Triển Khai
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. **Dual Delivery Architecture:**
+   - **Bản dựng Android 3D thực thi trực tiếp:** Kotlin + Jetpack Compose + OpenGL ES 3.0 + Room Database (Offline 100%).
+   - **Bộ Kiến trúc & GDScript Godot 4:** Nằm tại `godot4_blueprint/` và các tài liệu thiết kế chi tiết ở thư mục gốc, đồng thời xem trực tiếp trong ứng dụng tại tab **NOVA/Docs**.
+2. **Bố Cục Màn Hình Linh Hoạt (Adaptive Orientation):**
+   - **Portrait (Dọc):** Hangar, Kho Titan, Sửa chữa & Ghép nối 3D, Chiến dịch, NOVA Codex, Cài đặt.
+   - **Landscape (Ngang):** Chiến đấu và thám hiểm 3D thời gian thực với hai cần điều khiển cảm ứng.
+3. **4+ Lớp Titan Độc Bản:** `TITAN VANGUARD`, `PHANTOM STRIDER`, `SIEGE ARTILLERY`, `IRON BERSERKER`, và `AEGIS GUARDIAN` mở khóa trong chiến dịch.
+4. **Hư Hại 9 Bộ Phận (Single Authoritative Damage State):** Đầu, Thân, Tay Trái/Phải, Chân Trái/Phải, Trang bị lưng, Vũ khí, Lõi năng lượng — ảnh hưởng trực tiếp tới tốc độ, nhảy/lướt, khóa vũ khí, độ chính xác và mô hình 3D.
+5. **Tùy Chọn Camera Trong Cài Đặt:** Chuyển đổi tức thời giữa **Third-Person**, **Cockpit HUD**, và **Top-Down Tactical**.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Tài Liệu Dự Án
 
-</div>
+- `GAME_DESIGN_DOCUMENT.md` — Thiết kế gameplay, 5 chương cốt truyện, 5 lớp Mech, kẻ địch và Boss.
+- `TECHNICAL_ARCHITECTURE.md` — Kiến trúc Android OpenGL ES 3.0 + Room & ánh xạ sang Godot 4.
+- `ASSET_CATALOG.md` & `ASSET_LICENSES.md` — Danh mục tài nguyên CC0 hợp pháp (Kenney, Quaternius, Poly Haven, ambientCG, Freesound).
+- `ART_DIRECTION.md` — Định hướng mỹ thuật Stylized 3D High-Detail.
+- `ANDROID_PERFORMANCE.md` — Ngân sách khung hình, LOD, Frustum Culling, Graphics Presets.

@@ -1,0 +1,14 @@
+# ASSET LICENSES — TITAN: LAST PILOT
+
+Tuân thủ quy tắc **License and Copyright Safety**:
+
+1. **SIL Open Font License 1.1 (OFL):**
+   - `Orbitron`, `Space Grotesk`, `JetBrains Mono` (Google Fonts, bundled locally in `app/src/main/res/font/`). Commercial use permitted.
+2. **Project-Original Procedural Geometry & Audio:**
+   - `ProceduralMeshBuilder.kt` & `ProceduralAudioEngine.kt` — authored specifically for TITAN: LAST PILOT.
+3. **External CC0 Targets for Godot 4 Pipeline:**
+   - Kenney Space Kit / City Kit (CC0 1.0 Universal, no attribution legally required, credited in `ASSET_CATALOG.md`).
+   - Quaternius Modular Sci-Fi / Mech Packs (CC0 1.0 Universal).
+   - Poly Haven & ambientCG PBR Textures (CC0 1.0 Universal).
+   - Freesound CC0-only audio clips (verify individual clip license before bundling).
+4. **Prohibited Assets Policy:** Không sử dụng asset bóc tách (ripped), asset thương mại chưa cấp phép hoặc asset không rõ nguồn gốc.

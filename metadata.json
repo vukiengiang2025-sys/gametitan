@@ -1,0 +1,6 @@
+{
+  "name": "Titan Last Pilot",
+  "description": "Offline stylized 3D mecha action-adventure Android game with dual Human and Titan modes, modular mech damage and customization, NOVA companion, Room persistence, and Godot 4 architecture blueprints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

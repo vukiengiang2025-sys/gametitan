@@ -1,0 +1,768 @@
+# **TITAN: LAST PILOT — AAA Realistic Sci-Fi Asset Pipeline**
+
+
+
+Định hướng đã chốt: AAA Realistic Sci-Fi
+
+Ngân sách: 100% miễn phí CC0
+
+
+
+Tôi đề xuất xây dựng TITAN theo phong cách **military science fiction chân thực, công nghiệp nặng, công nghệ ngoài hành tinh và chiến trường hậu tận thế**.
+
+Mục tiêu không phải là làm game có thật nhiều mô hình 3D. Mục tiêu là khiến người chơi tin rằng họ đang điều khiển một cỗ máy chiến tranh khổng lồ trong một thế giới 3D có chiều sâu.
+
+[Book Updates | Stay Informed Always — Planet Warz 5000](https://images.openai.com/static-rsc-4/TEWDtFpVgyMJHqHpNTpfgs3THPshN1gVjeRqdY_t8SEWjpbYKTktf3klEiZG-wNJlM-GpVSncLWuEjiWCa6TlEut16IgktIF0jkQ8gvJ86mOxOdfhlIK_wHhEK60wrIfa6NSatOLLt8XW7evPO_B9j0l5-broXjKAM14iXelt-s?purpose=inline)
+
+[Animation for beginners in 2025: Mastering Essential Skills & Embracing AI Tools for Future Success](https://images.openai.com/static-rsc-4/eD4TVXwLxWEXuBn2UZ73YKewpOFasAbWYxon53v5_KhAIO4cSCg4nFeqj_OF0mDOkhRHKSPhSovMd7usL5k2bCk6-k5suMpo2DrkbvItEokK3buGtdoKwk9sM4saSPslHyYUs4cmAK3ReCqvORGp597DY3i6v9LftSJvHFKciFo?purpose=inline)
+
+[Into the Breach Game Customer Remake | Recreate a Playable Game Prototype with AI | SEELE AI](https://images.openai.com/static-rsc-4/MXIsGe-yLZWXRvKZQaYKS1fzZkADuiGxbdXApe8XmRAee1mY9yQydHhSbeIQv_PZIkHoGDtWm5u8bJhhHbwLlmwrhtp4c-d7P0YfGH8_dEFfwRpZ8JfZnEdHeHBMrxZGG9I3EMqBrtK8DxygrxKFPLVbIIW5G_1NyZ68sC6V7Zw?purpose=inline)
+
+18
+
+## **1. Chiến lược tổng thể**
+
+Tôi đề xuất chia công việc thành 4 tầng độc lập:
+
+**ASSET LIBRARY**
+
+Mô hình 3D · Texture · Animation · Audio · VFX
+
+**BLENDER PIPELINE**
+
+Kiểm tra · Chỉnh sửa · Tối ưu · Xuất GLB
+
+**FILAMENT RENDERER**
+
+PBR · HDR · Shadows · Animation · Lighting
+
+**TITAN GAMEPLAY**
+
+Human Mode · Titan Mode · Combat · Damage · Boss
+
+**Nguyên tắc quan trọng:** Tài nguyên đồ họa phải được tách khỏi logic gameplay. Sau này thay một mô hình Titan không được làm hỏng hệ thống chiến đấu, Room Database hoặc AI.
+
+## **2. Danh mục tài nguyên 3D cần xây dựng**
+
+Tôi đề xuất chia thành các gói theo thứ tự ưu tiên.
+
+| Gói                 | Số lượng mục tiêu | Ưu tiên |
+| ------------------- | ----------------- | ------- |
+| Titan               | 5                 | P0      |
+| Human               | 2–3               | P0      |
+| Enemy               | 5 loại            | P0      |
+| Boss                | 1 hoàn chỉnh      | P0      |
+| Hangar              | 1 môi trường      | P0      |
+| Battlefield         | 1 môi trường      | P0      |
+| Vũ khí              | 10–15             | P1      |
+| Environment props   | 30–50             | P1      |
+| Boss bổ sung        | 2                 | P2      |
+| Battlefield bổ sung | 4                 | P2      |
+| VFX                 | 15–20             | P1      |
+| Animation           | 20–30 clip        | P1      |
+
+Đây là quy mô mục tiêu của thư viện tài nguyên, không phải số lượng phải tải ngay vào APK.
+
+### **P0 – Những mô hình phải làm đẹp trước**
+
+[Black Mecha Robot  - 2025-07-01 08:09:09 | Tensor.Art | Tensor.Art](https://images.openai.com/static-rsc-4/AjYgjdVN6T5oYQ6AitWE2s2Q1PeoDf-lwVnN7U6glEmZItkRimcN3mqOXm17fe6Wq268RJC7AUA7yTDyRmZA20lTvbl2KwrY-WYCDqpwENRIJKbye5eymiJAW9QyKxhyKvWv4LsVjOuhVlPcGaB5BC3XDVNI13_nbZRnxDyhm4c?purpose=inline)
+
+**VANGUARD – Heavy Assault**
+
+Titan đại diện của game. Giáp dày, súng trường năng lượng, vai lớn, động cơ phản lực sau lưng.
+
+[Pin en Robots](https://images.openai.com/static-rsc-4/kGxNCjLRNiQ7KtjiPBZlcnWVDuzWO7Wuv8BIA83mWdyamzcGZW0a9JgfmztILre6yB5U0HkkZPMoPWLE2RJaPvLIHG5OI-gZpCEBJo8N0tcAvkAlRj3omJAPBIb1BVABfPWNIDRwpa6y282_VISpXfzCyWuIeiZQDPCG1EQbi2c?purpose=inline)
+
+**PHANTOM – Stealth**
+
+Giáp mảnh, thiết kế khí động học, vật liệu tối, ánh sáng xanh.
+
+[ウォーロボット（war robots）みたいなロボットゲームおすすめ5選 | GAME UX News -ゲーム イズ ライフ-](https://images.openai.com/static-rsc-4/rQOwQ1tWn7bBRbAkWrMVppG3AhOJ77DYKpL8NLjBIB5MfCN5Y0F9o26Vt71wAV7f-hVYepEYYFikE-Aqnrt4anq-_0IqrwPw0PU9OZXdIpz4kYmd2DZ4iQftp_8Eroi-ew8qpuRVeRsZwW8v_yGx9JNkPwqzkdRmweol2ET_EWA?purpose=inline)
+
+**ARTILLERY – Heavy Support**
+
+Pháo vai lớn, chân chịu lực, hệ thống ngắm bắn.
+
+[A huge intimidating brawler robot with oversized scary fists - SeaArt AI](https://images.openai.com/static-rsc-4/eESmeR_HFoqS7j_7WI5cmuFIiVNk1oALR02njqtvnmQamvMY3o0DJkIvbz2zvuACTSQwh1emQyk08upqCttHlMeZFGg0HkiAVPuJ0XXmP6FC2p_-k4l_goTB4jbEzBc6n-H18TKMdW_Mk8OhpbY9ETXbWY7ZoPLEL_1lAFHOTWc?purpose=inline)
+
+**BERSERKER – Close Combat**
+
+Tay giáp lớn, lưỡi kiếm năng lượng, vết hư hại rõ.
+
+[DISENDYA — A RedStar Foundry Game](https://images.openai.com/static-rsc-4/P3rkQjGrflvSKdVVu5FfGn90z7EaApBmdfMRfxfY8HIbu7xy1wubkUFGzNGk3ogWoHaPNYvYHeisZGKjPxxQfgJf2OnIVoIGROph9SxcB_G6p3XjvQN920x-ntGf-nlgUURNvAK8K3V2OypcQgxTriljuK-OqW-_-tjxZiq3RMs?purpose=inline)
+
+**GUARDIAN – Defense**
+
+Khiên năng lượng, giáp bảo vệ, lõi phát sáng.
+
+Lưu ý: Những hình ảnh trên là định hướng nghệ thuật tham khảo, không phải mô hình 3D đã có giấy phép CC0.
+
+## **3. Nguồn tài nguyên CC0 được phép sử dụng**
+
+Vì bạn yêu cầu 100% CC0, tôi sẽ đặt tiêu chuẩn giấy phép rất nghiêm ngặt: miễn phí thôi chưa đủ, phải xác nhận đúng CC0 1.0 hoặc giấy phép tương đương được bạn chấp thuận.
+
+[Models: Industrial • Poly Haven](https://images.openai.com/static-rsc-4/3dccdZDHR_FUXmtfK5mnnq4K1NrCDrnUbzSK5BB22y9trZ4_yhKkJE15ztuaG7-dk78Swi7PIlD_fAw7xIobRfnPrgHcCD6RMb1zfLBu_fyLK4i0dVbgJ3YiTP7SSG3-DpYYGuMe0Xo8ms3s0VfNCknSf23L1ZHlNpaGOhTZHCY?purpose=inline)
+
+[**Poly Haven**](https://polyhaven.com/?utm_source=chatgpt.com)
+
+CC0 xác nhận
+
+- Mô hình 3D chất lượng cao.
+- HDRI chiếu sáng môi trường.
+- Texture PBR.
+- Có thể sử dụng thương mại và phân phối trong game.
+
+[image](https://www.google.com/s2/favicons?domain=https://polyhaven.com\&sz=32)
+
+Poly Haven+1
+
+[Concrete 042 D | ambientCG](https://images.openai.com/static-rsc-4/ZAxeTuOs04nCiwEb4yDeufHiZUsp09Jos9ycIMGLPa3MqiDyzgtaKoNkj2tMVBFWUbTlgSn5wF8iVqKWLDW859AYeHJzWA65w5BRksdPWTeDTyclw3GUTzHr92kOqCReLyXbDdzAo9_ubMJFA5CEGDPvWFA9GACVCrqwVb2P2r0?purpose=inline)
+
+[**ambientCG**](https://ambientcg.com/?utm_source=chatgpt.com)
+
+CC0 xác nhận
+
+- Kim loại, thép, gỉ sét.
+- Bê tông, đá, đất.
+- Normal, Roughness, Metallic, Ambient Occlusion.
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.ambientcg.com\&sz=32)
+
+ambientCG Docs+1
+
+[PBR Showcase | Nop Jiarathanakul](https://images.openai.com/static-rsc-4/MbOLYq-6vilSfcB_O2rlCBCdGBvwCnBKcqBV6sehaGCdXboZtF8QsI8fpz61q6gmGBR0p0ONPlW4ec1VnqLzMhoHXPs0d9owrMy3Vdp-lU704isiei31D_2fPcsEz7n6TPxXT7RyQVqSoSoK2FyOIVjfbRLRxUpfirFfzNXbcDE?purpose=inline)
+
+[**Filament official repository**](https://github.com/google/filament?utm_source=chatgpt.com)
+
+Apache 2.0 engine
+
+- Engine dựng hình.
+- GLB/glTF loader.
+- Có một số texture và environment map CC0 trong thư viện mẫu.
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+[Learning to create High Poly Mech in Blender 3D｜alex](https://images.openai.com/static-rsc-4/pSaOU4hDgi8-a6lACwO1v9vFojyEjgWJNQzApN3iJA6ETPUp6jDN-o-AL-lC7-cnOR4pUpkA2Sj8s6yIRpnUgpBA5OM_YI4FPyAP0P2XeIDU1ibvIc2WeV5Vb5wWghXlB14uqZCEJWKD5BhOQ2fdmqiiJIeMtcg5bcqHG_54pEY?purpose=inline)
+
+[**Blender**](https://www.blender.org/?utm_source=chatgpt.com)
+
+Công cụ miễn phí
+
+- Tạo và chỉnh sửa mô hình.
+- Tạo UV, vật liệu, rig và animation.
+- Xuất GLB.
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.blender.org\&sz=32)
+
+Blender 5.2 LTS Manual
+
+**Một lưu ý rất quan trọng:** Quaternius hiện có cả gói CC0 lẫn giấy phép riêng QAL. QAL cho phép sử dụng trong game thương mại nhưng không cho phân phối lại asset dưới dạng asset độc lập. Vì bạn đặt điều kiện CC0 tuyệt đối, tôi sẽ không đưa các gói QAL vào thư viện mặc định.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://quaternius.com\&sz=32)
+
+Free Game Assets+1
+
+
+
+Ngoài ra, mô hình Mech quân sự cực kỳ chi tiết theo phong cách AAA không nhiều trong thư viện CC0. Ta nên dùng tài nguyên CC0 làm nền tảng, sau đó thiết kế và biến đổi thành Titan độc quyền bằng Blender. Không nên giả định rằng cứ tải được một robot miễn phí là có thể dùng ngay.
+
+## **4. Quy trình kỹ thuật cụ thể**
+
+### **Giai đoạn A – Thu thập và kiểm soát tài nguyên**
+
+Tạo thư mục nguồn độc lập, không đưa file tải trực tiếp vào APK.
+
+```
+TITAN_ASSET_FACTORY/
+├── 00_LICENSES/
+│   ├── asset_manifest.json
+│   └── license_evidence/
+├── 01_RAW_DOWNLOADS/
+│   ├── models/
+│   ├── textures/
+│   ├── hdris/
+│   └── audio/
+├── 02_BLENDER_SOURCE/
+│   ├── titans/
+│   ├── humans/
+│   ├── enemies/
+│   └── environments/
+├── 03_PROCESSED/
+│   ├── glb/
+│   ├── textures/
+│   └── animations/
+├── 04_OPTIMIZED/
+│   ├── low/
+│   ├── medium/
+│   └── high/
+├── 05_GAME_INTEGRATION/
+└── 06_QA/
+```
+
+Mỗi tài nguyên cần có thông tin:
+
+| Trường          | Ví dụ              |
+| --------------- | ------------------ |
+| asset_id        | TITAN_VANGUARD_001 |
+| source          | Poly Haven         |
+| license         | CC0 1.0            |
+| original_author | Tác giả nguồn      |
+| source_url      | Trang tài nguyên   |
+| format          | GLB                |
+| sha256          | Hash file          |
+| optimized       | true/false         |
+
+Không tải tài nguyên chỉ dựa trên hình preview. Phải kiểm tra file gốc, giấy phép, texture và cấu trúc mesh.
+
+### **Giai đoạn B – Xây dựng Titan trong Blender**
+
+[Pragmata Sector Guard - Fully Rigged 3D Model by gemreer](https://images.openai.com/static-rsc-4/kbX3VqnB47kyrO6_QpqZac5n8Z9VMlcUA_c4cWjjHLrYrGqrczE1554_WgjuF84Uf8n_MIBQPX97CWqgrbbRRSH12SFnRvm-ln1shsRHAWUWQJC2-pdZ9FTl7tWv3UAIxD0EkB-tDWeLVE9_eX9vGRvTy8K74Fewti86lqg4mcc?purpose=inline)
+
+[MILITARY ROBOT Z-800 Auto-Rig Pro Rigged For Mixamo, Unreal Engine, Unity - Superhive (formerly Blender Market)](https://images.openai.com/static-rsc-4/uy6Vci295CjkB1x_ZK0J-r8qoCoPBqbsQoVFeVTmiVIUVDXHDW9l-xjFTZHOHPs8giTCbauLpk92Zt3QVmHvibt7ZINJSGoHkiOlZHsYT96nrMVGPpGHEwIkiJir--xOLxUDfR8JTIu6innh2V59r2wkXsBJ6mQLGmUi0EEXZQc?purpose=inline)
+
+[Spiderbot Substance Texture & Lookdev - Finished Projects - Blender Artists Community](https://images.openai.com/static-rsc-4/FW4xF8MH9U_GcTscprKAyYvZae7Y2T1xUiI1NdN1wNAUE7ehOxWKgghLrf7QVdiCEmVa1yp6KaMCKyJ9jicNPY7cSmc3OaVEG1iIMvpS-yr5mE0amqy8S-x-QcSCMk4zQUqURn3eT6LSqfLJbwYfWUBABflX1T7oucXA4Iz6WkA?purpose=inline)
+
+13
+
+Mỗi Titan cần một cấu trúc node thống nhất, chẳng hạn:
+
+```
+VANGUARD_ROOT
+├── BODY
+│   ├── Core
+│   ├── Chest
+│   ├── Back
+│   ├── Head
+│   ├── Arm_Left
+│   ├── Arm_Right
+│   ├── Leg_Left
+│   └── Leg_Right
+├── WEAPONS
+├── ARMOR
+├── EMISSIVE
+├── DAMAGE_ATTACHMENTS
+└── RIG
+```
+
+Cấu trúc này phải được ánh xạ với hệ thống hư hại 9 bộ phận đang có trong game.
+
+Ví dụ:
+
+- Mất cánh tay trái: model ẩn hoặc thay mesh bộ phận.
+- Phá hủy chân phải: animation chuyển sang trạng thái tập tễnh.
+- Lõi bị hư hại: emissive chuyển đỏ, xuất hiện khói.
+- Phá hủy vũ khí: không còn khả năng sử dụng vũ khí tương ứng.
+
+Không nhất thiết phải tách mỗi bộ phận thành một tệp GLB. Có thể đóng gói chung một mô hình với các node riêng biệt để dễ quản lý.
+
+### **Giai đoạn C – Chuẩn hóa GLB**
+
+Blender hỗ trợ xuất glTF 2.0 với mesh, vật liệu, texture, camera và animation.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.blender.org\&sz=32)
+
+Blender 5.2 LTS Manual
+
+
+
+Quy tắc đề xuất:
+
+| Thành phần         | Quy chuẩn ban đầu    |
+| ------------------ | -------------------- |
+| Định dạng          | GLB                  |
+| Texture Titan      | 1K–2K                |
+| Texture môi trường | 512–2K               |
+| Normal Map         | Có                   |
+| Roughness          | Có                   |
+| Metallic           | Có khi cần           |
+| Emissive           | Cho lõi và vũ khí    |
+| Animation          | GLTF animation clips |
+| LOD                | 3 cấp                |
+| Collision          | Mesh đơn giản riêng  |
+
+Đây là giới hạn sản xuất ban đầu, không phải giới hạn cứng của engine.
+
+### **Giai đoạn D – Tích hợp Filament**
+
+Tôi chọn Filament làm ứng viên renderer chính, nhưng chỉ thay thế sau khi có prototype thành công.
+
+Filament cung cấp `filament-android`, `gltfio-android` và `filament-utils-android`; engine hỗ trợ OpenGL ES 3.0 trên Android và đọc glTF 2.0.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+Kiến trúc mới:
+
+```
+TITAN ANDROID
+│
+├── Jetpack Compose
+│   ├── Hangar UI
+│   ├── HUD
+│   └── Touch Controls
+│
+├── GAME SYSTEMS
+│   ├── GameSimulation
+│   ├── CombatSystem
+│   ├── EnemyAI
+│   ├── BossAI
+│   └── DamageSystem
+│
+├── RENDERING ABSTRACTION
+│   ├── GameRenderer
+│   └── FilamentRenderer
+│
+├── ASSET MANAGER
+│   ├── GLB Loader
+│   ├── Material Manager
+│   ├── Animation Manager
+│   └── LOD Manager
+│
+└── ROOM DATABASE
+```
+
+Đặc biệt, không để GameSimulation phụ thuộc trực tiếp vào Filament Entity. Gameplay chỉ gửi các lệnh như `setDamageState`, `setAnimation`, `setTransform`, còn renderer tự xử lý hiển thị.
+
+## **5. Tối ưu cho điện thoại Android**
+
+Tôi không muốn game đẹp trên màn hình giả lập nhưng nóng máy và tụt FPS trên điện thoại thật.
+
+Đề xuất ba preset:
+
+| Thông số      | Low          | Medium   | High         |
+| ------------- | ------------ | -------- | ------------ |
+| Texture Titan | 512          | 1K       | 2K           |
+| Shadow        | Tắt/đơn giản | 1024     | 2048         |
+| Effects       | 24           | 60       | 120          |
+| LOD           | Xa hơn       | Cân bằng | Chi tiết hơn |
+| Render scale  | 0.7–0.8      | 0.85–0.9 | 1.0          |
+
+Các con số trên là preset khởi đầu để đo và điều chỉnh, không phải benchmark đã đạt.
+
+**Ba nguyên tắc tối ưu:**
+
+1. Không tải toàn bộ 5 Titan, 5 enemy và 3 boss cùng lúc.
+2. Dùng texture nén GPU phù hợp thiết bị; tránh giữ quá nhiều ảnh PNG độ phân giải lớn trong RAM.
+3. Hangar có thể dùng ánh sáng đẹp hơn, còn chiến trường phải ưu tiên FPS, culling và giới hạn hiệu ứng.
+
+## **6. Kế hoạch triển khai theo 5 giai đoạn**
+
+Tôi không khuyên làm tất cả cùng lúc. Hãy dùng phương pháp Vertical Slice: hoàn thiện một phần game thật đẹp trước, sau đó nhân rộng.
+
+1. **Giai đoạn 1 – Visual Foundation**
+
+   Ưu tiên cao nhất
+   - Tích hợp Filament vào Android.
+   - Tạo một màn hình kiểm tra GLB.
+   - Tải 3–5 texture PBR CC0.
+   - Tạo Hangar với HDRI và ánh sáng.
+   - Hiển thị một Titan 3D thực sự.
+
+   *Điều kiện hoàn thành:* Titan xoay 360°, vật liệu kim loại có phản xạ ánh sáng, không còn là hình khối OpenGL đơn giản.
+2. **Giai đoạn 2 – First Playable 3D**
+   - Hoàn thiện VANGUARD.
+   - Human Character.
+   - Một enemy.
+   - Một battlefield.
+   - Animation đi, chạy, bắn, tấn công.
+   - Camera Third-person và Cockpit.
+
+   *Điều kiện hoàn thành:* Chơi được nhiệm vụ đầu tiên với mô hình 3D thật.
+3. **Giai đoạn 3 – Combat Visuals**
+   - Hệ thống 9 bộ phận hư hại.
+   - Tia laser và đạn.
+   - Cháy nổ, khói, tia lửa.
+   - Boss XENON COLOSSUS.
+   - Hiệu ứng biến hình Human → Titan.
+
+   *Điều kiện hoàn thành:* Chiến đấu có phản hồi hình ảnh rõ ràng.
+4. **Giai đoạn 4 – Content Expansion**
+   - Bổ sung 4 Titan.
+   - Các lớp enemy.
+   - Thêm môi trường và vũ khí.
+   - Mở rộng chiến trường.
+   - Hoàn thiện Hangar và hệ thống sửa chữa.
+
+   *Điều kiện hoàn thành:* Những nội dung khác nhau có phong cách đồ họa đồng nhất.
+5. **Giai đoạn 5 – Mobile Graphics QA**
+   - Kiểm tra FPS.
+   - Kiểm tra bộ nhớ GPU.
+   - Kiểm tra nhiệt độ.
+   - Kiểm tra chuyển cảnh.
+   - Kiểm tra mất context OpenGL.
+   - Build APK và kiểm tra trên Redmi 15 5G.
+
+   *Điều kiện hoàn thành:* Có số liệu thực tế, không chỉ kết quả kiểm thử JVM.
+
+## **7. Master Prompt giao Google AI Studio thực hiện**
+
+Đây là prompt tôi đề xuất sử dụng. Nó yêu cầu AI không chỉ viết kế hoạch mà phải tìm nguồn, tải tài nguyên khi có khả năng, xử lý và tích hợp vào dự án hiện tại.
+
+# TITAN: LAST PILOT — CC0 AAA REALISTIC SCI-FI ASSET FACTORY
+
+ROLE:\
+Act as a senior AAA Technical Artist, Blender Pipeline Engineer, Android Graphics Architect and Real-Time Rendering Specialist.
+
+PROJECT:\
+TITAN: LAST PILOT
+
+ART DIRECTION:\
+AAA Realistic Sci-Fi / Military Industrial / Alien Technology / Post-apocalyptic Battlefield.
+
+ASSET BUDGET:\
+100% FREE CC0 ASSETS ONLY.
+
+No paid assets. No subscriptions. No restricted redistribution licenses. No assets with uncertain licensing.
+
+PRIMARY OBJECTIVE:
+
+Upgrade the existing Android game from primitive procedural OpenGL visuals to a cohesive, realistic 3D mech action game using genuine 3D models, PBR materials, animations, environments and visual effects.
+
+Do not restart the project.
+
+Preserve:
+
+- Kotlin.
+- Jetpack Compose.
+- Room Database.
+- GameSimulation.
+- Human Mode.
+- Titan Mode.
+- Enemy AI.
+- Boss AI.
+- Nine-part Titan damage system.
+- Existing save data.
+- Touch controls.
+
+Inspect the entire existing repository.
+
+Identify:
+
+- Existing renderer.
+- Existing GL object generation.
+- Existing asset directories.
+- Existing model formats.
+- Existing material system.
+- Existing animation system.
+- Existing camera architecture.
+- Existing gameplay-to-renderer communication.
+
+Determine whether Google AI Studio has actual internet access, file download capabilities, Blender availability and sufficient build permissions.
+
+Do not pretend that external files have been downloaded if they are unavailable.
+
+Produce an asset migration plan before modifying existing rendering code.
+
+Use these primary sources:
+
+1. [https://polyhaven.com/](https://polyhaven.com/)
+2. [https://ambientcg.com/](https://ambientcg.com/)
+3. [https://github.com/google/filament](https://github.com/google/filament)
+4. Other independently verified CC0 1.0 libraries when useful.
+
+Prioritize:
+
+- Photorealistic industrial environments.
+- Metallic surfaces.
+- Scratched titanium.
+- Rusted steel.
+- Concrete.
+- Asphalt.
+- Sci-fi industrial props.
+- Rocks and terrain.
+- HDRI lighting.
+- PBR textures.
+- Suitable 3D models.
+
+IMPORTANT LICENSE RULE:
+
+The asset itself must explicitly have CC0 1.0 or an equivalent public-domain dedication.
+
+A free commercial-use license is NOT automatically CC0.
+
+Do not automatically accept:
+
+- Quaternius QAL.
+- Mixamo proprietary/free-service licensing.
+- Sketchfab assets without explicit CC0.
+- Noncommercial assets.
+- Attribution-restricted assets.
+- Assets with unknown authors or licenses.
+
+For every asset create an entry containing:
+
+asset_id\
+asset_name\
+author\
+source_url\
+download_url\
+license\
+license_evidence_url\
+original_format\
+file_size\
+sha256\
+attribution_required\
+commercial_use\
+redistribution_allowed\
+integration_status
+
+If a suitable realistic mech model is not available under CC0, report the shortage.
+
+Do not silently substitute a low-quality model.
+
+Create this asset structure:
+
+game_assets/\
+raw/\
+processed/\
+optimized/\
+manifests/\
+licenses/
+
+mechs/\
+vanguard/\
+phantom/\
+artillery/\
+berserker/\
+guardian/
+
+humans/\
+enemies/\
+bosses/\
+weapons/\
+environments/\
+hangar/\
+battlefield_01/\
+materials/\
+textures/\
+animations/\
+vfx/\
+audio/
+
+Separate original downloaded files from processed files.
+
+Never overwrite original source assets.
+
+Create ASSET_MANIFEST.json and LICENSE_MANIFEST.md.
+
+Use Blender to prepare models.
+
+Standardize:
+
+- Scale.
+- Orientation.
+- Origin.
+- Naming.
+- Mesh structure.
+- UV mapping.
+- Material slots.
+- PBR textures.
+- Skeletons.
+- Animation clips.
+- Collision geometry.
+- LOD levels.
+
+Export GLB/glTF 2.0.
+
+Every processed model must pass an automated validation stage.
+
+Check:
+
+- File opens successfully.
+- Mesh exists.
+- Materials are assigned.
+- Textures are available.
+- Normals are valid.
+- Animation data is valid.
+- Model scale is correct.
+- Node names are preserved.
+
+Do not create empty placeholder GLB files.
+
+Evaluate and integrate Google Filament.
+
+Official repository:\
+[https://github.com/google/filament](https://github.com/google/filament)
+
+Use the official Android artifacts:
+
+- filament-android
+- gltfio-android
+- filament-utils-android
+
+Use one compatible and explicitly pinned Filament version across dependencies.
+
+Use the official glTF loader.
+
+Implement:
+
+- GLB loading.
+- PBR materials.
+- Image-based lighting.
+- HDR environment.
+- Shadows.
+- Camera.
+- Skeletal animation.
+- Model transforms.
+- Resource cleanup.
+- Lifecycle management.
+
+Prefer OpenGL ES 3.0 compatibility for the initial Android release.
+
+Do not introduce a second unnecessary rendering pipeline.
+
+Build a small Filament prototype before replacing TitanGLRenderer.
+
+If the prototype fails, stop and diagnose rather than breaking the existing game.
+
+Complete only the following first:
+
+1. One detailed VANGUARD Titan.
+2. One Human character.
+3. One enemy.
+4. One XENON boss prototype.
+5. One realistic Hangar.
+6. One realistic battlefield.
+7. PBR materials.
+8. Three working animation categories:
+   - Locomotion.
+   - Combat.
+   - Damage.
+9. Third-person camera.
+10. Cockpit camera.
+
+All models must render inside the actual Android game.
+
+A model visible only in Blender or a separate viewer does not count as integrated.
+
+Map actual 3D model nodes to the existing nine-part damage system.
+
+When a part is damaged:
+
+- Show actual damage visually.
+- Change material or mesh where appropriate.
+- Add sparks, smoke or fire.
+- Preserve other parts.
+- Apply existing gameplay penalties.
+- Persist damage states correctly where required.
+
+Do not replace the current gameplay damage logic.
+
+Create three presets:
+
+LOW\
+MEDIUM\
+HIGH
+
+Implement:
+
+- Texture quality scaling.
+- LOD.
+- Frustum culling.
+- Efficient shadows.
+- Particle limits.
+- GPU-friendly materials.
+- Asynchronous loading.
+- Memory-aware asset management.
+
+Do not load all Titan models and battlefield assets simultaneously.
+
+Do not claim FPS or thermal performance without device measurements.
+
+Create a graphics test scene.
+
+Test:
+
+- GLB loading.
+- Model visibility.
+- Texture loading.
+- PBR response.
+- HDR lighting.
+- Shadow quality.
+- Animation.
+- Camera transitions.
+- Destruction states.
+- Context recreation.
+- Resource disposal.
+
+Capture screenshots from the actual Android application.
+
+Record failures and fix them.
+
+Deliver:
+
+1. CC0 asset catalog.
+2. License verification report.
+3. Original downloaded assets.
+4. Blender project files.
+5. Optimized GLB models.
+6. Asset manifest.
+7. Filament integration.
+8. Updated renderer.
+9. Updated Titan models.
+10. Updated Hangar and battlefield.
+11. Visual QA screenshots.
+12. Debug APK.
+13. Remaining limitations.
+
+WORKING RULES:
+
+- Work incrementally.
+- Preserve existing gameplay.
+- Preserve Room database compatibility.
+- Never fabricate downloaded assets.
+- Never fabricate license verification.
+- Never claim an untested model is integrated.
+- Never replace real 3D models with primitive geometry and report completion.
+- Keep a working build after each major phase.
+- Report blockers honestly.
+
+FINAL ACCEPTANCE CRITERIA:
+
+The first playable mission must visibly demonstrate genuine 3D assets, PBR materials, real lighting, animated characters, a detailed Titan, a functional environment and actual combat effects.
+
+The result must look like a cohesive realistic sci-fi mech game rather than a primitive OpenGL prototype.
+
+## **8. Lưu ý riêng về quy trình làm việc**
+
+Với máy Linux Mint 4 GB RAM của bạn, tôi khuyên không xử lý hàng chục mô hình Blender độ phân giải cao cùng lúc. Chỉ xử lý từng mô hình, texture 1K–2K trước, và để môi trường AI Studio thực hiện phần build nếu có đủ tài nguyên.&#x20;
+
+Tôi cũng khuyên không tải nguyên một bộ tài nguyên vài GB rồi mới bắt đầu tích hợp. Hãy tải một mô hình, kiểm tra giấy phép, xử lý, đưa vào game, build APK rồi mới tiếp tục.
+
+## **9. Tiêu chuẩn nghiệm thu hình ảnh đầu tiên**
+
+## **TITAN Visual Milestone 01**
+
+[The Balance Keeper | Story.com](https://images.openai.com/static-rsc-4/sx-4JoUqayL3-svtCZuexQURzf3vCUYNXbY0itI7j4T2akXxAPoBoEOednyO5x1pHovArKhB-SZYv2LSWcjLF-Y8pPMplN5hS8yEX4ebmflXIkiDRCDri1ITeXNfMvrrqOyf94q715lpRGVfRHvdBJRs3fpfv1IBxZvJtbghoLc?purpose=inline)
+
+[story.com](https://www.story.com/ai-stories/ai-fantasy-stories/the-balance-keeper-2?utm_source=chatgpt.com)
+
+**Một cảnh Hangar hoàn chỉnh phải đạt:**
+
+- Titan có hình dáng cơ khí chi tiết, không phải khối hộp.
+- Kim loại phản xạ ánh sáng đúng vật liệu.
+- Có vết xước và dấu hiệu hao mòn.
+- Ánh sáng có chiều sâu.
+- Bóng đổ hợp lý.
+- Có thể xoay camera quanh Titan.
+- Có animation Idle.
+- Chạy trực tiếp trên Android.
+- Không làm mất các hệ thống gameplay hiện tại.
+
+  Hình trên là concept tham chiếu cho tiêu chuẩn nghệ thuật, không phải ảnh chụp build hiện tại.
+
+**Tôi muốn bạn đạt Milestone 01 trước khi mở rộng toàn bộ 5 Titan.** Nếu một Titan được dựng đẹp, vật liệu đúng, animation mượt và chạy tốt trên điện thoại, chúng ta đã có một nền móng đồ họa thực sự.
+
+Các tài liệu kỹ thuật chính thức để AI tham khảo:
+
+- [Filament Documentation](https://google.github.io/filament/?utm_source=chatgpt.com)
+- [Poly Haven CC0 License](https://polyhaven.com/license?utm_source=chatgpt.com)
+- [ambientCG CC0 License](https://docs.ambientcg.com/license/?utm_source=chatgpt.com)
+- [Blender glTF Export Documentation](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html?utm_source=chatgpt.com)
+
+**Quan điểm của tôi:** TITAN nên có ít mô hình nhưng thật đẹp, thật sống động, thay vì hàng chục robot khác nhau nhưng tất cả đều trông như những khối hình học đơn giản.

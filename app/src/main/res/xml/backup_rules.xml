@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="titan_last_pilot.db" />
+    <include domain="database" path="titan_last_pilot.db-wal" />
+    <include domain="database" path="titan_last_pilot.db-shm" />
+    <exclude domain="file" path="diagnostics/" />
+</full-backup-content>

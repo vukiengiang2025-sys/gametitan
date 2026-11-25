@@ -1,0 +1,327 @@
+{
+  "project": "TITAN: LAST PILOT",
+  "generated_utc": "2026-11-25T17:32:10.625620+00:00",
+  "strict_license_policy": "CC0 1.0 Universal ONLY for all downloaded external art/3D/HDRI/texture assets",
+  "rejected_sources": [
+    "Quaternius (Rejected: Quaternius Attribution License / non-CC0 on newer packs)",
+    "Mixamo (Rejected: Adobe Terms of Use, not CC0 1.0)",
+    "Non-CC0 Sketchfab (Rejected: CC-BY / Standard / Editorial)"
+  ],
+  "shortage_gaps": [
+    {
+      "category": "mechs/vanguard, mechs/phantom, mechs/artillery, mechs/berserker, mechs/guardian",
+      "status": "NO_VERIFIED_CC0_AAA_RIGGED_MECH_AVAILABLE",
+      "fallback": "Preserved modular TitanGLRenderer ProceduralMeshBuilder + provided VANGUARD_ROOT Blender rigging spec."
+    },
+    {
+      "category": "humans/pilot_character",
+      "status": "NO_VERIFIED_CC0_RIGGED_SCIFI_SOLDIER_AVAILABLE",
+      "fallback": "Preserved Human Mode articulated mesh in ProceduralMeshBuilder."
+    },
+    {
+      "category": "enemies, bosses/xenon",
+      "status": "NO_VERIFIED_CC0_ALIEN_BOSS_OR_COMBAT_BOT_AVAILABLE",
+      "fallback": "Preserved 4-tier Enemy & Boss XENON meshes + phase/hit-flash shaders."
+    }
+  ],
+  "assets": [
+    {
+      "id": "ammo_box",
+      "title": "Military Ammo Box",
+      "category": "prop",
+      "target_role": "prop_ammo_supply",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/ammo_box",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ammo_box/ammo_box_1k.gltf",
+      "author": "DanKit",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/props/ammo_box/ammo_box_1k.gltf",
+      "processed_glb_path": "game_assets/processed/props/ammo_box_1k.glb",
+      "apk_asset_path": "models/ammo_box_1k.glb",
+      "validation": {
+        "valid": true,
+        "glb_version": 2,
+        "file_bytes": 1469152,
+        "sha256": "ee8ca2bfefb1aafc2272076d77f4074c8229012474f5dacaf3523dfa25187874",
+        "mesh_count": 5,
+        "node_count": 5,
+        "node_names": [
+          "ammo_box_handle_ring_b",
+          "ammo_box",
+          "ammo_box_handle_ring_a",
+          "ammo_box_latch",
+          "ammo_box_handle"
+        ],
+        "vertex_count": 3978,
+        "triangle_count": 4382,
+        "has_normals": true,
+        "has_uv0": true,
+        "material_count": 1,
+        "embedded_image_count": 3,
+        "embedded_mime_types": [
+          "image/jpeg"
+        ],
+        "bounds_min_m": [
+          -0.0433,
+          -0.021,
+          -0.1288
+        ],
+        "bounds_max_m": [
+          0.0433,
+          0.1595,
+          0.1291
+        ],
+        "dimensions_m": {
+          "width_x": 0.0866,
+          "height_y": 0.1805,
+          "depth_z": 0.2579
+        },
+        "bin_chunk_bytes": 1463880
+      }
+    },
+    {
+      "id": "Barrel_01",
+      "title": "Industrial Hazard Barrel 01",
+      "category": "prop",
+      "target_role": "prop_explosive_barrel",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/Barrel_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_01/Barrel_01_1k.gltf",
+      "author": "Jorge Camacho",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/props/Barrel_01/Barrel_01_1k.gltf",
+      "processed_glb_path": "game_assets/processed/props/Barrel_01_1k.glb",
+      "apk_asset_path": "models/Barrel_01_1k.glb",
+      "validation": {
+        "valid": true,
+        "glb_version": 2,
+        "file_bytes": 691964,
+        "sha256": "61d722dff328ef7b3e6fa737dcbdf97cb830eb0c053120caed521b14b19472f5",
+        "mesh_count": 1,
+        "node_count": 1,
+        "node_names": [
+          "Barrel_01"
+        ],
+        "vertex_count": 2052,
+        "triangle_count": 2682,
+        "has_normals": true,
+        "has_uv0": true,
+        "material_count": 1,
+        "embedded_image_count": 3,
+        "embedded_mime_types": [
+          "image/jpeg"
+        ],
+        "bounds_min_m": [
+          -0.2815,
+          -0.0066,
+          -0.2815
+        ],
+        "bounds_max_m": [
+          0.2815,
+          0.8734,
+          0.2815
+        ],
+        "dimensions_m": {
+          "width_x": 0.563,
+          "height_y": 0.88,
+          "depth_z": 0.563
+        },
+        "bin_chunk_bytes": 690240
+      }
+    },
+    {
+      "id": "utility_box_01",
+      "title": "Industrial Utility Junction Box",
+      "category": "prop",
+      "target_role": "prop_city_utility",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/utility_box_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/utility_box_01/utility_box_01_1k.gltf",
+      "author": "James Ray Cock",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/props/utility_box_01/utility_box_01_1k.gltf",
+      "processed_glb_path": "game_assets/processed/props/utility_box_01_1k.glb",
+      "apk_asset_path": "models/utility_box_01_1k.glb",
+      "validation": {
+        "valid": true,
+        "glb_version": 2,
+        "file_bytes": 1976064,
+        "sha256": "83fdf8d786c72e41a3e03e865398351fdc17dcba45f93e53c62bdf1a737d9552",
+        "mesh_count": 1,
+        "node_count": 1,
+        "node_names": [
+          "utility_box_01_box"
+        ],
+        "vertex_count": 3629,
+        "triangle_count": 4404,
+        "has_normals": true,
+        "has_uv0": true,
+        "material_count": 1,
+        "embedded_image_count": 3,
+        "embedded_mime_types": [
+          "image/jpeg"
+        ],
+        "bounds_min_m": [
+          -0.26,
+          0,
+          -0.21
+        ],
+        "bounds_max_m": [
+          0.26,
+          1.1203,
+          0.222
+        ],
+        "dimensions_m": {
+          "width_x": 0.52,
+          "height_y": 1.1203,
+          "depth_z": 0.432
+        },
+        "bin_chunk_bytes": 1974304
+      }
+    },
+    {
+      "id": "portable_generator",
+      "title": "Field Portable Power Generator",
+      "category": "prop",
+      "target_role": "prop_power_generator",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/portable_generator",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/portable_generator/portable_generator_1k.gltf",
+      "author": "James Ray Cock",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/props/portable_generator/portable_generator_1k.gltf",
+      "processed_glb_path": "game_assets/processed/props/portable_generator_1k.glb",
+      "apk_asset_path": "models/portable_generator_1k.glb",
+      "validation": {
+        "valid": true,
+        "glb_version": 2,
+        "file_bytes": 4185568,
+        "sha256": "7ffec8f85344a84c8f0b63498af70465f76ba72359baf18ce5b1ea16f8d5b199",
+        "mesh_count": 4,
+        "node_count": 4,
+        "node_names": [
+          "portable_generator",
+          "portable_generator_dial",
+          "portable_generator_switch",
+          "portable_generator_toggle"
+        ],
+        "vertex_count": 24408,
+        "triangle_count": 26419,
+        "has_normals": true,
+        "has_uv0": true,
+        "material_count": 2,
+        "embedded_image_count": 5,
+        "embedded_mime_types": [
+          "image/jpeg"
+        ],
+        "bounds_min_m": [
+          -0.4145,
+          -0.0091,
+          -0.282
+        ],
+        "bounds_max_m": [
+          0.4038,
+          0.577,
+          0.282
+        ],
+        "dimensions_m": {
+          "width_x": 0.8183,
+          "height_y": 0.5861,
+          "depth_z": 0.564
+        },
+        "bin_chunk_bytes": 4179396
+      }
+    },
+    {
+      "id": "abandoned_tank_farm_01",
+      "title": "Abandoned Tank Farm 01 (1K HDRI)",
+      "category": "hdri_environment",
+      "target_role": "ibl_environment_hdri",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/abandoned_tank_farm_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/abandoned_tank_farm_01_1k.hdr",
+      "author": "Sergej Majboroda",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/environments/abandoned_tank_farm_01_1k.hdr",
+      "processed_path": "game_assets/processed/environments/abandoned_tank_farm_01_1k.hdr",
+      "file_bytes": 1522831,
+      "sha256": "6cc11a88e0a6a0059114eb6574d442c6f06a05e4320fc7891195cc2a1a9d7f89",
+      "note": "Requires external cmgen/Blender KTX IBL baking before Filament direct IndirectLight loading."
+    },
+    {
+      "id": "Metal049A",
+      "title": "Brushed Industrial Steel Metal049A (1K JPG)",
+      "category": "pbr_material",
+      "target_role": "pbr_mech_chassis_metal",
+      "source_library": "ambientCG",
+      "source_url": "https://ambientcg.com/view?id=Metal049A",
+      "download_url": "https://ambientcg.com/get?file=Metal049A_1K-JPG.zip",
+      "author": "Lennart Demes (ambientCG)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/materials/Metal049A_1K-JPG.zip",
+      "processed_dir": "game_assets/processed/materials/Metal049A",
+      "pbr_maps": [
+        "Metal049A.png",
+        "Metal049A_1K-JPG_Color.jpg",
+        "Metal049A_1K-JPG_Displacement.jpg",
+        "Metal049A_1K-JPG_Metalness.jpg",
+        "Metal049A_1K-JPG_NormalDX.jpg",
+        "Metal049A_1K-JPG_NormalGL.jpg",
+        "Metal049A_1K-JPG_Roughness.jpg"
+      ],
+      "file_bytes": 2744738,
+      "sha256": "4f6a79e535261ab55cc6feefed0037124885720ce7b781fc2efa3fa22792af42"
+    },
+    {
+      "id": "Concrete034",
+      "title": "Damaged Ruin Concrete034 (1K JPG)",
+      "category": "pbr_material",
+      "target_role": "pbr_city_ground_concrete",
+      "source_library": "ambientCG",
+      "source_url": "https://ambientcg.com/view?id=Concrete034",
+      "download_url": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+      "author": "Lennart Demes (ambientCG)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/materials/Concrete034_1K-JPG.zip",
+      "processed_dir": "game_assets/processed/materials/Concrete034",
+      "pbr_maps": [
+        "Concrete034.png",
+        "Concrete034_1K-JPG_Color.jpg",
+        "Concrete034_1K-JPG_Displacement.jpg",
+        "Concrete034_1K-JPG_NormalDX.jpg",
+        "Concrete034_1K-JPG_NormalGL.jpg",
+        "Concrete034_1K-JPG_Roughness.jpg"
+      ],
+      "file_bytes": 3657575,
+      "sha256": "5839d284d94ffb8d2a56df742ec522b13dd311c52dbd42b8fd33f0409ceedb81"
+    }
+  ]
+}

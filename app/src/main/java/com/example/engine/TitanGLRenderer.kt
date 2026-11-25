@@ -1,0 +1,771 @@
+package com.example.engine
+
+import android.opengl.GLES30
+import android.opengl.GLSurfaceView
+import android.opengl.Matrix
+import com.example.domain.model.CameraMode
+import com.example.domain.model.ControlMode
+import com.example.domain.model.EnemyType
+import com.example.domain.model.GraphicsPreset
+import com.example.domain.model.MechCatalog
+import com.example.domain.model.MechPartHealth
+import com.example.domain.model.MechPartType
+import com.example.domain.model.MechRosterItem
+import com.example.domain.model.ModuleSlotType
+import java.nio.FloatBuffer
+import javax.microedition.khronos.egl.EGLConfig
+import javax.microedition.khronos.opengles.GL10
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.sin
+
+private data class GpuMesh(val vboId: Int, val vertexCount: Int, val byteSize: Int)
+
+class TitanGLRenderer(
+    private val simulation: GameSimulation?,
+    private val previewOnly: Boolean = false
+) : GLSurfaceView.Renderer, GameRenderer {
+
+    override val backend: RendererBackend = RendererBackend.OPENGL_ES_30
+
+    override fun isRendererReady(): Boolean = shaderHealthy
+
+    override fun getTelemetrySnapshot(): GraphicsDiagnosticsSnapshot =
+        simulation?.latestDiagnostics ?: GraphicsDiagnosticsSnapshot(
+            glVendor = glVendor,
+            glRenderer = glRenderer,
+            glVersion = glVersion,
+            shaderHealthy = shaderHealthy,
+            lastGlError = lastGlError,
+            isLowRamDevice = isLowRamDevice
+        )
+
+    private var programId = 0
+    private var uMvpLoc = 0
+    private var uModelLoc = 0
+    private var uLightDirLoc = 0
+    private var uTintLoc = 0
+
+    private val projMatrix = FloatArray(16)
+    private val viewMatrix = FloatArray(16)
+    private val modelMatrix = FloatArray(16)
+    private val vpMatrix = FloatArray(16)
+    private val mvpMatrix = FloatArray(16)
+
+    // Pre-allocated scratch buffers/fields to guarantee zero GC allocations in render loop
+    private var outX = 0f
+    private var outY = 0f
+    private var outZ = 0f
+    private val deleteBuf = IntArray(1)
+    private val statusBuf = IntArray(1)
+
+    // Static meshes
+    private var groundMesh: GpuMesh? = null
+    private var humanMesh: GpuMesh? = null
+    private var unitCube: GpuMesh? = null
+    private var enemyScoutMesh: GpuMesh? = null
+    private var enemyHunterMesh: GpuMesh? = null
+    private var enemyAssaultMesh: GpuMesh? = null
+    private var enemyBossMesh: GpuMesh? = null
+
+    // Dynamic Mech part meshes (rebuilt when loadout/class changes or GL context recreates)
+    private var mechHeadMesh: GpuMesh? = null
+    private var mechTorsoMesh: GpuMesh? = null
+    private var mechLeftArmMesh: GpuMesh? = null
+    private var mechRightArmMesh: GpuMesh? = null
+    private var mechLegMesh: GpuMesh? = null
+    private var mechBackMesh: GpuMesh? = null
+    private var cachedMechSignature: String = ""
+
+    @Volatile var previewMech: MechRosterItem? = null
+    @Volatile var previewAngleDeg: Float = 25f
+    @Volatile var isLowRamDevice: Boolean = false
+
+    private var lastFrameNs = System.nanoTime()
+    private var fpsTimerSec = 0f
+    private var fpsCounter = 0
+    private var currentDrawCalls = 0
+    private var currentTriangles = 0
+    private var totalGpuBufferBytes = 0
+    private var aspectRatio = 16f / 9f
+    private var surfaceWidth = 0
+    private var surfaceHeight = 0
+
+    private var glVendor = "Unknown"
+    private var glRenderer = "Unknown"
+    private var glVersion = "Unknown"
+    private var shaderHealthy = false
+    private var lastGlError = "None"
+    private var slowFrameStreak = 0
+    private var fallbackCooldownSec = 0f
+    private var autoFallbackCount = 0
+
+    override fun onSurfaceCreated(gl: GL10?, config: EGLConfig?) {
+        GLES30.glClearColor(0.043f, 0.059f, 0.078f, 1.0f) // #0B0F14
+        GLES30.glEnable(GLES30.GL_DEPTH_TEST)
+        GLES30.glDepthFunc(GLES30.GL_LEQUAL)
+        GLES30.glEnable(GLES30.GL_CULL_FACE)
+        GLES30.glCullFace(GLES30.GL_BACK)
+
+        glVendor = GLES30.glGetString(GLES30.GL_VENDOR) ?: "Unknown"
+        glRenderer = GLES30.glGetString(GLES30.GL_RENDERER) ?: "Unknown"
+        glVersion = GLES30.glGetString(GLES30.GL_VERSION) ?: "Unknown"
+
+        // Reset cached handles & counters on EGL context creation / recreation
+        cachedMechSignature = ""
+        mechHeadMesh = null
+        mechTorsoMesh = null
+        mechLeftArmMesh = null
+        mechRightArmMesh = null
+        mechLegMesh = null
+        mechBackMesh = null
+        totalGpuBufferBytes = 0
+        slowFrameStreak = 0
+        lastFrameNs = System.nanoTime()
+
+        if (programId > 0) {
+            GLES30.glDeleteProgram(programId)
+            programId = 0
+        }
+        programId = compileProgram(VERTEX_SHADER, FRAGMENT_SHADER)
+        shaderHealthy = programId > 0
+        if (shaderHealthy) {
+            uMvpLoc = GLES30.glGetUniformLocation(programId, "uMVP")
+            uModelLoc = GLES30.glGetUniformLocation(programId, "uModel")
+            uLightDirLoc = GLES30.glGetUniformLocation(programId, "uLightDir")
+            uTintLoc = GLES30.glGetUniformLocation(programId, "uTint")
+        }
+
+        groundMesh = uploadMesh(ProceduralMeshBuilder.buildGroundGrid(75f, 10f))
+        humanMesh = uploadMesh(ProceduralMeshBuilder.buildHumanFigure())
+        unitCube = uploadMesh(ProceduralMeshBuilder.buildUnitCube(1f, 1f, 1f, 0f))
+
+        enemyScoutMesh = uploadMesh(
+            ProceduralMeshBuilder.combine(
+                ProceduralMeshBuilder.buildBox(1.5f, 0.55f, 1.7f, 0.25f, 0.18f, 0.34f, 0f, 0f, 0f, 0f),
+                ProceduralMeshBuilder.buildBox(0.5f, 0.25f, 0.2f, 1.0f, 0.15f, 0.35f, 1.0f, 0f, 0f, 0.86f)
+            )
+        )
+        enemyHunterMesh = uploadMesh(
+            ProceduralMeshBuilder.combine(
+                ProceduralMeshBuilder.buildBox(1.4f, 1.8f, 1.3f, 0.32f, 0.14f, 0.22f, 0f, 0f, 1.6f, 0f),
+                ProceduralMeshBuilder.buildBox(0.4f, 1.4f, 0.4f, 0.18f, 0.18f, 0.22f, 0f, -0.55f, 0.7f, 0f),
+                ProceduralMeshBuilder.buildBox(0.4f, 1.4f, 0.4f, 0.18f, 0.18f, 0.22f, 0f, 0.55f, 0.7f, 0f),
+                ProceduralMeshBuilder.buildBox(0.9f, 0.22f, 0.2f, 1.0f, 0.25f, 0.3f, 1.0f, 0f, 2.0f, 0.68f)
+            )
+        )
+        enemyAssaultMesh = uploadMesh(
+            ProceduralMeshBuilder.combine(
+                ProceduralMeshBuilder.buildStylizedArmoredTorso(0.28f, 0.18f, 0.38f, 0.85f, 0.25f, 1.0f, 2, "VANGUARD").vertices,
+                ProceduralMeshBuilder.buildBox(0.8f, 2.4f, 0.9f, 0.2f, 0.16f, 0.26f, 0f, -0.9f, -1.6f, 0f),
+                ProceduralMeshBuilder.buildBox(0.8f, 2.4f, 0.9f, 0.2f, 0.16f, 0.26f, 0f, 0.9f, -1.6f, 0f)
+            )
+        )
+        enemyBossMesh = uploadMesh(
+            ProceduralMeshBuilder.combine(
+                ProceduralMeshBuilder.buildBox(5.2f, 4.4f, 3.8f, 0.22f, 0.12f, 0.28f, 0f, 0f, 5.2f, 0f),
+                ProceduralMeshBuilder.buildBox(1.6f, 3.4f, 1.6f, 0.16f, 0.10f, 0.20f, 0f, -1.7f, 1.7f, 0f),
+                ProceduralMeshBuilder.buildBox(1.6f, 3.4f, 1.6f, 0.16f, 0.10f, 0.20f, 0f, 1.7f, 1.7f, 0f),
+                ProceduralMeshBuilder.buildBox(1.4f, 1.4f, 2.8f, 0.75f, 0.22f, 1.0f, 0.9f, 3.2f, 7.1f, 0.8f),
+                ProceduralMeshBuilder.buildBox(1.6f, 1.2f, 0.4f, 0.9f, 0.2f, 1.0f, 1.0f, 0f, 5.2f, 1.95f)
+            )
+        )
+
+        val err = GLES30.glGetError()
+        if (err != GLES30.GL_NO_ERROR) {
+            lastGlError = "GL_ERR_0x${Integer.toHexString(err)}"
+            LocalDiagnosticLogger.logError("TitanGL", "Context init error=$lastGlError vendor=$glVendor renderer=$glRenderer")
+        } else {
+            LocalDiagnosticLogger.logInfo("TitanGL", "Init OK: $glVendor | $glRenderer | $glVersion | VBO=${totalGpuBufferBytes / 1024}KB")
+        }
+    }
+
+    override fun onSurfaceChanged(gl: GL10?, width: Int, height: Int) {
+        surfaceWidth = width
+        surfaceHeight = height
+        GLES30.glViewport(0, 0, width, height)
+        aspectRatio = width.toFloat() / height.coerceAtLeast(1).toFloat()
+        Matrix.perspectiveM(projMatrix, 0, 56f, aspectRatio, 0.35f, 180f)
+    }
+
+    override fun onDrawFrame(gl: GL10?) {
+        val nowNs = System.nanoTime()
+        val rawDtSec = ((nowNs - lastFrameNs) / 1_000_000_000.0).toFloat()
+        val dt = rawDtSec.coerceIn(0.001f, 0.05f)
+        val frameMs = (rawDtSec * 1000f).coerceIn(1f, 250f)
+        lastFrameNs = nowNs
+
+        GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT or GLES30.GL_DEPTH_BUFFER_BIT)
+        if (!shaderHealthy) return
+
+        GLES30.glUseProgram(programId)
+        GLES30.glUniform3f(uLightDirLoc, 0.45f, 0.82f, 0.35f)
+        currentDrawCalls = 0
+        currentTriangles = 0
+
+        if (previewOnly) {
+            drawMechTurntablePreview(dt)
+            return
+        }
+
+        val sim = simulation ?: return
+        sim.step(dt)
+
+        if (fallbackCooldownSec > 0f) {
+            fallbackCooldownSec = (fallbackCooldownSec - dt).coerceAtLeast(0f)
+        }
+        if (!sim.isPaused && frameMs > 46f && sim.settings.graphicsPreset != GraphicsPreset.LOW) {
+            slowFrameStreak++
+            if (slowFrameStreak >= 90 && fallbackCooldownSec <= 0f) {
+                slowFrameStreak = 0
+                fallbackCooldownSec = 8f
+                autoFallbackCount++
+                LocalDiagnosticLogger.logInfo("TitanGL", "Sustained slow frame (${frameMs.toInt()}ms); auto-stepping down GraphicsPreset")
+                sim.onRequestQualityFallback?.invoke()
+            }
+        } else if (frameMs <= 34f) {
+            slowFrameStreak = (slowFrameStreak - 1).coerceAtLeast(0)
+        }
+
+        synchronized(sim.lock) {
+            val mech = sim.activeMech
+            if (mech != null) ensureMechMeshes(mech)
+
+            setupCamera(sim)
+            Matrix.multiplyMM(vpMatrix, 0, projMatrix, 0, viewMatrix, 0)
+
+            groundMesh?.let { drawMesh(it, 0f, 0f, 0f, 0f, 1f, 1f, 1f) }
+
+            val camTargetX = if (sim.mode == ControlMode.HUMAN) sim.humanX else sim.titanX
+            val camTargetZ = if (sim.mode == ControlMode.HUMAN) sim.humanZ else sim.titanZ
+            val maxCullDist = when (sim.settings.graphicsPreset.drawDetailLevel) {
+                1 -> 62f
+                2 -> 82f
+                else -> 115f
+            }
+
+            val cube = unitCube
+            if (cube != null) {
+                for (i in 0 until sim.worldBlocks.size) {
+                    val b = sim.worldBlocks[i]
+                    if (b.hp <= 0f) continue
+                    if (hypot(b.x - camTargetX, b.z - camTargetZ) > maxCullDist) continue
+                    drawMesh(cube, b.x, b.y, b.z, 0f, b.sx, b.sy, b.sz, b.r, b.g, b.b)
+                }
+
+                for (i in 0 until sim.pickups.size) {
+                    val node = sim.pickups[i]
+                    if (node.collected) continue
+                    var r = 1.0f; var g = 0.55f; var b = 0.1f
+                    when (node.kind) {
+                        "ENERGY" -> { r = 0.0f; g = 0.9f; b = 1.0f }
+                        "ALIEN" -> { r = 0.75f; g = 0.30f; b = 1.0f }
+                        "KIT" -> { r = 0.2f; g = 0.95f; b = 0.55f }
+                    }
+                    val bob = sin(sim.totalElapsedSec * 3f + node.x) * 0.25f + 0.85f
+                    drawMesh(cube, node.x, bob, node.z, sim.totalElapsedSec * 1.8f, 0.85f, 0.85f, 0.85f, r * 1.4f, g * 1.4f, b * 1.4f)
+                }
+            }
+
+            if (sim.mode == ControlMode.HUMAN || sim.isTransitioningCockpit) {
+                humanMesh?.let {
+                    val scaleY = if (sim.isCrouching) 0.62f else 1.0f
+                    drawMesh(it, sim.humanX, sim.humanY, sim.humanZ, sim.humanYaw, 1f, scaleY, 1f)
+                }
+            }
+
+            val hideTitanBodyForCockpit = sim.mode == ControlMode.TITAN &&
+                sim.settings.cameraMode == CameraMode.COCKPIT &&
+                !sim.isTransitioningCockpit
+            if (!hideTitanBodyForCockpit && mech != null) {
+                drawArticulatedTitan(
+                    x = sim.titanX,
+                    y = sim.titanY,
+                    z = sim.titanZ,
+                    yaw = sim.titanYaw,
+                    stride = sim.titanStridePhase,
+                    meleeTimer = sim.meleeSwingTimer,
+                    parts = sim.titanParts,
+                    shieldActive = sim.shieldTimer > 0f
+                )
+            }
+
+            for (i in 0 until sim.enemies.size) {
+                val enemy = sim.enemies[i]
+                if (enemy.aiState == EnemyAiState.DESTROYED) continue
+                val mesh = when (enemy.type) {
+                    EnemyType.SCOUT_DRONE -> enemyScoutMesh
+                    EnemyType.HUNTER_BOT -> enemyHunterMesh
+                    EnemyType.ASSAULT_MECH, EnemyType.SIEGE_WALKER -> enemyAssaultMesh
+                    EnemyType.COLOSSUS_BOSS -> enemyBossMesh
+                }
+                val scale = if (enemy.type == EnemyType.SIEGE_WALKER) 1.35f else 1.0f
+                val baseOffset = if (enemy.type == EnemyType.ASSAULT_MECH || enemy.type == EnemyType.SIEGE_WALKER) 2.8f * scale else enemy.y
+                val animBob = when {
+                    enemy.type == EnemyType.SCOUT_DRONE -> sin(enemy.animPhase) * 0.28f
+                    enemy.aiState == EnemyAiState.PURSUE || enemy.aiState == EnemyAiState.INVESTIGATE -> abs(sin(enemy.animPhase)) * 0.16f
+                    else -> 0f
+                }
+                val flash = enemy.hitFlashTimer > 0f
+                val tr = if (flash) 1.9f else if (enemy.type.isBoss && enemy.phase == 2) 1.35f else 1.0f
+                val tg = if (flash) 1.65f else if (enemy.type.isBoss && enemy.phase == 2) 0.78f else 1.0f
+                val tb = if (flash) 1.4f else 1.0f
+                mesh?.let {
+                    drawMesh(it, enemy.x, baseOffset + animBob, enemy.z, enemy.yaw, scale, scale, scale, tr, tg, tb)
+                }
+                if (enemy.type.isBoss && enemy.telegraphTimer > 0f && cube != null) {
+                    val pulse = 0.85f + sin(sim.totalElapsedSec * 14f) * 0.25f
+                    drawMesh(
+                        cube,
+                        enemy.telegraphX,
+                        0.08f,
+                        enemy.telegraphZ,
+                        0f,
+                        enemy.telegraphRadius * 2f,
+                        0.12f,
+                        enemy.telegraphRadius * 2f,
+                        1.2f * pulse,
+                        0.18f,
+                        0.25f
+                    )
+                }
+            }
+
+            if (cube != null) {
+                for (i in 0 until sim.projectiles.size) {
+                    val p = sim.projectiles[i]
+                    val r: Float; val g: Float; val b: Float
+                    if (p.fromPlayer && p.isPlasma) {
+                        r = 0.75f; g = 0.35f; b = 1.0f
+                    } else if (p.fromPlayer) {
+                        r = 0.0f; g = 0.95f; b = 1.0f
+                    } else {
+                        r = 1.0f; g = 0.25f; b = 0.35f
+                    }
+                    drawMesh(cube, p.x, p.y, p.z, 0f, 0.38f, 0.38f, 0.72f, r * 1.8f, g * 1.8f, b * 1.8f)
+                }
+                for (i in 0 until sim.particles.size) {
+                    val pt = sim.particles[i]
+                    drawMesh(cube, pt.x, pt.y, pt.z, 0f, pt.size, pt.size, pt.size, pt.r * 1.5f, pt.g * 1.5f, pt.b * 1.5f)
+                }
+            }
+
+            sim.measuredDrawCalls = currentDrawCalls
+            sim.measuredTriangles = currentTriangles
+        }
+
+        fpsCounter++
+        fpsTimerSec += dt
+        if (fpsTimerSec >= 0.5f) {
+            val fpsVal = (fpsCounter / fpsTimerSec).toInt().coerceAtLeast(1)
+            val err = GLES30.glGetError()
+            if (err != GLES30.GL_NO_ERROR) {
+                lastGlError = "GL_ERR_0x${Integer.toHexString(err)}"
+                if (err == GLES30.GL_OUT_OF_MEMORY && sim.settings.graphicsPreset != GraphicsPreset.LOW) {
+                    autoFallbackCount++
+                    sim.onRequestQualityFallback?.invoke()
+                }
+            }
+            sim.measuredFps = fpsVal
+            sim.measuredFrameTimeMs = frameMs
+            sim.latestDiagnostics = GraphicsDiagnosticsSnapshot(
+                fps = fpsVal,
+                frameTimeMs = frameMs,
+                drawCalls = currentDrawCalls,
+                triangleCount = currentTriangles,
+                gpuBufferKb = (totalGpuBufferBytes / 1024).coerceAtLeast(1),
+                textureMemoryKb = 0,
+                renderWidth = surfaceWidth,
+                renderHeight = surfaceHeight,
+                resolutionScale = sim.settings.graphicsPreset.resolutionScale,
+                activePresetName = sim.settings.graphicsPreset.name,
+                glVendor = glVendor,
+                glRenderer = glRenderer,
+                glVersion = glVersion,
+                shaderHealthy = shaderHealthy,
+                lastGlError = lastGlError,
+                autoFallbackCount = autoFallbackCount,
+                isLowRamDevice = isLowRamDevice
+            )
+            fpsCounter = 0
+            fpsTimerSec = 0f
+        }
+    }
+
+    private fun drawMechTurntablePreview(dt: Float) {
+        val mech = previewMech ?: return
+        ensureMechMeshes(mech)
+        previewAngleDeg = (previewAngleDeg + dt * 28f) % 360f
+        Matrix.setLookAtM(
+            viewMatrix, 0,
+            0f, 3.8f, 9.6f,
+            0f, 2.7f, 0f,
+            0f, 1f, 0f
+        )
+        Matrix.multiplyMM(vpMatrix, 0, projMatrix, 0, viewMatrix, 0)
+        unitCube?.let {
+            drawMesh(it, 0f, -0.18f, 0f, 0f, 5.2f, 0.3f, 5.2f, 0.12f, 0.16f, 0.22f)
+        }
+        drawArticulatedTitan(
+            x = 0f,
+            y = 0f,
+            z = 0f,
+            yaw = Math.toRadians(previewAngleDeg.toDouble()).toFloat(),
+            stride = 0f,
+            meleeTimer = 0f,
+            parts = mech.parts,
+            shieldActive = false
+        )
+    }
+
+    private fun computeWorldPos(
+        baseX: Float,
+        torsoY: Float,
+        baseZ: Float,
+        sinY: Float,
+        cosY: Float,
+        lx: Float,
+        ly: Float,
+        lz: Float
+    ) {
+        outX = baseX + lx * cosY + lz * sinY
+        outY = torsoY + ly
+        outZ = baseZ - lx * sinY + lz * cosY
+    }
+
+    private fun drawArticulatedTitan(
+        x: Float,
+        y: Float,
+        z: Float,
+        yaw: Float,
+        stride: Float,
+        meleeTimer: Float,
+        parts: Map<MechPartType, MechPartHealth>,
+        shieldActive: Boolean
+    ) {
+        val torsoY = y + 3.4f + abs(sin(stride)) * 0.12f
+        val sinY = sin(yaw)
+        val cosY = cos(yaw)
+
+        val torsoPart = parts[MechPartType.TORSO]
+        val torsoDamaged = torsoPart?.isDamaged == true
+        mechTorsoMesh?.let {
+            drawMesh(
+                it, x, torsoY, z, yaw, 1f, 1f, 1f,
+                if (torsoDamaged) 1.0f else 1f,
+                if (torsoDamaged) 0.65f else 1f,
+                if (torsoDamaged) 0.55f else 1f
+            )
+        }
+
+        if (parts[MechPartType.HEAD]?.isDestroyed != true) {
+            mechHeadMesh?.let {
+                computeWorldPos(x, torsoY, z, sinY, cosY, 0f, 1.05f, 0f)
+                drawMesh(it, outX, outY, outZ, yaw, 1f, 1f, 1f)
+            }
+        }
+
+        if (parts[MechPartType.BACK_EQUIPMENT]?.isDestroyed != true) {
+            mechBackMesh?.let {
+                drawMesh(it, x, torsoY, z, yaw, 1f, 1f, 1f)
+            }
+        }
+
+        if (parts[MechPartType.LEFT_ARM]?.isDestroyed != true) {
+            mechLeftArmMesh?.let {
+                val swingOffset = if (meleeTimer > 0f) sin(meleeTimer * 8f) * 0.8f else 0f
+                computeWorldPos(x, torsoY, z, sinY, cosY, -1.42f, 0.35f, swingOffset)
+                drawMesh(it, outX, outY, outZ, yaw, 1f, 1f, 1f)
+            }
+        }
+
+        if (parts[MechPartType.RIGHT_ARM]?.isDestroyed != true) {
+            mechRightArmMesh?.let {
+                computeWorldPos(x, torsoY, z, sinY, cosY, 1.42f, 0.35f, 0f)
+                drawMesh(it, outX, outY, outZ, yaw, 1f, 1f, 1f)
+            }
+        }
+
+        val legSwing = sin(stride) * 0.45f
+        if (parts[MechPartType.LEFT_LEG]?.isDestroyed != true) {
+            mechLegMesh?.let {
+                computeWorldPos(x, torsoY, z, sinY, cosY, -0.72f, -0.75f, legSwing)
+                drawMesh(it, outX, outY, outZ, yaw, 1f, 1f, 1f)
+            }
+        }
+        if (parts[MechPartType.RIGHT_LEG]?.isDestroyed != true) {
+            mechLegMesh?.let {
+                computeWorldPos(x, torsoY, z, sinY, cosY, 0.72f, -0.75f, -legSwing)
+                drawMesh(it, outX, outY, outZ, yaw, 1f, 1f, 1f)
+            }
+        }
+
+        if (shieldActive) {
+            unitCube?.let { cube ->
+                drawMesh(cube, x, torsoY, z, yaw, 4.2f, 5.2f, 4.2f, 0.1f, 0.85f, 1.0f)
+            }
+        }
+    }
+
+    private fun setupCamera(sim: GameSimulation) {
+        if (sim.isTransitioningCockpit) {
+            val t = sim.transitionProgress.let { if (sim.transitionIntoTitan) it else 1f - it }
+            val startX = sim.humanX - sin(sim.cameraYaw) * 6f
+            val startY = sim.humanY + 3.2f
+            val startZ = sim.humanZ + cos(sim.cameraYaw) * 6f
+            val endX = sim.titanX + sin(sim.titanYaw) * 1.4f
+            val endY = sim.titanY + 4.1f
+            val endZ = sim.titanZ + cos(sim.titanYaw) * 1.4f
+            val cx = startX + (endX - startX) * t
+            val cy = startY + (endY - startY) * t
+            val cz = startZ + (endZ - startZ) * t
+            Matrix.setLookAtM(viewMatrix, 0, cx, cy, cz, sim.titanX, sim.titanY + 3.6f, sim.titanZ, 0f, 1f, 0f)
+            return
+        }
+
+        val isHuman = sim.mode == ControlMode.HUMAN
+        val targetX = if (isHuman) sim.humanX else sim.titanX
+        val targetY = if (isHuman) (sim.humanY + (if (sim.isCrouching) 0.9f else 1.45f)) else (sim.titanY + 4.0f)
+        val targetZ = if (isHuman) sim.humanZ else sim.titanZ
+
+        when (sim.settings.cameraMode) {
+            CameraMode.THIRD_PERSON -> {
+                val dist = if (isHuman) 7.5f else 13.5f
+                val height = if (isHuman) 3.4f else 6.2f
+                val rawCamX = targetX - sin(sim.cameraYaw) * dist * cos(sim.cameraPitch)
+                val rawCamY = (targetY + height * 0.45f + sin(sim.cameraPitch) * dist * 0.65f).coerceAtLeast(1.2f)
+                val rawCamZ = targetZ + cos(sim.cameraYaw) * dist * cos(sim.cameraPitch)
+                val clearT = sim.resolveCameraObstacleT(targetX, targetY, targetZ, rawCamX, rawCamY, rawCamZ)
+                val camX = targetX + (rawCamX - targetX) * clearT
+                val camY = (targetY + (rawCamY - targetY) * clearT).coerceAtLeast(1.05f)
+                val camZ = targetZ + (rawCamZ - targetZ) * clearT
+                Matrix.setLookAtM(viewMatrix, 0, camX, camY, camZ, targetX, targetY, targetZ, 0f, 1f, 0f)
+            }
+            CameraMode.COCKPIT -> {
+                val lookX = targetX + sin(sim.cameraYaw) * 18f
+                val lookY = targetY - sin(sim.cameraPitch) * 8f
+                val lookZ = targetZ - cos(sim.cameraYaw) * 18f
+                Matrix.setLookAtM(viewMatrix, 0, targetX, targetY + 0.35f, targetZ, lookX, lookY, lookZ, 0f, 1f, 0f)
+            }
+            CameraMode.TOP_DOWN_TACTICAL -> {
+                val dist = if (isHuman) 14f else 22f
+                val height = if (isHuman) 22f else 32f
+                val rawCamX = targetX - sin(sim.cameraYaw) * dist * 0.4f
+                val rawCamY = targetY + height
+                val rawCamZ = targetZ + cos(sim.cameraYaw) * dist * 0.4f
+                Matrix.setLookAtM(
+                    viewMatrix, 0,
+                    rawCamX, rawCamY, rawCamZ,
+                    targetX, targetY, targetZ,
+                    0f, 1f, 0f
+                )
+            }
+        }
+    }
+
+    private fun deleteMesh(mesh: GpuMesh?) {
+        if (mesh != null && mesh.vboId > 0) {
+            deleteBuf[0] = mesh.vboId
+            GLES30.glDeleteBuffers(1, deleteBuf, 0)
+            totalGpuBufferBytes = (totalGpuBufferBytes - mesh.byteSize).coerceAtLeast(0)
+        }
+    }
+
+    private fun ensureMechMeshes(mech: MechRosterItem) {
+        val sig = "${mech.mechClass.name}:${mech.equippedModules.values.joinToString(",")}"
+        if (sig == cachedMechSignature) return
+        cachedMechSignature = sig
+
+        deleteMesh(mechHeadMesh)
+        deleteMesh(mechTorsoMesh)
+        deleteMesh(mechLeftArmMesh)
+        deleteMesh(mechRightArmMesh)
+        deleteMesh(mechLegMesh)
+        deleteMesh(mechBackMesh)
+
+        val pr = ((mech.mechClass.primaryColorHex shr 16) and 0xFF) / 255f
+        val pg = ((mech.mechClass.primaryColorHex shr 8) and 0xFF) / 255f
+        val pb = (mech.mechClass.primaryColorHex and 0xFF) / 255f
+
+        val ar = ((mech.mechClass.accentColorHex shr 16) and 0xFF) / 255f
+        val ag = ((mech.mechClass.accentColorHex shr 8) and 0xFF) / 255f
+        val ab = (mech.mechClass.accentColorHex and 0xFF) / 255f
+
+        val headMod = MechCatalog.findModule(mech.equippedModules[ModuleSlotType.HEAD_SENSOR])
+        val torsoMod = MechCatalog.findModule(mech.equippedModules[ModuleSlotType.TORSO_ARMOR])
+        val leftMod = MechCatalog.findModule(mech.equippedModules[ModuleSlotType.LEFT_WEAPON])
+        val rightMod = MechCatalog.findModule(mech.equippedModules[ModuleSlotType.RIGHT_WEAPON])
+        val backMod = MechCatalog.findModule(mech.equippedModules[ModuleSlotType.BACK_SYSTEM])
+
+        mechHeadMesh = uploadMesh(
+            ProceduralMeshBuilder.buildHeadUnit(pr, pg, pb, ar, ag, ab, hasAntenna = (headMod?.visualStyleId ?: 1) >= 2)
+        )
+        mechTorsoMesh = uploadMesh(
+            ProceduralMeshBuilder.buildStylizedArmoredTorso(
+                pr, pg, pb, ar, ag, ab,
+                style = torsoMod?.visualStyleId ?: 1,
+                chassisCode = mech.mechClass.name
+            )
+        )
+        mechLeftArmMesh = uploadMesh(
+            ProceduralMeshBuilder.buildArmUnit(pr, pg, pb, ar, ag, ab, style = leftMod?.visualStyleId ?: 2)
+        )
+        mechRightArmMesh = uploadMesh(
+            ProceduralMeshBuilder.buildArmUnit(pr, pg, pb, ar, ag, ab, style = rightMod?.visualStyleId ?: 1)
+        )
+        mechLegMesh = uploadMesh(
+            ProceduralMeshBuilder.buildLegUnit(pr, pg, pb, ar, ag, ab)
+        )
+        mechBackMesh = uploadMesh(
+            ProceduralMeshBuilder.buildBackSystem(backMod?.visualStyleId ?: 1, ar, ag, ab)
+        )
+    }
+
+    private fun drawMesh(
+        mesh: GpuMesh,
+        x: Float,
+        y: Float,
+        z: Float,
+        yawRad: Float,
+        sx: Float,
+        sy: Float,
+        sz: Float,
+        tr: Float = 1f,
+        tg: Float = 1f,
+        tb: Float = 1f
+    ) {
+        Matrix.setIdentityM(modelMatrix, 0)
+        Matrix.translateM(modelMatrix, 0, x, y, z)
+        Matrix.rotateM(modelMatrix, 0, (yawRad * 57.29578f), 0f, 1f, 0f)
+        Matrix.scaleM(modelMatrix, 0, sx, sy, sz)
+        Matrix.multiplyMM(mvpMatrix, 0, vpMatrix, 0, modelMatrix, 0)
+
+        GLES30.glUniformMatrix4fv(uMvpLoc, 1, false, mvpMatrix, 0)
+        GLES30.glUniformMatrix4fv(uModelLoc, 1, false, modelMatrix, 0)
+        GLES30.glUniform3f(uTintLoc, tr, tg, tb)
+
+        GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, mesh.vboId)
+        val stride = 10 * 4
+        GLES30.glEnableVertexAttribArray(0)
+        GLES30.glVertexAttribPointer(0, 3, GLES30.GL_FLOAT, false, stride, 0)
+        GLES30.glEnableVertexAttribArray(1)
+        GLES30.glVertexAttribPointer(1, 3, GLES30.GL_FLOAT, false, stride, 3 * 4)
+        GLES30.glEnableVertexAttribArray(2)
+        GLES30.glVertexAttribPointer(2, 3, GLES30.GL_FLOAT, false, stride, 6 * 4)
+        GLES30.glEnableVertexAttribArray(3)
+        GLES30.glVertexAttribPointer(3, 1, GLES30.GL_FLOAT, false, stride, 9 * 4)
+
+        GLES30.glDrawArrays(GLES30.GL_TRIANGLES, 0, mesh.vertexCount)
+        currentDrawCalls++
+        currentTriangles += mesh.vertexCount / 3
+    }
+
+    private fun uploadMesh(data: MeshData): GpuMesh {
+        val ids = IntArray(1)
+        GLES30.glGenBuffers(1, ids, 0)
+        val byteSize = data.vertices.size * 4
+        val buffer: FloatBuffer = data.toFloatBuffer()
+        GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, ids[0])
+        GLES30.glBufferData(GLES30.GL_ARRAY_BUFFER, byteSize, buffer, GLES30.GL_STATIC_DRAW)
+        GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, 0)
+        totalGpuBufferBytes += byteSize
+        return GpuMesh(ids[0], data.vertexCount, byteSize)
+    }
+
+    private fun compileProgram(vsSrc: String, fsSrc: String): Int {
+        val vs = compileShader(GLES30.GL_VERTEX_SHADER, vsSrc)
+        val fs = compileShader(GLES30.GL_FRAGMENT_SHADER, fsSrc)
+        if (vs == 0 || fs == 0) {
+            if (vs != 0) GLES30.glDeleteShader(vs)
+            if (fs != 0) GLES30.glDeleteShader(fs)
+            return 0
+        }
+        val prog = GLES30.glCreateProgram()
+        GLES30.glAttachShader(prog, vs)
+        GLES30.glAttachShader(prog, fs)
+        GLES30.glLinkProgram(prog)
+        GLES30.glGetProgramiv(prog, GLES30.GL_LINK_STATUS, statusBuf, 0)
+        GLES30.glDeleteShader(vs)
+        GLES30.glDeleteShader(fs)
+        if (statusBuf[0] == 0) {
+            val info = GLES30.glGetProgramInfoLog(prog)
+            lastGlError = "PROGRAM_LINK_FAIL: $info"
+            LocalDiagnosticLogger.logError("TitanGL", lastGlError)
+            GLES30.glDeleteProgram(prog)
+            return 0
+        }
+        return prog
+    }
+
+    private fun compileShader(type: Int, src: String): Int {
+        val shader = GLES30.glCreateShader(type)
+        GLES30.glShaderSource(shader, src)
+        GLES30.glCompileShader(shader)
+        GLES30.glGetShaderiv(shader, GLES30.GL_COMPILE_STATUS, statusBuf, 0)
+        if (statusBuf[0] == 0) {
+            val info = GLES30.glGetShaderInfoLog(shader)
+            val kind = if (type == GLES30.GL_VERTEX_SHADER) "VS" else "FS"
+            lastGlError = "${kind}_COMPILE_FAIL: $info"
+            LocalDiagnosticLogger.logError("TitanGL", lastGlError)
+            GLES30.glDeleteShader(shader)
+            return 0
+        }
+        return shader
+    }
+
+    companion object {
+        private const val VERTEX_SHADER = """
+            #version 300 es
+            layout(location = 0) in vec3 aPos;
+            layout(location = 1) in vec3 aNormal;
+            layout(location = 2) in vec3 aColor;
+            layout(location = 3) in float aEmissive;
+
+            uniform mat4 uMVP;
+            uniform mat4 uModel;
+
+            out vec3 vNormal;
+            out vec3 vColor;
+            out float vEmissive;
+            out vec3 vWorldPos;
+
+            void main() {
+                vec4 worldPos = uModel * vec4(aPos, 1.0);
+                vWorldPos = worldPos.xyz;
+                vNormal = mat3(uModel) * aNormal;
+                vColor = aColor;
+                vEmissive = aEmissive;
+                gl_Position = uMVP * vec4(aPos, 1.0);
+            }
+        """
+
+        private const val FRAGMENT_SHADER = """
+            #version 300 es
+            precision mediump float;
+
+            in vec3 vNormal;
+            in vec3 vColor;
+            in float vEmissive;
+            in vec3 vWorldPos;
+
+            uniform vec3 uLightDir;
+            uniform vec3 uTint;
+
+            out vec4 fragColor;
+
+            void main() {
+                vec3 n = normalize(vNormal);
+                vec3 l = normalize(uLightDir);
+                float diff = max(dot(n, l), 0.0);
+                float rim = pow(1.0 - max(n.y, 0.0), 2.0) * 0.25;
+                vec3 lit = vColor * uTint * (0.34 + 0.72 * diff + rim);
+                vec3 finalCol = mix(lit, vColor * uTint * 1.35, clamp(vEmissive, 0.0, 1.0));
+                float dist = length(vWorldPos.xz);
+                float fog = clamp((dist - 42.0) / 55.0, 0.0, 0.72);
+                vec3 fogColor = vec3(0.043, 0.059, 0.078);
+                fragColor = vec4(mix(finalCol, fogColor, fog), 1.0);
+            }
+        """
+    }
+}
