@@ -11,6 +11,9 @@
 - **Audio Pooling & Lifecycle (`ProceduralAudioEngine.kt`):**
   - Tổng hợp sẵn tệp `.wav` vào `cacheDir/sfx_bank/` trên luồng `Dispatchers.IO` và phát qua `SoundPool(maxStreams = 8)` hỗ trợ stereo pan trái/phải, suy hao theo khoảng cách và khóa chống spam (`minGapMs` 90ms–500ms).
   - Tạm dừng (`autoPause` / `onPause`) khi màn hình vào nền hoặc chuyển route để tránh hao pin/nhiệt.
+- **Battlefield Audio & Contact Shadows:**
+  - Bổ sung cue procedural đại bác xa, radio nhiễu và servo; ambience phát cách quãng 14–26 giây, có distance attenuation/pan và tiếp tục tuân theo volume, lifecycle, SoundPool cùng giới hạn stream hiện hữu.
+  - Bóng dùng một radial-gradient mesh tái sử dụng, alpha blending và không dùng shadow map; bóng của địch chỉ bật từ MEDIUM, props chỉ bật ở HIGH để kiểm soát draw calls. Chưa benchmark trên thiết bị thật.
 - **Hướng Màn Hình Động:** Hangar chạy Portrait giảm tải viewport 3D; chỉ mở viewport 3D toàn màn hình Landscape khi triển khai nhiệm vụ.
 
 ## 2. Giới Hạn Đo Đạc Trong Môi Trường Sandbox

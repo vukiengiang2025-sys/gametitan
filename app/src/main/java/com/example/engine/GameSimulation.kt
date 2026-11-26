@@ -210,6 +210,7 @@ class GameSimulation(
     var totalElapsedSec: Float = 0f
     private var stepEmitTimer: Float = 0f
     private var damageSmokeTimer: Float = 0f
+    private var battlefieldAudioTimer: Float = 10f
     private var lastEventHint: String? = null
     private var lastEventHintTimer: Float = 0f
 
@@ -255,6 +256,7 @@ class GameSimulation(
             isPaused = false
             lastEventHint = null
             lastEventHintTimer = 0f
+            battlefieldAudioTimer = 8f + Random.nextFloat() * 7f
             projectiles.clear()
             particles.clear()
 
@@ -361,6 +363,16 @@ class GameSimulation(
         synchronized(lock) {
             if (isPaused || missionComplete || missionFailed) return
             totalElapsedSec += dt
+            battlefieldAudioTimer -= dt
+            if (battlefieldAudioTimer <= 0f) {
+                val cue = if (Random.nextFloat() < 0.68f) SoundCue.DISTANT_ARTILLERY else SoundCue.RADIO_STATIC
+                audioEngine.play(
+                    cue,
+                    distance = 26f + Random.nextFloat() * 12f,
+                    stereoPan = Random.nextFloat() * 1.4f - 0.7f
+                )
+                battlefieldAudioTimer = 14f + Random.nextFloat() * 12f
+            }
 
             primaryCooldown = (primaryCooldown - dt).coerceAtLeast(0f)
             heavyCooldown = (heavyCooldown - dt).coerceAtLeast(0f)
@@ -950,7 +962,7 @@ class GameSimulation(
                 val fz = -cos(cameraYaw)
                 titanVx += fx * 24f
                 titanVz += fz * 24f
-                audioEngine.play(SoundCue.SHIELD_PULSE)
+                audioEngine.play(SoundCue.SERVO_HISS)
             }
         }
     }

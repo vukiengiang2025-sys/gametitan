@@ -47,6 +47,9 @@ class TitanGLRenderer(
     private var uModelLoc = 0
     private var uLightDirLoc = 0
     private var uTintLoc = 0
+    private var uShadowModeLoc = 0
+    private var uShadowOpacityLoc = 0
+    private var shadowPassActive = false
 
     private val projMatrix = FloatArray(16)
     private val viewMatrix = FloatArray(16)
@@ -63,6 +66,7 @@ class TitanGLRenderer(
 
     // Static meshes
     private var groundMesh: GpuMesh? = null
+    private var softShadowMesh: GpuMesh? = null
     private var humanMesh: GpuMesh? = null
     private var unitCube: GpuMesh? = null
     private var enemyScoutMesh: GpuMesh? = null
@@ -149,9 +153,12 @@ class TitanGLRenderer(
             uModelLoc = GLES30.glGetUniformLocation(programId, "uModel")
             uLightDirLoc = GLES30.glGetUniformLocation(programId, "uLightDir")
             uTintLoc = GLES30.glGetUniformLocation(programId, "uTint")
+            uShadowModeLoc = GLES30.glGetUniformLocation(programId, "uShadowMode")
+            uShadowOpacityLoc = GLES30.glGetUniformLocation(programId, "uShadowOpacity")
         }
 
         groundMesh = uploadMesh(ProceduralMeshBuilder.buildGroundGrid(75f, 10f))
+        softShadowMesh = uploadMesh(buildSoftShadowMesh())
         humanMesh = uploadMesh(ProceduralMeshBuilder.buildHumanFigure())
         unitCube = uploadMesh(ProceduralMeshBuilder.buildUnitCube(1f, 1f, 1f, 0f))
         supplyCrateMesh = uploadMesh(
@@ -287,6 +294,8 @@ class TitanGLRenderer(
                 2 -> 82f
                 else -> 115f
             }
+
+            drawGroundShadows(sim, camTargetX, camTargetZ, maxCullDist)
 
             val cube = unitCube
             if (cube != null) {
@@ -462,6 +471,100 @@ class TitanGLRenderer(
             parts = mech.parts,
             shieldActive = false
         )
+    }
+
+    private fun drawGroundShadows(sim: GameSimulation, targetX: Float, targetZ: Float, maxCullDist: Float) {
+        val mesh = softShadowMesh ?: return
+        GLES30.glEnable(GLES30.GL_BLEND)
+        GLES30.glBlendFunc(GLES30.GL_SRC_ALPHA, GLES30.GL_ONE_MINUS_SRC_ALPHA)
+        GLES30.glDepthMask(false)
+
+        if (sim.mode == ControlMode.HUMAN || sim.isTransitioningCockpit) {
+            drawSoftShadow(mesh, sim.humanX, sim.humanZ, 0.78f, 0.56f, 0.20f, sim.humanY)
+        }
+        val hideTitanBodyForCockpit = sim.mode == ControlMode.TITAN &&
+            sim.settings.cameraMode == CameraMode.COCKPIT && !sim.isTransitioningCockpit
+        if (!hideTitanBodyForCockpit) {
+            drawSoftShadow(mesh, sim.titanX, sim.titanZ, 2.8f, 2.15f, 0.22f, sim.titanY)
+        }
+
+        if (sim.settings.graphicsPreset.drawDetailLevel >= 2) {
+            for (i in 0 until sim.enemies.size) {
+                val enemy = sim.enemies[i]
+                if (enemy.aiState == EnemyAiState.DESTROYED) continue
+                if (hypot(enemy.x - targetX, enemy.z - targetZ) > maxCullDist) continue
+                val isDrone = enemy.type == EnemyType.SCOUT_DRONE
+                val radius = if (enemy.type.isBoss) 4.1f else if (isDrone) 1.15f else 2.0f
+                val lift = if (isDrone) enemy.y + abs(sin(enemy.animPhase)) * 0.28f else 0f
+                drawSoftShadow(mesh, enemy.x, enemy.z, radius, radius * 0.76f, if (isDrone) 0.16f else 0.20f, lift)
+            }
+        }
+
+        if (sim.settings.graphicsPreset.drawDetailLevel >= 3) {
+            for (i in environmentPropPositions.indices) {
+                val pos = environmentPropPositions[i]
+                if (hypot(pos[0] - targetX, pos[2] - targetZ) > maxCullDist) continue
+                val radiusX = if (i == 2 || i == 5) 1.05f else if (i == 6 || i == 7) 1.35f else 1.2f
+                val radiusZ = if (i == 2 || i == 5) 0.72f else 0.95f
+                drawSoftShadow(mesh, pos[0], pos[2], radiusX, radiusZ, 0.15f, 0f)
+            }
+        }
+
+        if (shadowPassActive) {
+            GLES30.glUniform1i(uShadowModeLoc, 0)
+            shadowPassActive = false
+        }
+        GLES30.glDepthMask(true)
+        GLES30.glDisable(GLES30.GL_BLEND)
+    }
+
+    private fun drawSoftShadow(
+        mesh: GpuMesh,
+        x: Float,
+        z: Float,
+        radiusX: Float,
+        radiusZ: Float,
+        opacity: Float,
+        height: Float
+    ) {
+        val heightFactor = 1f / (1f + height.coerceAtLeast(0f) * 0.10f)
+        val spread = 1f + height.coerceAtLeast(0f) * 0.12f
+        drawMesh(
+            mesh, x, 0.035f, z, 0f,
+            radiusX * spread, 1f, radiusZ * spread,
+            shadowOpacity = opacity * heightFactor
+        )
+    }
+
+    private fun buildSoftShadowMesh(): MeshData {
+        val segments = 16
+        val vertices = ArrayList<Float>(segments * 15 * 10)
+        val step = (Math.PI * 2.0 / segments).toFloat()
+
+        fun vertex(x: Float, z: Float, alpha: Float) {
+            vertices.add(x); vertices.add(0f); vertices.add(z)
+            vertices.add(0f); vertices.add(1f); vertices.add(0f)
+            vertices.add(0.02f); vertices.add(0.03f); vertices.add(0.04f)
+            vertices.add(alpha)
+        }
+        fun point(radius: Float, angle: Float): Pair<Float, Float> =
+            Pair(cos(angle) * radius, sin(angle) * radius)
+
+        for (i in 0 until segments) {
+            val a0 = i * step
+            val a1 = (i + 1) * step
+            val p10 = point(0.42f, a0); val p11 = point(0.42f, a1)
+            vertex(0f, 0f, 1f); vertex(p11.first, p11.second, 0.82f); vertex(p10.first, p10.second, 0.82f)
+
+            val p20 = point(0.74f, a0); val p21 = point(0.74f, a1)
+            vertex(p10.first, p10.second, 0.82f); vertex(p21.first, p21.second, 0.35f); vertex(p20.first, p20.second, 0.35f)
+            vertex(p10.first, p10.second, 0.82f); vertex(p11.first, p11.second, 0.82f); vertex(p21.first, p21.second, 0.35f)
+
+            val p30 = point(1f, a0); val p31 = point(1f, a1)
+            vertex(p20.first, p20.second, 0.35f); vertex(p31.first, p31.second, 0f); vertex(p30.first, p30.second, 0f)
+            vertex(p20.first, p20.second, 0.35f); vertex(p21.first, p21.second, 0.35f); vertex(p31.first, p31.second, 0f)
+        }
+        return MeshData(vertices.toFloatArray())
     }
 
     private fun drawBattlefieldDressing(sim: GameSimulation, targetX: Float, targetZ: Float, maxCullDist: Float) {
@@ -708,8 +811,16 @@ class TitanGLRenderer(
         sz: Float,
         tr: Float = 1f,
         tg: Float = 1f,
-        tb: Float = 1f
+        tb: Float = 1f,
+        shadowOpacity: Float = 0f
     ) {
+        val isShadow = shadowOpacity > 0f
+        if (isShadow != shadowPassActive) {
+            GLES30.glUniform1i(uShadowModeLoc, if (isShadow) 1 else 0)
+            shadowPassActive = isShadow
+        }
+        if (isShadow) GLES30.glUniform1f(uShadowOpacityLoc, shadowOpacity.coerceIn(0f, 0.24f))
+
         Matrix.setIdentityM(modelMatrix, 0)
         Matrix.translateM(modelMatrix, 0, x, y, z)
         Matrix.rotateM(modelMatrix, 0, (yawRad * 57.29578f), 0f, 1f, 0f)
@@ -826,10 +937,16 @@ class TitanGLRenderer(
 
             uniform vec3 uLightDir;
             uniform vec3 uTint;
+            uniform int uShadowMode;
+            uniform float uShadowOpacity;
 
             out vec4 fragColor;
 
             void main() {
+                if (uShadowMode == 1) {
+                    fragColor = vec4(vec3(0.015, 0.022, 0.030), clamp(vEmissive * uShadowOpacity, 0.0, 0.24));
+                    return;
+                }
                 vec3 n = normalize(vNormal);
                 vec3 l = normalize(uLightDir);
                 float diff = max(dot(n, l), 0.0);

@@ -20,6 +20,7 @@ import com.example.domain.model.ResourceInventory
 import com.example.engine.EnemyAiState
 import com.example.engine.GameSimulation
 import com.example.engine.ProceduralAudioEngine
+import com.example.engine.SoundCue
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -86,6 +87,17 @@ private class InMemoryTitanDao : TitanDao {
 }
 
 class TitanCoreSystemsTest {
+
+    @Test
+    fun `battlefield sound bank includes artillery radio and servo cues`() {
+        val cues = SoundCue.entries.associateBy { it.name }
+        listOf("DISTANT_ARTILLERY", "RADIO_STATIC", "SERVO_HISS").forEach { name ->
+            val cue = cues[name]
+            assertNotNull("Missing battlefield sound cue $name", cue)
+            assertTrue("Invalid duration for $name", cue!!.durationSec in 0.1..2.0)
+            assertTrue("Invalid cooldown for $name", cue.minGapMs >= 150L)
+        }
+    }
 
     @Test
     fun `repository seeds 4 starting mechs plus guardian and enforces restore before deploy`() = runTest {
@@ -456,4 +468,3 @@ class TitanCoreSystemsTest {
         assertEquals(com.example.engine.RendererBackend.OPENGL_ES_30, renderer.backend)
     }
 }
-

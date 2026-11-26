@@ -32,7 +32,10 @@ enum class SoundCue(
     PART_FAILURE(720.0, 480.0, 0.30, 0.18, 5, 350L),
     PICKUP_CHIME(540.0, 960.0, 0.16, 0.02, 2, 120L),
     BOSS_ROAR(110.0, 38.0, 0.55, 0.45, 5, 500L),
-    SHIELD_PULSE(420.0, 760.0, 0.28, 0.05, 3, 200L)
+    SHIELD_PULSE(420.0, 760.0, 0.28, 0.05, 3, 200L),
+    DISTANT_ARTILLERY(72.0, 34.0, 0.82, 0.72, 2, 900L),
+    RADIO_STATIC(1500.0, 420.0, 0.38, 0.78, 1, 1400L),
+    SERVO_HISS(460.0, 150.0, 0.24, 0.38, 2, 180L)
 }
 
 class ProceduralAudioEngine(
