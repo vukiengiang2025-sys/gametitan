@@ -1,6 +1,9 @@
 package com.example.engine
 
+import android.content.res.AssetManager
+import android.graphics.BitmapFactory
 import android.opengl.GLES30
+import android.opengl.GLUtils
 import android.opengl.GLSurfaceView
 import android.opengl.Matrix
 import com.example.domain.model.CameraMode
@@ -13,6 +16,8 @@ import com.example.domain.model.MechPartHealth
 import com.example.domain.model.MechPartType
 import com.example.domain.model.MechRosterItem
 import com.example.domain.model.ModuleSlotType
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.nio.FloatBuffer
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
@@ -21,11 +26,17 @@ import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
 
-private data class GpuMesh(val vboId: Int, val vertexCount: Int, val byteSize: Int)
+private data class GpuMesh(
+    val vboId: Int,
+    val vertexCount: Int,
+    val byteSize: Int,
+    val strideFloats: Int = 10
+)
 
 class TitanGLRenderer(
     private val simulation: GameSimulation?,
-    private val previewOnly: Boolean = false
+    private val previewOnly: Boolean = false,
+    private val assetManager: AssetManager? = null
 ) : GLSurfaceView.Renderer, GameRenderer {
 
     override val backend: RendererBackend = RendererBackend.OPENGL_ES_30
@@ -49,7 +60,11 @@ class TitanGLRenderer(
     private var uTintLoc = 0
     private var uShadowModeLoc = 0
     private var uShadowOpacityLoc = 0
+    private var uUseTextureLoc = 0
+    private var uBaseColorTextureLoc = 0
     private var shadowPassActive = false
+    private var texturePassActive = false
+    private var uvAttributeEnabled = false
 
     private val projMatrix = FloatArray(16)
     private val viewMatrix = FloatArray(16)
@@ -78,8 +93,13 @@ class TitanGLRenderer(
     private var fuelDrumMesh: GpuMesh? = null
     private var utilityCabinetMesh: GpuMesh? = null
     private var fieldGeneratorMesh: GpuMesh? = null
-    // Non-collidable visual dressing only; procedural meshes inspired by military prop themes.
-    // Positions stay away from the main combat lane and are created once, not per frame.
+    private var importedBarrelMesh: GpuMesh? = null
+    private var importedUtilityBoxMesh: GpuMesh? = null
+    private var importedShelvesMesh: GpuMesh? = null
+    private var importedBarrelTexture = 0
+    private var importedUtilityBoxTexture = 0
+    private var importedShelvesTexture = 0
+    // Non-collidable scenery instances; positions stay away from the combat lane.
     private val environmentPropPositions = arrayOf(
         floatArrayOf(-27f, 0f, -19f), floatArrayOf(27f, 0f, -19f),
         floatArrayOf(-28f, 0f, 17f), floatArrayOf(28f, 0f, 17f),
@@ -106,6 +126,7 @@ class TitanGLRenderer(
     private var currentDrawCalls = 0
     private var currentTriangles = 0
     private var totalGpuBufferBytes = 0
+    private var totalTextureBytes = 0
     private var aspectRatio = 16f / 9f
     private var surfaceWidth = 0
     private var surfaceHeight = 0
@@ -139,6 +160,10 @@ class TitanGLRenderer(
         mechLegMesh = null
         mechBackMesh = null
         totalGpuBufferBytes = 0
+        totalTextureBytes = 0
+        texturePassActive = false
+        uvAttributeEnabled = false
+        shadowPassActive = false
         slowFrameStreak = 0
         lastFrameNs = System.nanoTime()
 
@@ -155,6 +180,10 @@ class TitanGLRenderer(
             uTintLoc = GLES30.glGetUniformLocation(programId, "uTint")
             uShadowModeLoc = GLES30.glGetUniformLocation(programId, "uShadowMode")
             uShadowOpacityLoc = GLES30.glGetUniformLocation(programId, "uShadowOpacity")
+            uUseTextureLoc = GLES30.glGetUniformLocation(programId, "uUseTexture")
+            uBaseColorTextureLoc = GLES30.glGetUniformLocation(programId, "uBaseColorTexture")
+            GLES30.glUseProgram(programId)
+            GLES30.glUniform1i(uBaseColorTextureLoc, 0)
         }
 
         groundMesh = uploadMesh(ProceduralMeshBuilder.buildGroundGrid(75f, 10f))
@@ -190,6 +219,13 @@ class TitanGLRenderer(
                 ProceduralMeshBuilder.buildBox(0.22f, 0.75f, 0.16f, 0.0f, 0.82f, 0.90f, 0.9f, -0.48f, 0f, 0.62f)
             )
         )
+
+        importedBarrelMesh = loadPackedMesh("scenery/barrel_02.mesh")
+        importedUtilityBoxMesh = loadPackedMesh("scenery/utility_box_02.mesh")
+        importedShelvesMesh = loadPackedMesh("scenery/steel_frame_shelves_01.mesh")
+        importedBarrelTexture = loadBaseColorTexture("scenery/barrel_02_mat0_base.jpg")
+        importedUtilityBoxTexture = loadBaseColorTexture("scenery/utility_box_02_mat0_base.jpg")
+        importedShelvesTexture = loadBaseColorTexture("scenery/steel_frame_shelves_01_mat0_base.jpg")
 
         enemyScoutMesh = uploadMesh(
             ProceduralMeshBuilder.combine(
@@ -429,7 +465,7 @@ class TitanGLRenderer(
                 drawCalls = currentDrawCalls,
                 triangleCount = currentTriangles,
                 gpuBufferKb = (totalGpuBufferBytes / 1024).coerceAtLeast(1),
-                textureMemoryKb = 0,
+                textureMemoryKb = totalTextureBytes / 1024,
                 renderWidth = surfaceWidth,
                 renderHeight = surfaceHeight,
                 resolutionScale = sim.settings.graphicsPreset.resolutionScale,
@@ -584,14 +620,33 @@ class TitanGLRenderer(
             if (hypot(pos[0] - targetX, pos[2] - targetZ) > maxCullDist) continue
             when (i) {
                 0, 3 -> supplyCrateMesh?.let { drawMesh(it, pos[0], 0.78f, pos[2], 0.15f, 1f, 1f, 1f) }
-                1, 4 -> fuelDrumMesh?.let {
-                    drawMesh(it, pos[0], 0.72f, pos[2], 0.25f, 1f, 1f, 1f, tintR, tintG, tintB)
+                1, 4 -> {
+                    val mesh = importedBarrelMesh
+                    if (mesh != null && importedBarrelTexture > 0) {
+                        drawMesh(mesh, pos[0], 0f, pos[2], 0.25f, 1.45f, 1.15f, 1.45f,
+                            tintR, tintG, tintB, textureId = importedBarrelTexture)
+                    } else fuelDrumMesh?.let {
+                        drawMesh(it, pos[0], 0.72f, pos[2], 0.25f, 1f, 1f, 1f, tintR, tintG, tintB)
+                    }
                 }
-                2, 5 -> utilityCabinetMesh?.let {
-                    drawMesh(it, pos[0], 1.1f, pos[2], if (i == 2) 0f else Math.PI.toFloat(), 1f, 1f, 1f, tintR, tintG, tintB)
+                2, 5 -> {
+                    val mesh = importedUtilityBoxMesh
+                    if (mesh != null && importedUtilityBoxTexture > 0) {
+                        drawMesh(mesh, pos[0], 0f, pos[2], if (i == 2) 0f else Math.PI.toFloat(),
+                            1.1f, 1.05f, 1.1f, tintR, tintG, tintB, textureId = importedUtilityBoxTexture)
+                    } else utilityCabinetMesh?.let {
+                        drawMesh(it, pos[0], 1.1f, pos[2], if (i == 2) 0f else Math.PI.toFloat(),
+                            1f, 1f, 1f, tintR, tintG, tintB)
+                    }
                 }
-                else -> fieldGeneratorMesh?.let {
-                    drawMesh(it, pos[0], 0.70f, pos[2], if (i == 6) 0f else (Math.PI.toFloat() / 2f), 1f, 1f, 1f)
+                else -> {
+                    val mesh = importedShelvesMesh
+                    if (mesh != null && importedShelvesTexture > 0) {
+                        drawMesh(mesh, pos[0], 0.02f, pos[2], if (i == 6) 0f else (Math.PI.toFloat() / 2f),
+                            0.12f, 0.12f, 0.12f, tintR, tintG, tintB, textureId = importedShelvesTexture)
+                    } else fieldGeneratorMesh?.let {
+                        drawMesh(it, pos[0], 0.70f, pos[2], if (i == 6) 0f else (Math.PI.toFloat() / 2f), 1f, 1f, 1f)
+                    }
                 }
             }
         }
@@ -812,7 +867,8 @@ class TitanGLRenderer(
         tr: Float = 1f,
         tg: Float = 1f,
         tb: Float = 1f,
-        shadowOpacity: Float = 0f
+        shadowOpacity: Float = 0f,
+        textureId: Int = 0
     ) {
         val isShadow = shadowOpacity > 0f
         if (isShadow != shadowPassActive) {
@@ -820,6 +876,15 @@ class TitanGLRenderer(
             shadowPassActive = isShadow
         }
         if (isShadow) GLES30.glUniform1f(uShadowOpacityLoc, shadowOpacity.coerceIn(0f, 0.24f))
+        val useTexture = textureId > 0 && mesh.strideFloats >= 12 && !isShadow
+        if (useTexture != texturePassActive) {
+            GLES30.glUniform1i(uUseTextureLoc, if (useTexture) 1 else 0)
+            texturePassActive = useTexture
+        }
+        if (useTexture) {
+            GLES30.glActiveTexture(GLES30.GL_TEXTURE0)
+            GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, textureId)
+        }
 
         Matrix.setIdentityM(modelMatrix, 0)
         Matrix.translateM(modelMatrix, 0, x, y, z)
@@ -832,7 +897,7 @@ class TitanGLRenderer(
         GLES30.glUniform3f(uTintLoc, tr, tg, tb)
 
         GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, mesh.vboId)
-        val stride = 10 * 4
+        val stride = mesh.strideFloats * 4
         GLES30.glEnableVertexAttribArray(0)
         GLES30.glVertexAttribPointer(0, 3, GLES30.GL_FLOAT, false, stride, 0)
         GLES30.glEnableVertexAttribArray(1)
@@ -841,6 +906,14 @@ class TitanGLRenderer(
         GLES30.glVertexAttribPointer(2, 3, GLES30.GL_FLOAT, false, stride, 6 * 4)
         GLES30.glEnableVertexAttribArray(3)
         GLES30.glVertexAttribPointer(3, 1, GLES30.GL_FLOAT, false, stride, 9 * 4)
+        if (mesh.strideFloats >= 12) {
+            GLES30.glEnableVertexAttribArray(4)
+            GLES30.glVertexAttribPointer(4, 2, GLES30.GL_FLOAT, false, stride, 10 * 4)
+            uvAttributeEnabled = true
+        } else if (uvAttributeEnabled) {
+            GLES30.glDisableVertexAttribArray(4)
+            uvAttributeEnabled = false
+        }
 
         GLES30.glDrawArrays(GLES30.GL_TRIANGLES, 0, mesh.vertexCount)
         currentDrawCalls++
@@ -856,7 +929,62 @@ class TitanGLRenderer(
         GLES30.glBufferData(GLES30.GL_ARRAY_BUFFER, byteSize, buffer, GLES30.GL_STATIC_DRAW)
         GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, 0)
         totalGpuBufferBytes += byteSize
-        return GpuMesh(ids[0], data.vertexCount, byteSize)
+        return GpuMesh(ids[0], data.vertexCount, byteSize, strideFloats = 10)
+    }
+
+    private fun loadPackedMesh(assetPath: String): GpuMesh? {
+        val assets = assetManager ?: return null
+        return try {
+            val bytes = assets.open(assetPath).use { it.readBytes() }
+            require(bytes.size >= 12) { "Packed mesh header is truncated: $assetPath" }
+            val source = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+            require(source.get().toInt() == 'T'.code && source.get().toInt() == 'M'.code &&
+                source.get().toInt() == 'S'.code && source.get().toInt() == 'H'.code) {
+                "Packed mesh magic mismatch: $assetPath"
+            }
+            val version = source.int
+            val vertexCount = source.int
+            require(version == 1 && vertexCount > 0 && vertexCount % 3 == 0 &&
+                bytes.size == 12 + vertexCount * 12 * 4) { "Invalid packed mesh: $assetPath" }
+            val floatBuffer = ByteBuffer.allocateDirect(vertexCount * 12 * 4)
+                .order(ByteOrder.nativeOrder()).asFloatBuffer()
+            for (i in 0 until vertexCount * 12) floatBuffer.put(source.float)
+            floatBuffer.position(0)
+            val ids = IntArray(1)
+            GLES30.glGenBuffers(1, ids, 0)
+            val byteSize = vertexCount * 12 * 4
+            GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, ids[0])
+            GLES30.glBufferData(GLES30.GL_ARRAY_BUFFER, byteSize, floatBuffer, GLES30.GL_STATIC_DRAW)
+            GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, 0)
+            totalGpuBufferBytes += byteSize
+            GpuMesh(ids[0], vertexCount, byteSize, strideFloats = 12)
+        } catch (e: Exception) {
+            LocalDiagnosticLogger.logError("TitanGL", "Could not load scenery mesh $assetPath: ${e.message}")
+            null
+        }
+    }
+
+    private fun loadBaseColorTexture(assetPath: String): Int {
+        val assets = assetManager ?: return 0
+        return try {
+            val bitmap = assets.open(assetPath).use { BitmapFactory.decodeStream(it) } ?: return 0
+            val ids = IntArray(1)
+            GLES30.glGenTextures(1, ids, 0)
+            GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, ids[0])
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_LINEAR_MIPMAP_LINEAR)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_REPEAT)
+            GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_REPEAT)
+            GLUtils.texImage2D(GLES30.GL_TEXTURE_2D, 0, bitmap, 0)
+            GLES30.glGenerateMipmap(GLES30.GL_TEXTURE_2D)
+            GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, 0)
+            totalTextureBytes += bitmap.width * bitmap.height * 4 * 4 / 3
+            bitmap.recycle()
+            ids[0]
+        } catch (e: Exception) {
+            LocalDiagnosticLogger.logError("TitanGL", "Could not load scenery texture $assetPath: ${e.message}")
+            0
+        }
     }
 
     private fun compileProgram(vsSrc: String, fsSrc: String): Int {
@@ -907,6 +1035,7 @@ class TitanGLRenderer(
             layout(location = 1) in vec3 aNormal;
             layout(location = 2) in vec3 aColor;
             layout(location = 3) in float aEmissive;
+            layout(location = 4) in vec2 aUv;
 
             uniform mat4 uMVP;
             uniform mat4 uModel;
@@ -915,6 +1044,7 @@ class TitanGLRenderer(
             out vec3 vColor;
             out float vEmissive;
             out vec3 vWorldPos;
+            out vec2 vUv;
 
             void main() {
                 vec4 worldPos = uModel * vec4(aPos, 1.0);
@@ -922,6 +1052,7 @@ class TitanGLRenderer(
                 vNormal = mat3(uModel) * aNormal;
                 vColor = aColor;
                 vEmissive = aEmissive;
+                vUv = aUv;
                 gl_Position = uMVP * vec4(aPos, 1.0);
             }
         """
@@ -934,11 +1065,14 @@ class TitanGLRenderer(
             in vec3 vColor;
             in float vEmissive;
             in vec3 vWorldPos;
+            in vec2 vUv;
 
             uniform vec3 uLightDir;
             uniform vec3 uTint;
             uniform int uShadowMode;
             uniform float uShadowOpacity;
+            uniform int uUseTexture;
+            uniform sampler2D uBaseColorTexture;
 
             out vec4 fragColor;
 
@@ -951,8 +1085,10 @@ class TitanGLRenderer(
                 vec3 l = normalize(uLightDir);
                 float diff = max(dot(n, l), 0.0);
                 float rim = pow(1.0 - max(n.y, 0.0), 2.0) * 0.25;
-                vec3 lit = vColor * uTint * (0.34 + 0.72 * diff + rim);
-                vec3 finalCol = mix(lit, vColor * uTint * 1.35, clamp(vEmissive, 0.0, 1.0));
+                vec3 baseColor = vColor;
+                if (uUseTexture == 1) baseColor *= texture(uBaseColorTexture, vUv).rgb;
+                vec3 lit = baseColor * uTint * (0.34 + 0.72 * diff + rim);
+                vec3 finalCol = mix(lit, baseColor * uTint * 1.35, clamp(vEmissive, 0.0, 1.0));
                 float dist = length(vWorldPos.xz);
                 float fog = clamp((dist - 42.0) / 55.0, 0.0, 0.72);
                 vec3 fogColor = vec3(0.043, 0.059, 0.078);

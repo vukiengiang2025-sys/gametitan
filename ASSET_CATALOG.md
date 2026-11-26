@@ -10,13 +10,13 @@
 - **Procedural PCM Audio Bank (`ProceduralAudioEngine.kt`):** Âm thanh tổng hợp thời gian thực offline qua `AudioTrack`.
 - **Bundled Google Fonts (`res/font/`):** `Orbitron`, `Space Grotesk`, `JetBrains Mono` (`SIL OFL 1.1`).
 - **Custom Studio UI Art (`res/drawable/`):** `img_titan_icon_1795625512468.jpg`, `img_hangar_hero_1795625513651.jpg`.
-- **Mission battlefield dressing (`TitanGLRenderer.kt`):** Mesh nhẹ dựng độc lập từ primitive của dự án (thùng tiếp tế, phuy, tủ điện, máy phát), chỉ lấy cảm hứng chủ đề và không sao chép geometry/texture asset CC0. Tối đa 8 vật thể phi va chạm được cull theo khoảng cách và đổi sắc theo Sector; đây là cảnh nền, không phải vật cản gameplay. Các GLB CC0 hiện có vẫn được nạp trong Filament Lab. GLB môi trường bổ sung còn ở trạng thái staged, chưa được thêm vào APK chiến đấu; scenery procedural mới chưa được benchmark trên thiết bị Android thật.
+- **Mission battlefield dressing (`TitanGLRenderer.kt`, GLES 3.0):** Ba asset môi trường Poly Haven CC0 đã được tích hợp vào gameplay: Barrel_02, utility_box_02 và steel_frame_shelves_01. Tối đa 8 vật thể phi va chạm được cull theo khoảng cách; 6 instance dùng mesh/texture imported và 2 crate giữ procedural. Meshes được chuyển offline sang `TMSH` (12 floats/vertex) + base-color JPEG 512px để bổ sung UV/sampler vào GLES renderer hiện có; không chuyển gameplay sang Filament. Mesh procedural tương ứng vẫn là fallback nếu asset không nạp được. Asset GLB gốc và giấy phép CC0 được giữ trong `game_assets/`; bản runtime là derivative. Tích hợp đã kiểm tra cấu trúc/dung lượng đầu ra và mã nguồn; chưa build hay benchmark/device QA trên Redmi 15 5G.
 
 ## 2. Tài Nguyên CC0 1.0 Đã Tải Sẵn Trong Kho Universal (`game_assets/`)
 - **Môi trường & Đạo cụ chiến trường (Staged GLB 2.0 trong `game_assets/processed/environments/`):**
-  - `Barrel_02_1k.glb` (Poly Haven CC0 1.0 — 2.688 tris)
-  - `steel_frame_shelves_01_1k.glb` (Poly Haven CC0 1.0 — 4.348 tris)
-  - `utility_box_02_1k.glb` (Poly Haven CC0 1.0 — 6.268 tris)
+  - `Barrel_02_1k.glb` (Poly Haven CC0 1.0 — 2.688 tris; runtime `scenery/barrel_02.mesh` + JPEG; `INTEGRATED_GAMEPLAY_GLES_UNQA`)
+  - `steel_frame_shelves_01_1k.glb` (Poly Haven CC0 1.0 — 4.348 tris; runtime scaled 0.12x; `INTEGRATED_GAMEPLAY_GLES_UNQA`)
+  - `utility_box_02_1k.glb` (Poly Haven CC0 1.0 — 6.268 tris; runtime `scenery/utility_box_02.mesh` + JPEG; `INTEGRATED_GAMEPLAY_GLES_UNQA`)
   - `abandoned_tank_farm_01_1k.hdr` (Poly Haven CC0 1.0 — 1K HDRI, cần `cmgen` sang KTX trước khi nạp IBL trực tiếp vào Filament).
 - **Vật liệu PBR 1K JPG + Godot `.tres` (`game_assets/processed/materials/`):**
   - `Metal049A`, `Concrete034`, `DiamondPlate008C`, `Asphalt012` (ambientCG CC0 1.0).

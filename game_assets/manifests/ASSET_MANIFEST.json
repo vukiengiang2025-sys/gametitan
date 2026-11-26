@@ -515,6 +515,9 @@
       "modification_allowed": true,
       "raw_path": "game_assets/raw/environments/Barrel_02/Barrel_02_1k.gltf",
       "processed_glb_path": "game_assets/processed/environments/Barrel_02_1k.glb",
+      "runtime_integration_status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+      "runtime_derivatives": ["app/src/main/assets/scenery/barrel_02.mesh", "app/src/main/assets/scenery/barrel_02_mat0_base.jpg"],
+      "runtime_note": "Static GLB converted offline to TMSH v1 (12 floats/vertex) and 512px base-color JPEG for TitanGLRenderer; visual/device QA pending.",
       "validation": {
         "valid": true,
         "glb_version": 2,
@@ -568,6 +571,9 @@
       "modification_allowed": true,
       "raw_path": "game_assets/raw/environments/steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf",
       "processed_glb_path": "game_assets/processed/environments/steel_frame_shelves_01_1k.glb",
+      "runtime_integration_status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+      "runtime_derivatives": ["app/src/main/assets/scenery/steel_frame_shelves_01.mesh", "app/src/main/assets/scenery/steel_frame_shelves_01_mat0_base.jpg"],
+      "runtime_note": "Static GLB converted offline to TMSH v1 and 512px base-color JPEG; gameplay placement uses scale 0.12 because source bounds are 21.4m tall; visual/device QA pending.",
       "validation": {
         "valid": true,
         "glb_version": 2,
@@ -621,6 +627,9 @@
       "modification_allowed": true,
       "raw_path": "game_assets/raw/environments/utility_box_02/utility_box_02_1k.gltf",
       "processed_glb_path": "game_assets/processed/environments/utility_box_02_1k.glb",
+      "runtime_integration_status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+      "runtime_derivatives": ["app/src/main/assets/scenery/utility_box_02.mesh", "app/src/main/assets/scenery/utility_box_02_mat0_base.jpg"],
+      "runtime_note": "Static GLB converted offline to TMSH v1 (12 floats/vertex) and 512px base-color JPEG for TitanGLRenderer; visual/device QA pending.",
       "validation": {
         "valid": true,
         "glb_version": 2,

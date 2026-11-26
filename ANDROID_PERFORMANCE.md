@@ -14,7 +14,9 @@
 - **Battlefield Audio & Contact Shadows:**
   - Bổ sung cue procedural đại bác xa, radio nhiễu và servo; ambience phát cách quãng 14–26 giây, có distance attenuation/pan và tiếp tục tuân theo volume, lifecycle, SoundPool cùng giới hạn stream hiện hữu.
   - Bóng dùng một radial-gradient mesh tái sử dụng, alpha blending và không dùng shadow map; bóng của địch chỉ bật từ MEDIUM, props chỉ bật ở HIGH để kiểm soát draw calls. Chưa benchmark trên thiết bị thật.
+- **Scenery CC0 trên GLES (`TitanGLRenderer.kt`):** Ba asset tĩnh được chuyển offline bằng `game_assets/scripts/convert_static_glb_for_gles.py` sang packed vertex 12-float (`position/normal/color/emissive/UV`) và base-color JPEG 512px; GL upload/decode chỉ chạy trên GL thread khi tạo context, không có I/O/GC mới trong render loop. Tổng VBO mesh là 1,915,812 bytes (~1.83 MiB); ba texture 512² với mipmaps dùng xấp xỉ 4 MiB GPU (uncompressed RGBA estimate). Tại HIGH và khi cả 8 props nằm trong tầm nhìn, 2 barrel + 2 utility box + 2 shelves tối đa ~26,608 triangles; culling hiện có giới hạn phạm vi. Procedural fallback giữ nguyên cho lỗi load. Đây là số tính theo dữ liệu, chưa phải benchmark FPS/VRAM thực tế.
 - **Hướng Màn Hình Động:** Hangar chạy Portrait giảm tải viewport 3D; chỉ mở viewport 3D toàn màn hình Landscape khi triển khai nhiệm vụ.
 
 ## 2. Giới Hạn Đo Đạc Trong Môi Trường Sandbox
 - Môi trường build cloud hiện tại **không có ADB hoặc thiết bị/Emulator gắn trực tiếp**, nên chưa có số liệu FPS, nhiệt độ hay GPU frame time đo trực tiếp trên phần cứng Android thực tế. Cần chạy kiểm thử thực địa trên thiết bị thật qua bảng `showPerformanceOverlay` tích hợp sẵn trong HUD.
+- Tích hợp scenery CC0 mới chưa được build hoặc chạy trên Redmi 15 5G; xác minh shader compile, hiển thị/culling, texture memory, FPS, nhiệt độ và GL errors vẫn thuộc cùng cổng device QA hiện hữu. GLES gameplay renderer và Filament Lab vẫn tách biệt.
