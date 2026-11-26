@@ -10,6 +10,7 @@
 - **Procedural PCM Audio Bank (`ProceduralAudioEngine.kt`):** Âm thanh tổng hợp thời gian thực offline qua `AudioTrack`.
 - **Bundled Google Fonts (`res/font/`):** `Orbitron`, `Space Grotesk`, `JetBrains Mono` (`SIL OFL 1.1`).
 - **Custom Studio UI Art (`res/drawable/`):** `img_titan_icon_1795625512468.jpg`, `img_hangar_hero_1795625513651.jpg`.
+- **Mission battlefield dressing (`TitanGLRenderer.kt`):** Mesh nhẹ dựng độc lập từ primitive của dự án (thùng tiếp tế, phuy, tủ điện, máy phát), chỉ lấy cảm hứng chủ đề và không sao chép geometry/texture asset CC0. Tối đa 8 vật thể phi va chạm được cull theo khoảng cách và đổi sắc theo Sector; đây là cảnh nền, không phải vật cản gameplay. Các GLB CC0 hiện có vẫn được nạp trong Filament Lab. GLB môi trường bổ sung còn ở trạng thái staged, chưa được thêm vào APK chiến đấu; scenery procedural mới chưa được benchmark trên thiết bị Android thật.
 
 ## 2. Tài Nguyên CC0 1.0 Đã Tải Sẵn Trong Kho Universal (`game_assets/`)
 - **Môi trường & Đạo cụ chiến trường (Staged GLB 2.0 trong `game_assets/processed/environments/`):**

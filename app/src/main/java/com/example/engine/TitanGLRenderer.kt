@@ -5,6 +5,7 @@ import android.opengl.GLSurfaceView
 import android.opengl.Matrix
 import com.example.domain.model.CameraMode
 import com.example.domain.model.ControlMode
+import com.example.domain.model.DistrictZone
 import com.example.domain.model.EnemyType
 import com.example.domain.model.GraphicsPreset
 import com.example.domain.model.MechCatalog
@@ -68,6 +69,19 @@ class TitanGLRenderer(
     private var enemyHunterMesh: GpuMesh? = null
     private var enemyAssaultMesh: GpuMesh? = null
     private var enemyBossMesh: GpuMesh? = null
+
+    private var supplyCrateMesh: GpuMesh? = null
+    private var fuelDrumMesh: GpuMesh? = null
+    private var utilityCabinetMesh: GpuMesh? = null
+    private var fieldGeneratorMesh: GpuMesh? = null
+    // Non-collidable visual dressing only; procedural meshes inspired by military prop themes.
+    // Positions stay away from the main combat lane and are created once, not per frame.
+    private val environmentPropPositions = arrayOf(
+        floatArrayOf(-27f, 0f, -19f), floatArrayOf(27f, 0f, -19f),
+        floatArrayOf(-28f, 0f, 17f), floatArrayOf(28f, 0f, 17f),
+        floatArrayOf(-21f, 0f, -29f), floatArrayOf(21f, 0f, -29f),
+        floatArrayOf(-31f, 0f, 1f), floatArrayOf(31f, 0f, 1f)
+    )
 
     // Dynamic Mech part meshes (rebuilt when loadout/class changes or GL context recreates)
     private var mechHeadMesh: GpuMesh? = null
@@ -140,6 +154,35 @@ class TitanGLRenderer(
         groundMesh = uploadMesh(ProceduralMeshBuilder.buildGroundGrid(75f, 10f))
         humanMesh = uploadMesh(ProceduralMeshBuilder.buildHumanFigure())
         unitCube = uploadMesh(ProceduralMeshBuilder.buildUnitCube(1f, 1f, 1f, 0f))
+        supplyCrateMesh = uploadMesh(
+            ProceduralMeshBuilder.combine(
+                ProceduralMeshBuilder.buildBox(2.0f, 1.35f, 1.45f, 0.34f, 0.27f, 0.18f),
+                ProceduralMeshBuilder.buildBox(2.12f, 0.16f, 1.55f, 0.72f, 0.40f, 0.12f, 0.1f, 0f, 0.48f, 0f),
+                ProceduralMeshBuilder.buildBox(0.16f, 1.40f, 1.56f, 0.72f, 0.40f, 0.12f, 0.1f)
+            )
+        )
+        fuelDrumMesh = uploadMesh(
+            ProceduralMeshBuilder.combine(
+                ProceduralMeshBuilder.buildBox(0.92f, 1.42f, 0.92f, 0.30f, 0.34f, 0.34f),
+                ProceduralMeshBuilder.buildBox(0.98f, 0.14f, 0.98f, 0.78f, 0.30f, 0.12f, 0.05f, 0f, 0.38f, 0f),
+                ProceduralMeshBuilder.buildBox(0.98f, 0.14f, 0.98f, 0.78f, 0.30f, 0.12f, 0.05f, 0f, -0.38f, 0f)
+            )
+        )
+        utilityCabinetMesh = uploadMesh(
+            ProceduralMeshBuilder.combine(
+                ProceduralMeshBuilder.buildBox(1.1f, 2.2f, 0.75f, 0.22f, 0.30f, 0.34f),
+                ProceduralMeshBuilder.buildBox(0.68f, 0.78f, 0.10f, 0.0f, 0.76f, 0.86f, 0.8f, 0f, 0.22f, 0.42f),
+                ProceduralMeshBuilder.buildBox(0.82f, 0.10f, 0.12f, 0.68f, 0.74f, 0.76f, 0f, 0f, -0.35f, 0.43f)
+            )
+        )
+        fieldGeneratorMesh = uploadMesh(
+            ProceduralMeshBuilder.combine(
+                ProceduralMeshBuilder.buildBox(1.8f, 1.35f, 1.15f, 0.27f, 0.32f, 0.31f),
+                ProceduralMeshBuilder.buildBox(1.92f, 0.14f, 1.2f, 0.95f, 0.55f, 0.12f, 0.1f, 0f, 0.5f, 0f),
+                ProceduralMeshBuilder.buildBox(0.22f, 0.75f, 0.16f, 0.0f, 0.82f, 0.90f, 0.9f, 0.48f, 0f, 0.62f),
+                ProceduralMeshBuilder.buildBox(0.22f, 0.75f, 0.16f, 0.0f, 0.82f, 0.90f, 0.9f, -0.48f, 0f, 0.62f)
+            )
+        )
 
         enemyScoutMesh = uploadMesh(
             ProceduralMeshBuilder.combine(
@@ -267,6 +310,8 @@ class TitanGLRenderer(
                     drawMesh(cube, node.x, bob, node.z, sim.totalElapsedSec * 1.8f, 0.85f, 0.85f, 0.85f, r * 1.4f, g * 1.4f, b * 1.4f)
                 }
             }
+
+            drawBattlefieldDressing(sim, camTargetX, camTargetZ, maxCullDist)
 
             if (sim.mode == ControlMode.HUMAN || sim.isTransitioningCockpit) {
                 humanMesh?.let {
@@ -417,6 +462,36 @@ class TitanGLRenderer(
             parts = mech.parts,
             shieldActive = false
         )
+    }
+
+    private fun drawBattlefieldDressing(sim: GameSimulation, targetX: Float, targetZ: Float, maxCullDist: Float) {
+        val zone = sim.currentMission.district
+        val tintR: Float
+        val tintG: Float
+        val tintB: Float
+        when (zone) {
+            DistrictZone.RESIDENTIAL_RUINS -> { tintR = 0.90f; tintG = 0.78f; tintB = 0.60f }
+            DistrictZone.INDUSTRIAL_YARD -> { tintR = 1.0f; tintG = 0.86f; tintB = 0.68f }
+            DistrictZone.MILITARY_BUNKER -> { tintR = 0.72f; tintG = 0.92f; tintB = 0.77f }
+            DistrictZone.RESEARCH_LAB -> { tintR = 0.72f; tintG = 0.90f; tintB = 1.0f }
+            DistrictZone.ALIEN_FORTRESS -> { tintR = 0.92f; tintG = 0.70f; tintB = 1.0f }
+        }
+        for (i in environmentPropPositions.indices) {
+            val pos = environmentPropPositions[i]
+            if (hypot(pos[0] - targetX, pos[2] - targetZ) > maxCullDist) continue
+            when (i) {
+                0, 3 -> supplyCrateMesh?.let { drawMesh(it, pos[0], 0.78f, pos[2], 0.15f, 1f, 1f, 1f) }
+                1, 4 -> fuelDrumMesh?.let {
+                    drawMesh(it, pos[0], 0.72f, pos[2], 0.25f, 1f, 1f, 1f, tintR, tintG, tintB)
+                }
+                2, 5 -> utilityCabinetMesh?.let {
+                    drawMesh(it, pos[0], 1.1f, pos[2], if (i == 2) 0f else Math.PI.toFloat(), 1f, 1f, 1f, tintR, tintG, tintB)
+                }
+                else -> fieldGeneratorMesh?.let {
+                    drawMesh(it, pos[0], 0.70f, pos[2], if (i == 6) 0f else (Math.PI.toFloat() / 2f), 1f, 1f, 1f)
+                }
+            }
+        }
     }
 
     private fun computeWorldPos(
