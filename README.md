@@ -21,3 +21,7 @@
 - `ASSET_CATALOG.md` & `ASSET_LICENSES.md` — Danh mục tài nguyên CC0 hợp pháp (Kenney, Quaternius, Poly Haven, ambientCG, Freesound).
 - `ART_DIRECTION.md` — Định hướng mỹ thuật Stylized 3D High-Detail.
 - `ANDROID_PERFORMANCE.md` — Ngân sách khung hình, LOD, Frustum Culling, Graphics Presets.
+
+## GitHub Actions — Tự Động Build APK
+
+Workflow `.github/workflows/build-apk.yml` tự chạy khi push, mở/cập nhật pull request hoặc chạy thủ công từ tab **Actions**. Workflow cài Java 17, Android SDK 36.1 và Gradle 9.3.1, build `:app:assembleDebug`, rồi lưu `app-debug.apk` thành artifact trong 14 ngày. Tải APK tại **Actions → Android Debug APK → lần chạy thành công → Artifacts**. Đây là APK debug để cài thử, không phải bản release đã ký bằng keystore phát hành.

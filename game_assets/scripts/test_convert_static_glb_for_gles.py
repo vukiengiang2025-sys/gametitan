@@ -18,17 +18,19 @@ from convert_static_glb_for_gles import convert  # noqa: E402
 
 
 class StaticGlbGlesConverterTest(unittest.TestCase):
-    def test_staged_scenery_outputs_valid_runtime_assets(self) -> None:
+    def test_static_props_output_valid_runtime_assets(self) -> None:
         sources = {
-            "Barrel_02_1k.glb": ("barrel_02", 2688),
-            "utility_box_02_1k.glb": ("utility_box_02", 6268),
-            "steel_frame_shelves_01_1k.glb": ("steel_frame_shelves_01", 4348),
+            "environments/Barrel_02_1k.glb": ("barrel_02", 2688),
+            "environments/utility_box_02_1k.glb": ("utility_box_02", 6268),
+            "environments/steel_frame_shelves_01_1k.glb": ("steel_frame_shelves_01", 4348),
+            "props/Barrel_01_1k.glb": ("barrel_01", 2682),
+            "props/utility_box_01_1k.glb": ("utility_box_01", 4404),
         }
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp)
-            for source_name, (stem, expected_triangles) in sources.items():
+            for relative_path, (stem, expected_triangles) in sources.items():
                 result = convert(
-                    REPO_ROOT / "game_assets/processed/environments" / source_name,
+                    REPO_ROOT / "game_assets/processed" / relative_path,
                     output,
                     stem,
                 )

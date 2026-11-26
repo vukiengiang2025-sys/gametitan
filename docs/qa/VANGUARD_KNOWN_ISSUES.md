@@ -49,7 +49,7 @@
 | `OPEN-03` | Trung bình | `FilamentPrototypeView` là module Lab PBR độc lập (`Settings -> Filament Lab`), chưa thay thế `TitanGLRenderer` trong màn hình `GameplayScreen` cho tới khi Adreno QA đạt chuẩn | **Chủ đích kiến trúc** |
 | `OPEN-04` | Thấp | Release APK có R8 minify đã xác minh, nhưng chưa ký `.aab`/`.apk` Release do không có keystore riêng (`my-upload-key.jks`) trong container | **Chờ keystore người dùng** |
 | `OPEN-05` | Thấp | `FilamentPrototypeView` dùng `UbershaderProvider` (shader đa năng của Filament gltfio) thay vì `.filamat` biên dịch trước — cần kiểm tra shader warmup / first-frame hitch trên Adreno | **Cần đo trên Redmi 15 5G** |
-| `OPEN-06` | Trung bình | Ba prop Poly Haven CC0 mới (Barrel_02, utility_box_02, steel_frame_shelves_01) đã nối vào GLES gameplay qua TMSH/UV/base-color texture, nhưng chưa build hoặc chạy trên Android; cần kiểm tra shader compile, scale/vị trí, texture upload, lỗi GL và chi phí FPS/RAM | **Chờ cùng vòng QA Redmi 15 5G; procedural fallback còn giữ** |
+| `OPEN-06` | Trung bình | Năm prop Poly Haven CC0 (Barrel_01/02, utility_box_01/02, steel_frame_shelves_01) đã nối vào GLES gameplay qua TMSH/UV/base-color texture; hai model mới thay variant tại slot scenery đã có nên không tăng số draw calls. Chưa build hoặc chạy trên Android; cần kiểm tra shader compile, scale/vị trí, texture upload, lỗi GL và chi phí FPS/RAM | **Chờ cùng vòng QA Redmi 15 5G; procedural fallback còn giữ** |
 
 ---
 

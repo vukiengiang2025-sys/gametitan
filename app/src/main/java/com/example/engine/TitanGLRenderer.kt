@@ -94,10 +94,14 @@ class TitanGLRenderer(
     private var utilityCabinetMesh: GpuMesh? = null
     private var fieldGeneratorMesh: GpuMesh? = null
     private var importedBarrelMesh: GpuMesh? = null
+    private var importedBarrel01Mesh: GpuMesh? = null
     private var importedUtilityBoxMesh: GpuMesh? = null
+    private var importedUtilityBox01Mesh: GpuMesh? = null
     private var importedShelvesMesh: GpuMesh? = null
     private var importedBarrelTexture = 0
+    private var importedBarrel01Texture = 0
     private var importedUtilityBoxTexture = 0
+    private var importedUtilityBox01Texture = 0
     private var importedShelvesTexture = 0
     // Non-collidable scenery instances; positions stay away from the combat lane.
     private val environmentPropPositions = arrayOf(
@@ -221,10 +225,14 @@ class TitanGLRenderer(
         )
 
         importedBarrelMesh = loadPackedMesh("scenery/barrel_02.mesh")
+        importedBarrel01Mesh = loadPackedMesh("scenery/barrel_01.mesh")
         importedUtilityBoxMesh = loadPackedMesh("scenery/utility_box_02.mesh")
+        importedUtilityBox01Mesh = loadPackedMesh("scenery/utility_box_01.mesh")
         importedShelvesMesh = loadPackedMesh("scenery/steel_frame_shelves_01.mesh")
         importedBarrelTexture = loadBaseColorTexture("scenery/barrel_02_mat0_base.jpg")
+        importedBarrel01Texture = loadBaseColorTexture("scenery/barrel_01_mat0_base.jpg")
         importedUtilityBoxTexture = loadBaseColorTexture("scenery/utility_box_02_mat0_base.jpg")
+        importedUtilityBox01Texture = loadBaseColorTexture("scenery/utility_box_01_mat0_base.jpg")
         importedShelvesTexture = loadBaseColorTexture("scenery/steel_frame_shelves_01_mat0_base.jpg")
 
         enemyScoutMesh = uploadMesh(
@@ -621,19 +629,25 @@ class TitanGLRenderer(
             when (i) {
                 0, 3 -> supplyCrateMesh?.let { drawMesh(it, pos[0], 0.78f, pos[2], 0.15f, 1f, 1f, 1f) }
                 1, 4 -> {
-                    val mesh = importedBarrelMesh
-                    if (mesh != null && importedBarrelTexture > 0) {
+                    val isBarrel02 = i == 1
+                    val mesh = if (isBarrel02) importedBarrelMesh else importedBarrel01Mesh
+                    val texture = if (isBarrel02) importedBarrelTexture else importedBarrel01Texture
+                    if (mesh != null && texture > 0) {
                         drawMesh(mesh, pos[0], 0f, pos[2], 0.25f, 1.45f, 1.15f, 1.45f,
-                            tintR, tintG, tintB, textureId = importedBarrelTexture)
+                            tintR, tintG, tintB, textureId = texture)
                     } else fuelDrumMesh?.let {
                         drawMesh(it, pos[0], 0.72f, pos[2], 0.25f, 1f, 1f, 1f, tintR, tintG, tintB)
                     }
                 }
                 2, 5 -> {
-                    val mesh = importedUtilityBoxMesh
-                    if (mesh != null && importedUtilityBoxTexture > 0) {
+                    val isUtilityBox02 = i == 2
+                    val mesh = if (isUtilityBox02) importedUtilityBoxMesh else importedUtilityBox01Mesh
+                    val texture = if (isUtilityBox02) importedUtilityBoxTexture else importedUtilityBox01Texture
+                    if (mesh != null && texture > 0) {
+                        val scaleX = if (isUtilityBox02) 1.1f else 1.8f
+                        val scaleZ = if (isUtilityBox02) 1.1f else 1.15f
                         drawMesh(mesh, pos[0], 0f, pos[2], if (i == 2) 0f else Math.PI.toFloat(),
-                            1.1f, 1.05f, 1.1f, tintR, tintG, tintB, textureId = importedUtilityBoxTexture)
+                            scaleX, 1.05f, scaleZ, tintR, tintG, tintB, textureId = texture)
                     } else utilityCabinetMesh?.let {
                         drawMesh(it, pos[0], 1.1f, pos[2], if (i == 2) 0f else Math.PI.toFloat(),
                             1f, 1f, 1f, tintR, tintG, tintB)

@@ -145,7 +145,13 @@
           "depth_z": 0.563
         },
         "bin_chunk_bytes": 690240
-      }
+      },
+      "runtime_integration_status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+      "runtime_derivatives": [
+        "app/src/main/assets/scenery/barrel_01.mesh",
+        "app/src/main/assets/scenery/barrel_01_mat0_base.jpg"
+      ],
+      "runtime_note": "Static, single-node CC0 prop is used as one existing GLES scenery variant; its original GLB remains available in the Filament Lab. Device QA pending."
     },
     {
       "id": "utility_box_01",
@@ -199,7 +205,13 @@
           "depth_z": 0.432
         },
         "bin_chunk_bytes": 1974304
-      }
+      },
+      "runtime_integration_status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+      "runtime_derivatives": [
+        "app/src/main/assets/scenery/utility_box_01.mesh",
+        "app/src/main/assets/scenery/utility_box_01_mat0_base.jpg"
+      ],
+      "runtime_note": "Static, single-node CC0 prop is used as one existing GLES scenery variant; its original GLB remains available in the Filament Lab. Device QA pending."
     },
     {
       "id": "portable_generator",
@@ -516,8 +528,11 @@
       "raw_path": "game_assets/raw/environments/Barrel_02/Barrel_02_1k.gltf",
       "processed_glb_path": "game_assets/processed/environments/Barrel_02_1k.glb",
       "runtime_integration_status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
-      "runtime_derivatives": ["app/src/main/assets/scenery/barrel_02.mesh", "app/src/main/assets/scenery/barrel_02_mat0_base.jpg"],
-      "runtime_note": "Static GLB converted offline to TMSH v1 (12 floats/vertex) and 512px base-color JPEG for TitanGLRenderer; visual/device QA pending.",
+      "runtime_derivatives": [
+        "app/src/main/assets/scenery/barrel_02.mesh",
+        "app/src/main/assets/scenery/barrel_02_mat0_base.jpg"
+      ],
+      "runtime_note": "Static CC0 prop converted offline for TitanGLRenderer GLES gameplay; procedural fallback retained. Device QA pending.",
       "validation": {
         "valid": true,
         "glb_version": 2,
@@ -572,8 +587,11 @@
       "raw_path": "game_assets/raw/environments/steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf",
       "processed_glb_path": "game_assets/processed/environments/steel_frame_shelves_01_1k.glb",
       "runtime_integration_status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
-      "runtime_derivatives": ["app/src/main/assets/scenery/steel_frame_shelves_01.mesh", "app/src/main/assets/scenery/steel_frame_shelves_01_mat0_base.jpg"],
-      "runtime_note": "Static GLB converted offline to TMSH v1 and 512px base-color JPEG; gameplay placement uses scale 0.12 because source bounds are 21.4m tall; visual/device QA pending.",
+      "runtime_derivatives": [
+        "app/src/main/assets/scenery/steel_frame_shelves_01.mesh",
+        "app/src/main/assets/scenery/steel_frame_shelves_01_mat0_base.jpg"
+      ],
+      "runtime_note": "Static CC0 prop converted offline for TitanGLRenderer GLES gameplay at scale 0.12; procedural fallback retained. Device QA pending.",
       "validation": {
         "valid": true,
         "glb_version": 2,
@@ -628,8 +646,11 @@
       "raw_path": "game_assets/raw/environments/utility_box_02/utility_box_02_1k.gltf",
       "processed_glb_path": "game_assets/processed/environments/utility_box_02_1k.glb",
       "runtime_integration_status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
-      "runtime_derivatives": ["app/src/main/assets/scenery/utility_box_02.mesh", "app/src/main/assets/scenery/utility_box_02_mat0_base.jpg"],
-      "runtime_note": "Static GLB converted offline to TMSH v1 (12 floats/vertex) and 512px base-color JPEG for TitanGLRenderer; visual/device QA pending.",
+      "runtime_derivatives": [
+        "app/src/main/assets/scenery/utility_box_02.mesh",
+        "app/src/main/assets/scenery/utility_box_02_mat0_base.jpg"
+      ],
+      "runtime_note": "Static CC0 prop converted offline for TitanGLRenderer GLES gameplay; procedural fallback retained. Device QA pending.",
       "validation": {
         "valid": true,
         "glb_version": 2,

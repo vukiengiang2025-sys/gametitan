@@ -175,16 +175,18 @@ def convert(path: Path, output: Path, stem: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source-dir", type=Path, default=Path("game_assets/processed/environments"))
+    parser.add_argument("--source-dir", type=Path, default=Path("game_assets/processed"))
     parser.add_argument("--output-dir", type=Path, default=Path("app/src/main/assets/scenery"))
     args = parser.parse_args()
     assets = (
-        ("Barrel_02_1k.glb", "barrel_02"),
-        ("utility_box_02_1k.glb", "utility_box_02"),
-        ("steel_frame_shelves_01_1k.glb", "steel_frame_shelves_01"),
+        ("environments/Barrel_02_1k.glb", "barrel_02"),
+        ("environments/utility_box_02_1k.glb", "utility_box_02"),
+        ("environments/steel_frame_shelves_01_1k.glb", "steel_frame_shelves_01"),
+        ("props/Barrel_01_1k.glb", "barrel_01"),
+        ("props/utility_box_01_1k.glb", "utility_box_01"),
     )
-    for filename, stem in assets:
-        result = convert(args.source_dir / filename, args.output_dir, stem)
+    for relative_path, stem in assets:
+        result = convert(args.source_dir / relative_path, args.output_dir, stem)
         print(json.dumps(result, ensure_ascii=False))
 
 
