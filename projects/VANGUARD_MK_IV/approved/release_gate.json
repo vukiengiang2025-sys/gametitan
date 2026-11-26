@@ -1,0 +1,22 @@
+{
+  "project_id": "VANGUARD_MK_IV",
+  "status": "AWAITING_REAL_DEVICE_QA",
+  "target_qa_device": "Redmi 15 5G",
+  "device_qa_passed": false,
+  "qa_checklist_ref": "docs/qa/VANGUARD_DEVICE_TEST_CHECKLIST.md",
+  "approved_apk_models": [
+    "vanguard_modular_1k",
+    "ammo_box",
+    "Barrel_01",
+    "utility_box_01",
+    "portable_generator"
+  ],
+  "approved_ui_and_fonts": [
+    "img_hangar_hero",
+    "img_titan_icon",
+    "font_orbitron",
+    "font_space_grotesk",
+    "font_jetbrains_mono"
+  ],
+  "freeze_policy": "Do not replace or mutate vanguard_modular_1k.glb or its 5 bundled APK models until Redmi 15 5G Device QA is signed off."
+}

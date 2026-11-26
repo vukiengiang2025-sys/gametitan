@@ -1,0 +1,16 @@
+{
+  "project_id": "TITAN_LAST_PILOT",
+  "staging_policy": "Shared CC0 1.0 assets from asset_library/validated/ may be tested in TITAN candidates/ and godot4 exports without entering app/src/main/assets/models/.",
+  "candidate_assets": [
+    "Barrel_02",
+    "steel_frame_shelves_01",
+    "utility_box_02",
+    "Asphalt012",
+    "Concrete034",
+    "abandoned_tank_farm_01",
+    "old_military_compressor",
+    "power_box_01",
+    "vintage_spacecraft_instrument",
+    "rusted_wheel_rim_01"
+  ]
+}

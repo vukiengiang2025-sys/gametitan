@@ -1,6 +1,6 @@
-# TITAN: LAST PILOT — LICENSE & PROVENANCE MANIFEST
+# TITAN: LAST PILOT & VANGUARD MK-IV — LICENSE & PROVENANCE MANIFEST
 
-Policy: **Strict CC0 1.0 Universal** for all external 3D models, HDRIs, and PBR materials + **Apache 2.0** for Google Filament SDK.
+Policy: **Strict CC0 1.0 Universal** for all external 3D models, HDRIs, and PBR materials + **SIL OFL 1.1** for Fonts + **Apache 2.0** for Filament/AndroidX.
 
 | Asset ID | Category | Source | Author | License | Attribution Required | SHA-256 (Archive / Processed GLB) |
 |---|---|---|---|---|---|---|
@@ -11,10 +11,22 @@ Policy: **Strict CC0 1.0 Universal** for all external 3D models, HDRIs, and PBR 
 | `abandoned_tank_farm_01` | hdri_environment | [Poly Haven](https://polyhaven.com/a/abandoned_tank_farm_01) | Sergej Majboroda | [CC0 1.0](https://polyhaven.com/license) | No | `6cc11a88e0a6a005...` |
 | `Metal049A` | pbr_material | [ambientCG](https://ambientcg.com/view?id=Metal049A) | Lennart Demes (ambientCG) | [CC0 1.0](https://docs.ambientcg.com/license/) | No | `4f6a79e535261ab5...` |
 | `Concrete034` | pbr_material | [ambientCG](https://ambientcg.com/view?id=Concrete034) | Lennart Demes (ambientCG) | [CC0 1.0](https://docs.ambientcg.com/license/) | No | `5839d284d94ffb8d...` |
+| `modular_industrial_pipes_01` | mech_component_cc0 | [Poly Haven](https://polyhaven.com/a/modular_industrial_pipes_01) | Jorge Camacho | [CC0 1.0](https://polyhaven.com/license) | No | `2e11e1a7dabd56b1...` |
+| `old_military_compressor` | mech_component_cc0 | [Poly Haven](https://polyhaven.com/a/old_military_compressor) | Brian Speight | [CC0 1.0](https://polyhaven.com/license) | No | `cb4f993728977131...` |
+| `power_box_01` | mech_component_cc0 | [Poly Haven](https://polyhaven.com/a/power_box_01) | Rico Cilliers, Yann Kervran | [CC0 1.0](https://polyhaven.com/license) | No | `b46efdf668ec2d4e...` |
+| `vintage_spacecraft_instrument` | mech_component_cc0 | [Poly Haven](https://polyhaven.com/a/vintage_spacecraft_instrument) | Michał Wiśniewski | [CC0 1.0](https://polyhaven.com/license) | No | `db5ce4010cef9687...` |
+| `rusted_wheel_rim_01` | mech_component_cc0 | [Poly Haven](https://polyhaven.com/a/rusted_wheel_rim_01) | John Hutcheson | [CC0 1.0](https://polyhaven.com/license) | No | `2dd5797a812d482f...` |
+| `DiamondPlate008C` | pbr_material | [ambientCG](https://ambientcg.com/view?id=DiamondPlate008C) | Lennart Demes (ambientCG) | [CC0 1.0](https://docs.ambientcg.com/license/) | No | `1e0e3f7fa2350fdb...` |
+| `vanguard_modular_1k` | mech_modular_rigged | [TITAN Modular Mech Factory (Poly Haven + ambientCG CC0 Composite)](https://polyhaven.com/a/modular_industrial_pipes_01) | Jorge Camacho (Poly Haven), Lennart Demes (ambientCG), TITAN Studio Factory | [CC0 1.0](https://polyhaven.com/license) | No | `cf5f2e608b399861...` |
+| `Barrel_02` | environment_prop | [Poly Haven](https://polyhaven.com/a/Barrel_02) | Jorge Camacho | [CC0 1.0](https://polyhaven.com/license) | No | `0af4d654fac09a20...` |
+| `steel_frame_shelves_01` | environment_prop | [Poly Haven](https://polyhaven.com/a/steel_frame_shelves_01) | James Ray Cock | [CC0 1.0](https://polyhaven.com/license) | No | `8e06d5556c5e0ae3...` |
+| `utility_box_02` | environment_prop | [Poly Haven](https://polyhaven.com/a/utility_box_02) | James Ray Cock | [CC0 1.0](https://polyhaven.com/license) | No | `05897a5b8ae685e3...` |
+| `Asphalt012` | pbr_material | [ambientCG](https://ambientcg.com/view?id=Asphalt012) | Lennart Demes (ambientCG) | [CC0 1.0](https://docs.ambientcg.com/license/) | No | `c077e5d1b21a4333...` |
 
-## Runtime SDK Licenses
+## Runtime SDK & Typography Licenses
 - **Google Filament (`filament-android`, `gltfio-android`, `filament-utils-android`)**: Apache License 2.0 (`https://github.com/google/filament/blob/main/LICENSE`).
 - **Jetpack Compose / Room / AndroidX**: Apache License 2.0.
+- **Orbitron, Space Grotesk, JetBrains Mono (`res/font/*.ttf`)**: SIL Open Font License 1.1.
 
 ## Explicitly Rejected Non-CC0 Sources
 - Quaternius packs under Quaternius Attribution License (QAL)

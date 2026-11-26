@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "library_name": "Universal Military Sci-Fi Asset Library - V1",
+  "art_style": "Stylized Military Sci-Fi PBR",
+  "default_texture_resolution_px": 1024,
+  "strict_license_allowlist": [
+    "CC0 1.0",
+    "CC0 1.0 Universal (Public Domain Dedication)",
+    "SIL OFL 1.1",
+    "Apache 2.0",
+    "Project-Original"
+  ],
+  "profiles": {
+    "android-gles3": {
+      "display_name": "Android OpenGL ES 3.0",
+      "interchange_format": "glb_or_procedural",
+      "max_texture_width": 1024,
+      "max_texture_height": 1024,
+      "max_triangles_prop": 15000,
+      "max_triangles_hero": 25000,
+      "max_glb_size_mb": 6.0,
+      "normal_map_convention": "NormalGL",
+      "disallowed_extensions": [".blend", ".usdc", ".mtlx", ".hdr"],
+      "disallowed_filename_tokens": ["NormalDX"],
+      "requires_normals": true,
+      "requires_uv0": true,
+      "notes": "Targets low-memory Android devices running GLES 3.0; avoids 2K/4K textures and DirectX normal maps."
+    },
+    "android-filament": {
+      "display_name": "Android Google Filament 1.75.1 (gltfio)",
+      "interchange_format": "glb_2_0_self_contained",
+      "max_texture_width": 1024,
+      "max_texture_height": 1024,
+      "max_triangles_prop": 15000,
+      "max_triangles_hero": 25000,
+      "max_glb_size_mb": 6.0,
+      "requires_embedded_images": true,
+      "requires_pbr_metallic_roughness": true,
+      "requires_normals": true,
+      "requires_uv0": true,
+      "normal_map_convention": "NormalGL",
+      "hdri_requires_cmgen_ktx": true,
+      "disallowed_extensions": [".blend", ".usdc", ".mtlx"],
+      "disallowed_filename_tokens": ["NormalDX"],
+      "notes": "Strict glTF 2.0 binary container with embedded bufferView textures; raw .hdr needs cmgen KTX baking."
+    },
+    "godot4": {
+      "display_name": "Godot 4.x Mobile / Forward+",
+      "interchange_format": "glb_or_gltf_with_tres",
+      "max_texture_width": 2048,
+      "max_texture_height": 2048,
+      "max_triangles_prop": 30000,
+      "max_triangles_hero": 45000,
+      "max_glb_size_mb": 12.0,
+      "normal_map_convention": "NormalGL",
+      "supports_tres_materials": true,
+      "supports_hdr_world_environment": true,
+      "disallowed_extensions": [".blend", ".usdc", ".mtlx"],
+      "disallowed_filename_tokens": ["NormalDX"],
+      "notes": "Exports GLB 2.0, 1K PBR JPG/PNG maps, Godot .tres StandardMaterial3D definitions, and WorldEnvironment HDRIs."
+    }
+  }
+}

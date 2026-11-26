@@ -1,5 +1,7 @@
 package com.example.engine
 
+import com.example.domain.model.MechPartType
+
 /**
  * Supported 3D rendering backends in TITAN: LAST PILOT.
  * Allows GameSimulation & domain systems to remain completely independent
@@ -19,6 +21,88 @@ interface GameRenderer {
     fun getTelemetrySnapshot(): GraphicsDiagnosticsSnapshot
 }
 
+enum class PartDamageVisual(val labelVi: String) {
+    HEALTHY("Ổn định"),
+    DAMAGED("Hư hại"),
+    DESTROYED("Phá hủy")
+}
+
+data class VanguardPartNodeRule(
+    val partType: MechPartType,
+    val gltfNodes: List<String>,
+    val detachableAtZero: Boolean,
+    val extinguishEmissiveAtZero: Boolean,
+    val fxSocketName: String
+)
+
+object VanguardNinePartNodeMapping {
+    val rules: Map<MechPartType, VanguardPartNodeRule> = mapOf(
+        MechPartType.HEAD to VanguardPartNodeRule(
+            partType = MechPartType.HEAD,
+            gltfNodes = listOf("VANGUARD_HEAD"),
+            detachableAtZero = false,
+            extinguishEmissiveAtZero = true,
+            fxSocketName = "VANGUARD_HEAD"
+        ),
+        MechPartType.TORSO to VanguardPartNodeRule(
+            partType = MechPartType.TORSO,
+            gltfNodes = listOf("VANGUARD_TORSO"),
+            detachableAtZero = false,
+            extinguishEmissiveAtZero = false,
+            fxSocketName = "VANGUARD_TORSO"
+        ),
+        MechPartType.LEFT_ARM to VanguardPartNodeRule(
+            partType = MechPartType.LEFT_ARM,
+            gltfNodes = listOf("VANGUARD_LEFT_ARM"),
+            detachableAtZero = false,
+            extinguishEmissiveAtZero = false,
+            fxSocketName = "SOCKET_WEAPON_L"
+        ),
+        MechPartType.RIGHT_ARM to VanguardPartNodeRule(
+            partType = MechPartType.RIGHT_ARM,
+            gltfNodes = listOf("VANGUARD_RIGHT_ARM"),
+            detachableAtZero = false,
+            extinguishEmissiveAtZero = false,
+            fxSocketName = "SOCKET_WEAPON_R"
+        ),
+        MechPartType.LEFT_LEG to VanguardPartNodeRule(
+            partType = MechPartType.LEFT_LEG,
+            gltfNodes = listOf("VANGUARD_LEFT_LEG", "VANGUARD_LEFT_SHIN", "VANGUARD_LEFT_FOOT"),
+            detachableAtZero = false,
+            extinguishEmissiveAtZero = false,
+            fxSocketName = "VANGUARD_LEFT_SHIN"
+        ),
+        MechPartType.RIGHT_LEG to VanguardPartNodeRule(
+            partType = MechPartType.RIGHT_LEG,
+            gltfNodes = listOf("VANGUARD_RIGHT_LEG", "VANGUARD_RIGHT_SHIN", "VANGUARD_RIGHT_FOOT"),
+            detachableAtZero = false,
+            extinguishEmissiveAtZero = false,
+            fxSocketName = "VANGUARD_RIGHT_SHIN"
+        ),
+        MechPartType.BACK_EQUIPMENT to VanguardPartNodeRule(
+            partType = MechPartType.BACK_EQUIPMENT,
+            gltfNodes = listOf("VANGUARD_BACK_EQUIPMENT"),
+            detachableAtZero = true,
+            extinguishEmissiveAtZero = true,
+            fxSocketName = "FX_THRUSTER_L"
+        ),
+        MechPartType.WEAPONS to VanguardPartNodeRule(
+            partType = MechPartType.WEAPONS,
+            gltfNodes = listOf("VANGUARD_WEAPONS", "VANGUARD_SHOULDER_POD"),
+            detachableAtZero = true,
+            extinguishEmissiveAtZero = false,
+            fxSocketName = "FX_MUZZLE_R"
+        ),
+        MechPartType.ENERGY_CORE to VanguardPartNodeRule(
+            partType = MechPartType.ENERGY_CORE,
+            gltfNodes = listOf("VANGUARD_ENERGY_CORE"),
+            detachableAtZero = false,
+            extinguishEmissiveAtZero = true,
+            fxSocketName = "FX_CORE"
+        )
+    )
+}
+
 /**
  * Bundled CC0 1.0 GLB models compiled into APK assets/models/ for Filament PBR inspection.
  */
@@ -29,11 +113,22 @@ data class BundledGlbAssetInfo(
     val author: String,
     val license: String,
     val triangles: Int,
-    val dimensionsText: String
+    val dimensionsText: String,
+    val supportsNinePartDamage: Boolean = false
 )
 
 object BundledCc0ModelCatalog {
     val models: List<BundledGlbAssetInfo> = listOf(
+        BundledGlbAssetInfo(
+            id = "vanguard_modular_1k",
+            title = "VANGUARD MK-IV (Modular Mech)",
+            assetPath = "models/vanguard_modular_1k.glb",
+            author = "TITAN Modular Factory + Poly Haven / ambientCG",
+            license = "CC0 1.0 Universal",
+            triangles = 6384,
+            dimensionsText = "4.31 x 5.95 x 3.73 m",
+            supportsNinePartDamage = true
+        ),
         BundledGlbAssetInfo(
             id = "ammo_box_1k",
             title = "Military Ammo Box",

@@ -311,7 +311,7 @@ fun SettingsScreen(
                             .height(48.dp)
                             .testTag("open_filament_lab_button")
                     ) {
-                        Text("Mở Filament PBR / GLB Lab (4 Model CC0)")
+                        Text("Mở Filament PBR / VANGUARD Lab (5 Model CC0)")
                     }
                 }
             }

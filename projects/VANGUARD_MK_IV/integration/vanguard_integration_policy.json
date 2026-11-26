@@ -1,0 +1,30 @@
+{
+  "project_id": "VANGUARD_MK_IV",
+  "rule_a_preserve_vanguard": true,
+  "required_glb_nodes": [
+    "VANGUARD_ROOT",
+    "TORSO",
+    "HEAD",
+    "ARM_L",
+    "ARM_R",
+    "LEG_L",
+    "LEG_R",
+    "WEAPONS_MOUNT",
+    "ENERGY_CORE",
+    "BACK_PACK"
+  ],
+  "required_animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Turn",
+    "Aim",
+    "Shoot",
+    "Melee",
+    "HeavyAttack",
+    "Stagger",
+    "Destroyed"
+  ],
+  "active_apk_asset_dir": "app/src/main/assets/models",
+  "max_bundled_apk_models_during_qa": 5
+}

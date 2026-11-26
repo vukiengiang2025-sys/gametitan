@@ -187,6 +187,7 @@ object MechCatalog {
         val rightArm = parts[MechPartType.RIGHT_ARM]
         val leftLeg = parts[MechPartType.LEFT_LEG]
         val rightLeg = parts[MechPartType.RIGHT_LEG]
+        val backEquipment = parts[MechPartType.BACK_EQUIPMENT]
         val core = parts[MechPartType.ENERGY_CORE]
         val weapons = parts[MechPartType.WEAPONS]
 
@@ -201,10 +202,13 @@ object MechCatalog {
             else -> 0.72f + 0.28f * legRatioAvg
         }
         val canJump = legsDestroyed == 0 && (leftLeg?.ratio ?: 1f) > 0.2f && (rightLeg?.ratio ?: 1f) > 0.2f
-        val canDash = legsDestroyed == 0
+        val canDash = legsDestroyed == 0 && backEquipment?.isDestroyed != true
 
         if (legsDestroyed > 0) {
             warnings.add("CHÂN HỎNG: Tốc độ giảm mạnh, khóa Nhảy & Lướt!")
+        }
+        if (backEquipment?.isDestroyed == true) {
+            warnings.add("ĐỘNG CƠ LƯNG HỎNG: Khóa Lướt (Dash)!")
         }
 
         val leftOnline = leftArm?.isDestroyed != true

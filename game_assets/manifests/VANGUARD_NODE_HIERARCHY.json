@@ -1,0 +1,298 @@
+{
+  "root": "VANGUARD_ROOT",
+  "nodes": [
+    {
+      "name": "VANGUARD_ROOT",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": [
+        1,
+        9,
+        12
+      ]
+    },
+    {
+      "name": "VANGUARD_TORSO",
+      "translation": [
+        0.0,
+        2.92,
+        0.0
+      ],
+      "mesh": 0,
+      "children": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "name": "VANGUARD_HEAD",
+      "translation": [
+        0.0,
+        2.08,
+        -0.1
+      ],
+      "mesh": 1
+    },
+    {
+      "name": "VANGUARD_ENERGY_CORE",
+      "translation": [
+        0.0,
+        0.85,
+        -0.78
+      ],
+      "mesh": 2,
+      "children": [
+        18
+      ]
+    },
+    {
+      "name": "VANGUARD_BACK_EQUIPMENT",
+      "translation": [
+        0.0,
+        1.05,
+        0.82
+      ],
+      "mesh": 3,
+      "children": [
+        20,
+        21
+      ]
+    },
+    {
+      "name": "VANGUARD_LEFT_ARM",
+      "translation": [
+        -1.52,
+        1.38,
+        0.0
+      ],
+      "mesh": 4,
+      "children": [
+        15
+      ]
+    },
+    {
+      "name": "VANGUARD_RIGHT_ARM",
+      "translation": [
+        1.52,
+        1.38,
+        0.0
+      ],
+      "mesh": 5,
+      "children": [
+        7
+      ]
+    },
+    {
+      "name": "VANGUARD_WEAPONS",
+      "translation": [
+        0.22,
+        -1.05,
+        -0.62
+      ],
+      "mesh": 6,
+      "children": [
+        16,
+        19
+      ]
+    },
+    {
+      "name": "VANGUARD_SHOULDER_POD",
+      "translation": [
+        1.28,
+        2.05,
+        0.12
+      ],
+      "mesh": 7,
+      "children": [
+        17
+      ]
+    },
+    {
+      "name": "VANGUARD_LEFT_LEG",
+      "translation": [
+        -0.82,
+        2.72,
+        0.0
+      ],
+      "mesh": 8,
+      "children": [
+        10
+      ]
+    },
+    {
+      "name": "VANGUARD_LEFT_SHIN",
+      "translation": [
+        0.0,
+        -1.32,
+        0.08
+      ],
+      "mesh": 9,
+      "children": [
+        11
+      ]
+    },
+    {
+      "name": "VANGUARD_LEFT_FOOT",
+      "translation": [
+        0.0,
+        -1.18,
+        -0.08
+      ],
+      "mesh": 10
+    },
+    {
+      "name": "VANGUARD_RIGHT_LEG",
+      "translation": [
+        0.82,
+        2.72,
+        0.0
+      ],
+      "mesh": 11,
+      "children": [
+        13
+      ]
+    },
+    {
+      "name": "VANGUARD_RIGHT_SHIN",
+      "translation": [
+        0.0,
+        -1.32,
+        0.08
+      ],
+      "mesh": 12,
+      "children": [
+        14
+      ]
+    },
+    {
+      "name": "VANGUARD_RIGHT_FOOT",
+      "translation": [
+        0.0,
+        -1.18,
+        -0.08
+      ],
+      "mesh": 13
+    },
+    {
+      "name": "SOCKET_WEAPON_L",
+      "translation": [
+        -0.3,
+        -0.95,
+        -0.35
+      ]
+    },
+    {
+      "name": "SOCKET_WEAPON_R",
+      "translation": [
+        0.0,
+        -0.05,
+        -1.15
+      ]
+    },
+    {
+      "name": "SOCKET_SHOULDER_POD",
+      "translation": [
+        0.0,
+        0.28,
+        -0.45
+      ]
+    },
+    {
+      "name": "FX_CORE",
+      "translation": [
+        0.0,
+        0.0,
+        -0.18
+      ]
+    },
+    {
+      "name": "FX_MUZZLE_R",
+      "translation": [
+        0.0,
+        0.0,
+        -1.55
+      ]
+    },
+    {
+      "name": "FX_THRUSTER_L",
+      "translation": [
+        -0.48,
+        -0.42,
+        0.58
+      ]
+    },
+    {
+      "name": "FX_THRUSTER_R",
+      "translation": [
+        0.48,
+        -0.42,
+        0.58
+      ]
+    }
+  ],
+  "sockets": {
+    "SOCKET_WEAPON_L": {
+      "parent": "VANGUARD_LEFT_ARM",
+      "offset": [
+        -0.3,
+        -0.95,
+        -0.35
+      ]
+    },
+    "SOCKET_WEAPON_R": {
+      "parent": "VANGUARD_WEAPONS",
+      "offset": [
+        0.0,
+        -0.05,
+        -1.15
+      ]
+    },
+    "SOCKET_SHOULDER_POD": {
+      "parent": "VANGUARD_SHOULDER_POD",
+      "offset": [
+        0.0,
+        0.28,
+        -0.45
+      ]
+    },
+    "FX_CORE": {
+      "parent": "VANGUARD_ENERGY_CORE",
+      "offset": [
+        0.0,
+        0.0,
+        -0.18
+      ]
+    },
+    "FX_MUZZLE_R": {
+      "parent": "VANGUARD_WEAPONS",
+      "offset": [
+        0.0,
+        0.0,
+        -1.55
+      ]
+    },
+    "FX_THRUSTER_L": {
+      "parent": "VANGUARD_BACK_EQUIPMENT",
+      "offset": [
+        -0.48,
+        -0.42,
+        0.58
+      ]
+    },
+    "FX_THRUSTER_R": {
+      "parent": "VANGUARD_BACK_EQUIPMENT",
+      "offset": [
+        0.48,
+        -0.42,
+        0.58
+      ]
+    }
+  }
+}

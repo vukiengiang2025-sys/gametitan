@@ -1,0 +1,65 @@
+{
+  "model": "vanguard_modular_1k.glb",
+  "animations": [
+    {
+      "name": "Idle",
+      "duration": 2.4,
+      "loop": true,
+      "description": "Subtle heavy reactor breathing & micro-stabilizer sway"
+    },
+    {
+      "name": "Walk",
+      "duration": 1.2,
+      "loop": true,
+      "description": "Heavy bipedal march with knee piston articulation"
+    },
+    {
+      "name": "Run",
+      "duration": 0.76,
+      "loop": true,
+      "description": "Forward assault sprint with thruster pitch"
+    },
+    {
+      "name": "Turn",
+      "duration": 0.8,
+      "loop": true,
+      "description": "Torso-led rotational pivot step"
+    },
+    {
+      "name": "Aim",
+      "duration": 0.6,
+      "loop": true,
+      "description": "Shield brace + dual autocannon target lock"
+    },
+    {
+      "name": "Shoot",
+      "duration": 0.36,
+      "loop": true,
+      "description": "Crisp autocannon recoil kickback & chassis brace"
+    },
+    {
+      "name": "Melee",
+      "duration": 0.7,
+      "loop": true,
+      "description": "Sweeping left shield-bash strike"
+    },
+    {
+      "name": "HeavyAttack",
+      "duration": 1.1,
+      "loop": true,
+      "description": "Jump-assisted two-arm seismic smash"
+    },
+    {
+      "name": "Stagger",
+      "duration": 0.65,
+      "loop": true,
+      "description": "Asymmetric high-impact flinch recoil"
+    },
+    {
+      "name": "Destroyed",
+      "duration": 1.2,
+      "loop": false,
+      "description": "Knee buckle collapse & core shutdown"
+    }
+  ]
+}

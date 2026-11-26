@@ -1,0 +1,570 @@
+{
+  "generated_utc": "2026-11-26T15:36:31.957853+00:00",
+  "audit_passed": true,
+  "glb_certificates": [
+    {
+      "path": "game_assets/processed/mechs/vanguard_modular_1k.glb",
+      "triangles": 6384,
+      "vertices": 8236,
+      "size_bytes": 5663468,
+      "size_human": "5.40 MB",
+      "sha256": "cf5f2e608b399861c18bfc575c5aebb00c658bd438cc26df6c2e88e1f8d622e8",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 10,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    },
+    {
+      "path": "game_assets/processed/props/Barrel_01_1k.glb",
+      "triangles": 2682,
+      "vertices": 2052,
+      "size_bytes": 691964,
+      "size_human": "675.7 KB",
+      "sha256": "61d722dff328ef7b3e6fa737dcbdf97cb830eb0c053120caed521b14b19472f5",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    },
+    {
+      "path": "game_assets/processed/props/ammo_box_1k.glb",
+      "triangles": 4382,
+      "vertices": 3978,
+      "size_bytes": 1469152,
+      "size_human": "1.40 MB",
+      "sha256": "ee8ca2bfefb1aafc2272076d77f4074c8229012474f5dacaf3523dfa25187874",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    },
+    {
+      "path": "game_assets/processed/props/portable_generator_1k.glb",
+      "triangles": 26419,
+      "vertices": 24408,
+      "size_bytes": 4185568,
+      "size_human": "3.99 MB",
+      "sha256": "7ffec8f85344a84c8f0b63498af70465f76ba72359baf18ce5b1ea16f8d5b199",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "WARN",
+        "android-filament": "WARN",
+        "godot4": "PASS"
+      },
+      "budget_status": "WARN_HIGH_POLY"
+    },
+    {
+      "path": "game_assets/processed/props/utility_box_01_1k.glb",
+      "triangles": 4404,
+      "vertices": 3629,
+      "size_bytes": 1976064,
+      "size_human": "1.88 MB",
+      "sha256": "83fdf8d786c72e41a3e03e865398351fdc17dcba45f93e53c62bdf1a737d9552",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    },
+    {
+      "path": "game_assets/processed/environments/Barrel_02_1k.glb",
+      "triangles": 2688,
+      "vertices": 1916,
+      "size_bytes": 420564,
+      "size_human": "410.7 KB",
+      "sha256": "0af4d654fac09a20744f59a1e1960296145158176a07cae47e76d2dfd8239e13",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    },
+    {
+      "path": "game_assets/processed/environments/steel_frame_shelves_01_1k.glb",
+      "triangles": 4348,
+      "vertices": 3632,
+      "size_bytes": 1596352,
+      "size_human": "1.52 MB",
+      "sha256": "8e06d5556c5e0ae3ec03e260c5d8b58e0538b0a587397b0bcfe784f0abf807db",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    },
+    {
+      "path": "game_assets/processed/environments/utility_box_02_1k.glb",
+      "triangles": 6268,
+      "vertices": 5068,
+      "size_bytes": 2028236,
+      "size_human": "1.93 MB",
+      "sha256": "05897a5b8ae685e36758dedc33df39bf3c942d793993e45c273288d5ccb3556e",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    },
+    {
+      "path": "app/src/main/assets/models/Barrel_01_1k.glb",
+      "triangles": 2682,
+      "vertices": 2052,
+      "size_bytes": 691964,
+      "size_human": "675.7 KB",
+      "sha256": "61d722dff328ef7b3e6fa737dcbdf97cb830eb0c053120caed521b14b19472f5",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    },
+    {
+      "path": "app/src/main/assets/models/ammo_box_1k.glb",
+      "triangles": 4382,
+      "vertices": 3978,
+      "size_bytes": 1469152,
+      "size_human": "1.40 MB",
+      "sha256": "ee8ca2bfefb1aafc2272076d77f4074c8229012474f5dacaf3523dfa25187874",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    },
+    {
+      "path": "app/src/main/assets/models/portable_generator_1k.glb",
+      "triangles": 26419,
+      "vertices": 24408,
+      "size_bytes": 4185568,
+      "size_human": "3.99 MB",
+      "sha256": "7ffec8f85344a84c8f0b63498af70465f76ba72359baf18ce5b1ea16f8d5b199",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "WARN",
+        "android-filament": "WARN",
+        "godot4": "PASS"
+      },
+      "budget_status": "WARN_HIGH_POLY"
+    },
+    {
+      "path": "app/src/main/assets/models/utility_box_01_1k.glb",
+      "triangles": 4404,
+      "vertices": 3629,
+      "size_bytes": 1976064,
+      "size_human": "1.88 MB",
+      "sha256": "83fdf8d786c72e41a3e03e865398351fdc17dcba45f93e53c62bdf1a737d9552",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 0,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    },
+    {
+      "path": "app/src/main/assets/models/vanguard_modular_1k.glb",
+      "triangles": 6384,
+      "vertices": 8236,
+      "size_bytes": 5663468,
+      "size_human": "5.40 MB",
+      "sha256": "cf5f2e608b399861c18bfc575c5aebb00c658bd438cc26df6c2e88e1f8d622e8",
+      "max_texture_px": "1024x1024",
+      "all_textures_1k": true,
+      "animation_count": 10,
+      "skin_count": 0,
+      "has_pbr": true,
+      "renderer_compatibility": {
+        "android-gles3": "PASS",
+        "android-filament": "PASS",
+        "godot4": "PASS"
+      },
+      "budget_status": "PASS"
+    }
+  ],
+  "pbr_material_certificates": [
+    {
+      "dir": "game_assets/processed/materials/Asphalt012",
+      "has_color": true,
+      "has_normal_gl": true,
+      "has_normal_dx_excluded": false,
+      "has_roughness": true,
+      "has_metalness": false,
+      "has_ao": false,
+      "has_godot_tres": true,
+      "max_width": 1024,
+      "max_height": 1024,
+      "all_within_1k": true,
+      "runtime_maps": [
+        {
+          "file": "Asphalt012.png",
+          "format": "PNG",
+          "width": 512,
+          "height": 512,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Asphalt012_1K-JPG_Color.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Asphalt012_1K-JPG_Displacement.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Asphalt012_1K-JPG_NormalGL.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Asphalt012_1K-JPG_Opacity.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Asphalt012_1K-JPG_Roughness.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        }
+      ],
+      "editor_only_files": [],
+      "renderer_compatibility": {
+        "android-gles3": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        },
+        "android-filament": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        },
+        "godot4": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "dir": "game_assets/processed/materials/Concrete034",
+      "has_color": true,
+      "has_normal_gl": true,
+      "has_normal_dx_excluded": true,
+      "has_roughness": true,
+      "has_metalness": false,
+      "has_ao": false,
+      "has_godot_tres": true,
+      "max_width": 1024,
+      "max_height": 512,
+      "all_within_1k": true,
+      "runtime_maps": [
+        {
+          "file": "Concrete034.png",
+          "format": "PNG",
+          "width": 512,
+          "height": 512,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Concrete034_1K-JPG_Color.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 512,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Concrete034_1K-JPG_Displacement.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 512,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Concrete034_1K-JPG_NormalGL.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 512,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Concrete034_1K-JPG_Roughness.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 512,
+          "within_1k_budget": true
+        }
+      ],
+      "editor_only_files": [
+        "Concrete034_1K-JPG.blend",
+        "Concrete034_1K-JPG.mtlx",
+        "Concrete034_1K-JPG.usdc",
+        "Concrete034_1K-JPG_NormalDX.jpg"
+      ],
+      "renderer_compatibility": {
+        "android-gles3": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        },
+        "android-filament": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        },
+        "godot4": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "dir": "game_assets/processed/materials/DiamondPlate008C",
+      "has_color": true,
+      "has_normal_gl": true,
+      "has_normal_dx_excluded": true,
+      "has_roughness": true,
+      "has_metalness": true,
+      "has_ao": true,
+      "has_godot_tres": true,
+      "max_width": 1024,
+      "max_height": 1024,
+      "all_within_1k": true,
+      "runtime_maps": [
+        {
+          "file": "DiamondPlate008C.png",
+          "format": "PNG",
+          "width": 512,
+          "height": 512,
+          "within_1k_budget": true
+        },
+        {
+          "file": "DiamondPlate008C_1K-JPG_AmbientOcclusion.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "DiamondPlate008C_1K-JPG_Color.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "DiamondPlate008C_1K-JPG_Displacement.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "DiamondPlate008C_1K-JPG_Metalness.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "DiamondPlate008C_1K-JPG_NormalGL.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "DiamondPlate008C_1K-JPG_Roughness.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        }
+      ],
+      "editor_only_files": [
+        "DiamondPlate008C_1K-JPG.blend",
+        "DiamondPlate008C_1K-JPG.mtlx",
+        "DiamondPlate008C_1K-JPG.usdc",
+        "DiamondPlate008C_1K-JPG_NormalDX.jpg"
+      ],
+      "renderer_compatibility": {
+        "android-gles3": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        },
+        "android-filament": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        },
+        "godot4": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "dir": "game_assets/processed/materials/Metal049A",
+      "has_color": true,
+      "has_normal_gl": true,
+      "has_normal_dx_excluded": true,
+      "has_roughness": true,
+      "has_metalness": true,
+      "has_ao": false,
+      "has_godot_tres": true,
+      "max_width": 1024,
+      "max_height": 1024,
+      "all_within_1k": true,
+      "runtime_maps": [
+        {
+          "file": "Metal049A.png",
+          "format": "PNG",
+          "width": 512,
+          "height": 512,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Metal049A_1K-JPG_Color.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Metal049A_1K-JPG_Displacement.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Metal049A_1K-JPG_Metalness.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Metal049A_1K-JPG_NormalGL.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        },
+        {
+          "file": "Metal049A_1K-JPG_Roughness.jpg",
+          "format": "JPEG",
+          "width": 1024,
+          "height": 1024,
+          "within_1k_budget": true
+        }
+      ],
+      "editor_only_files": [
+        "Metal049A_1K-JPG.blend",
+        "Metal049A_1K-JPG.mtlx",
+        "Metal049A_1K-JPG.usdc",
+        "Metal049A_1K-JPG_NormalDX.jpg"
+      ],
+      "renderer_compatibility": {
+        "android-gles3": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        },
+        "android-filament": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        },
+        "godot4": {
+          "compatible": true,
+          "status": "PASS",
+          "reasons": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "generated_utc": "2026-11-26T15:36:31.957853+00:00",
+  "staging_note": "Raw external downloads reside in game_assets/raw/ and are indexed immutably here without duplicating binaries.",
+  "total_sources": 17,
+  "sources": [
+    {
+      "id": "ammo_box",
+      "raw_path": "game_assets/raw/props/ammo_box/ammo_box_1k.gltf",
+      "exists": true,
+      "sha256": "05dd0a1f2a09d170c1274e7d28d001177920d5c325de6c7460f10d4f314b5638",
+      "source_url": "https://polyhaven.com/a/ammo_box",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "Barrel_01",
+      "raw_path": "game_assets/raw/props/Barrel_01/Barrel_01_1k.gltf",
+      "exists": true,
+      "sha256": "e084945dedd6a3379c6f3e97842cac89df7169797707e123a5e5b42c135d6888",
+      "source_url": "https://polyhaven.com/a/Barrel_01",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "utility_box_01",
+      "raw_path": "game_assets/raw/props/utility_box_01/utility_box_01_1k.gltf",
+      "exists": true,
+      "sha256": "5b9f8c45f2640c9dd831dc3450529e45b24c987208ddcf73010fe717ce8c454e",
+      "source_url": "https://polyhaven.com/a/utility_box_01",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "portable_generator",
+      "raw_path": "game_assets/raw/props/portable_generator/portable_generator_1k.gltf",
+      "exists": true,
+      "sha256": "d5afe27834f824dfe753391713c45be03479e8100831f320796030531f61b848",
+      "source_url": "https://polyhaven.com/a/portable_generator",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "abandoned_tank_farm_01",
+      "raw_path": "game_assets/raw/environments/abandoned_tank_farm_01_1k.hdr",
+      "exists": true,
+      "sha256": "6cc11a88e0a6a0059114eb6574d442c6f06a05e4320fc7891195cc2a1a9d7f89",
+      "source_url": "https://polyhaven.com/a/abandoned_tank_farm_01",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "Metal049A",
+      "raw_path": "game_assets/raw/materials/Metal049A_1K-JPG.zip",
+      "exists": true,
+      "sha256": "4f6a79e535261ab55cc6feefed0037124885720ce7b781fc2efa3fa22792af42",
+      "source_url": "https://ambientcg.com/view?id=Metal049A",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "immutable_source": true
+    },
+    {
+      "id": "Concrete034",
+      "raw_path": "game_assets/raw/materials/Concrete034_1K-JPG.zip",
+      "exists": true,
+      "sha256": "5839d284d94ffb8d2a56df742ec522b13dd311c52dbd42b8fd33f0409ceedb81",
+      "source_url": "https://ambientcg.com/view?id=Concrete034",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "immutable_source": true
+    },
+    {
+      "id": "modular_industrial_pipes_01",
+      "raw_path": "game_assets/raw/mech_parts/modular_industrial_pipes_01/modular_industrial_pipes_01_1k.gltf",
+      "exists": true,
+      "sha256": "2e11e1a7dabd56b1e158364f48b0b388bf316fcab61a01274740db75dbafa448",
+      "source_url": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "old_military_compressor",
+      "raw_path": "game_assets/raw/mech_parts/old_military_compressor/old_military_compressor_1k.gltf",
+      "exists": true,
+      "sha256": "cb4f99372897713112e468283fa399a4122adf145b8059c8d57b057def4408a3",
+      "source_url": "https://polyhaven.com/a/old_military_compressor",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "power_box_01",
+      "raw_path": "game_assets/raw/mech_parts/power_box_01/power_box_01_1k.gltf",
+      "exists": true,
+      "sha256": "b46efdf668ec2d4e04ff51604b5f1486caf20df632f442aab62601718058db05",
+      "source_url": "https://polyhaven.com/a/power_box_01",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "vintage_spacecraft_instrument",
+      "raw_path": "game_assets/raw/mech_parts/vintage_spacecraft_instrument/vintage_spacecraft_instrument_1k.gltf",
+      "exists": true,
+      "sha256": "db5ce4010cef968778a8d27cf53cbcd9f96af8f770c0da3ce49e49b5a0f709d6",
+      "source_url": "https://polyhaven.com/a/vintage_spacecraft_instrument",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "rusted_wheel_rim_01",
+      "raw_path": "game_assets/raw/mech_parts/rusted_wheel_rim_01/rusted_wheel_rim_01_1k.gltf",
+      "exists": true,
+      "sha256": "2dd5797a812d482f432b2a475c78dfddaa1a3e88f27d8d2d2cfebc3852737f5e",
+      "source_url": "https://polyhaven.com/a/rusted_wheel_rim_01",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "DiamondPlate008C",
+      "raw_path": "game_assets/raw/materials/DiamondPlate008C_1K-JPG.zip",
+      "exists": true,
+      "sha256": "1e0e3f7fa2350fdb69969e74f3fb8f851d2770778d1ab9e6f7011b586162e159",
+      "source_url": "https://ambientcg.com/view?id=DiamondPlate008C",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "immutable_source": true
+    },
+    {
+      "id": "Barrel_02",
+      "raw_path": "game_assets/raw/environments/Barrel_02/Barrel_02_1k.gltf",
+      "exists": true,
+      "sha256": "82204368af4d7211c440e7ebcd30979f48ba349d4439f3bf0212f86d4ba5d9d8",
+      "source_url": "https://polyhaven.com/a/Barrel_02",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "steel_frame_shelves_01",
+      "raw_path": "game_assets/raw/environments/steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf",
+      "exists": true,
+      "sha256": "4eff8994825d654e337f8dc425e959ed6add7f4773188c87ba64402d9edd9842",
+      "source_url": "https://polyhaven.com/a/steel_frame_shelves_01",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "utility_box_02",
+      "raw_path": "game_assets/raw/environments/utility_box_02/utility_box_02_1k.gltf",
+      "exists": true,
+      "sha256": "d3f87ce0852709498602f6a096be99a9e13f0ac2619f99edcebad9e89f9faf00",
+      "source_url": "https://polyhaven.com/a/utility_box_02",
+      "license_url": "https://polyhaven.com/license",
+      "immutable_source": true
+    },
+    {
+      "id": "Asphalt012",
+      "raw_path": "game_assets/raw/materials/Asphalt012_1K-JPG.zip",
+      "exists": true,
+      "sha256": "c077e5d1b21a4333829bb655043ee6a45ddcf82fef850528f91f4305ac11193d",
+      "source_url": "https://ambientcg.com/view?id=Asphalt012",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "immutable_source": true
+    }
+  ]
+}

@@ -86,12 +86,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             TitanLastPilotTheme {
                 TitanAppRoot(
-                    onRequestOrientation = { isLandscape ->
-                        requestedOrientation = if (isLandscape) {
-                            ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-                        } else {
-                            ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-                        }
+                    onRequestOrientation = { mode ->
+                        requestedOrientation = mode
                     }
                 )
             }
@@ -114,7 +110,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun TitanAppRoot(
-    onRequestOrientation: (Boolean) -> Unit,
+    onRequestOrientation: (Int) -> Unit,
     vm: TitanViewModel = viewModel()
 ) {
     val navController = rememberNavController()
@@ -126,10 +122,16 @@ fun TitanAppRoot(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route ?: TitanRoutes.ROUTE_HANGAR
     val isGameplayRoute = currentRoute.startsWith("gameplay/")
+    val isFilamentLabRoute = currentRoute == TitanRoutes.ROUTE_FILAMENT_LAB
 
-    // Adaptive orientation: Landscape in 3D Combat, Portrait in Hangar/Menus
-    LaunchedEffect(isGameplayRoute) {
-        onRequestOrientation(isGameplayRoute)
+    // Adaptive orientation: Landscape in 3D Combat, free Sensor rotation in Filament Lab, Portrait in Hangar/Menus
+    LaunchedEffect(isGameplayRoute, isFilamentLabRoute) {
+        val orientation = when {
+            isGameplayRoute -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            isFilamentLabRoute -> ActivityInfo.SCREEN_ORIENTATION_SENSOR
+            else -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        }
+        onRequestOrientation(orientation)
     }
 
     LaunchedEffect(uiState.feedbackToast) {

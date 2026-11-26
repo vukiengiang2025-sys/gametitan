@@ -1,0 +1,10 @@
+{
+  "project_id": "TITAN_LAST_PILOT",
+  "release_gate_mode": "LOCKED_BY_VANGUARD_DEVICE_QA",
+  "depends_on_project": "VANGUARD_MK_IV",
+  "depends_on_field": "device_qa_passed",
+  "allow_candidate_staging_export": true,
+  "allow_apk_release_export_when_locked": false,
+  "approved_for_apk_release": [],
+  "notes": "TITAN may test and stage shared assets in candidates/ or Godot4 profiles, but APK release packaging is blocked until VANGUARD passes Redmi 15 5G QA."
+}

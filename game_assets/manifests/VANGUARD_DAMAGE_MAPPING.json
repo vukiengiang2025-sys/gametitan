@@ -1,0 +1,91 @@
+{
+  "model": "vanguard_modular_1k.glb",
+  "nine_part_mapping": {
+    "HEAD": {
+      "nodes": [
+        "VANGUARD_HEAD"
+      ],
+      "detachable_at_zero": false,
+      "extinguish_emissive_at_zero": true,
+      "penalty_summary": "Sensor accuracy reduced to 45%",
+      "fx_socket": "VANGUARD_HEAD"
+    },
+    "TORSO": {
+      "nodes": [
+        "VANGUARD_TORSO"
+      ],
+      "detachable_at_zero": false,
+      "extinguish_emissive_at_zero": false,
+      "penalty_summary": "Incoming hull damage multiplier x1.55",
+      "fx_socket": "VANGUARD_TORSO"
+    },
+    "LEFT_ARM": {
+      "nodes": [
+        "VANGUARD_LEFT_ARM"
+      ],
+      "detachable_at_zero": false,
+      "extinguish_emissive_at_zero": false,
+      "penalty_summary": "Left arm & shield mount disabled",
+      "fx_socket": "SOCKET_WEAPON_L"
+    },
+    "RIGHT_ARM": {
+      "nodes": [
+        "VANGUARD_RIGHT_ARM"
+      ],
+      "detachable_at_zero": false,
+      "extinguish_emissive_at_zero": false,
+      "penalty_summary": "Right weapon arm disabled",
+      "fx_socket": "SOCKET_WEAPON_R"
+    },
+    "LEFT_LEG": {
+      "nodes": [
+        "VANGUARD_LEFT_LEG",
+        "VANGUARD_LEFT_SHIN",
+        "VANGUARD_LEFT_FOOT"
+      ],
+      "detachable_at_zero": false,
+      "extinguish_emissive_at_zero": false,
+      "penalty_summary": "Move speed -32%, jump disabled if both legs lost",
+      "fx_socket": "VANGUARD_LEFT_SHIN"
+    },
+    "RIGHT_LEG": {
+      "nodes": [
+        "VANGUARD_RIGHT_LEG",
+        "VANGUARD_RIGHT_SHIN",
+        "VANGUARD_RIGHT_FOOT"
+      ],
+      "detachable_at_zero": false,
+      "extinguish_emissive_at_zero": false,
+      "penalty_summary": "Move speed -32%, jump disabled if both legs lost",
+      "fx_socket": "VANGUARD_RIGHT_SHIN"
+    },
+    "BACK_EQUIPMENT": {
+      "nodes": [
+        "VANGUARD_BACK_EQUIPMENT"
+      ],
+      "detachable_at_zero": true,
+      "extinguish_emissive_at_zero": true,
+      "penalty_summary": "Jump jets / dash thrusters offline",
+      "fx_socket": "FX_THRUSTER_L"
+    },
+    "WEAPONS": {
+      "nodes": [
+        "VANGUARD_WEAPONS",
+        "VANGUARD_SHOULDER_POD"
+      ],
+      "detachable_at_zero": true,
+      "extinguish_emissive_at_zero": false,
+      "penalty_summary": "Autocannon & shoulder pod detached",
+      "fx_socket": "FX_MUZZLE_R"
+    },
+    "ENERGY_CORE": {
+      "nodes": [
+        "VANGUARD_ENERGY_CORE"
+      ],
+      "detachable_at_zero": false,
+      "extinguish_emissive_at_zero": true,
+      "penalty_summary": "Special ability locked; plasma glow dead",
+      "fx_socket": "FX_CORE"
+    }
+  }
+}

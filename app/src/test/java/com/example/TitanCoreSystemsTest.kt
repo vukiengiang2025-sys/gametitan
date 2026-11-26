@@ -393,9 +393,10 @@ class TitanCoreSystemsTest {
     }
 
     @Test
-    fun `bundled cc0 glb models pass binary glTF 2_0 validation and GameRenderer contract holds`() {
+    fun `bundled cc0 glb models pass binary glTF 2_0 validation, VANGUARD 9-part nodes & 10 animations exist`() {
         val models = com.example.engine.BundledCc0ModelCatalog.models
-        assertEquals(4, models.size)
+        assertEquals(5, models.size)
+        assertTrue(models.first().supportsNinePartDamage)
 
         val assetsRoots = listOf(
             java.io.File("src/main/assets"),
@@ -412,15 +413,47 @@ class TitanCoreSystemsTest {
             assertTrue("GLB too small: ${info.assetPath}", bytes.size > 1024)
 
             val buf = java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN)
-            val magic = buf.getInt(0)
-            val version = buf.getInt(4)
-            val declaredLength = buf.getInt(8)
-            assertEquals(0x46546C67, magic)
-            assertEquals(2, version)
-            assertEquals(bytes.size, declaredLength)
+            assertEquals(0x46546C67, buf.getInt(0))
+            assertEquals(2, buf.getInt(4))
+            assertEquals(bytes.size, buf.getInt(8))
         }
+
+        // Parse VANGUARD GLB JSON chunk and verify exact 9-part node hierarchy & 10 animations
+        val vanguardBytes = java.io.File(assetsRoot, "models/vanguard_modular_1k.glb").readBytes()
+        val vBuf = java.nio.ByteBuffer.wrap(vanguardBytes).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        val jsonLen = vBuf.getInt(12)
+        val jsonType = vBuf.getInt(16)
+        assertEquals(0x4E4F534A, jsonType)
+        val jsonStr = String(vanguardBytes, 20, jsonLen, Charsets.UTF_8)
+        @Suppress("UNCHECKED_CAST")
+        val gltfMap = com.squareup.moshi.Moshi.Builder().build()
+            .adapter(Map::class.java)
+            .fromJson(jsonStr) as Map<String, Any?>
+
+        @Suppress("UNCHECKED_CAST")
+        val nodesList = gltfMap["nodes"] as List<Map<String, Any?>>
+        val nodeNames = nodesList.mapNotNull { it["name"] as? String }.toSet()
+        assertTrue(nodeNames.contains("VANGUARD_ROOT"))
+        assertEquals(9, com.example.engine.VanguardNinePartNodeMapping.rules.size)
+        com.example.engine.VanguardNinePartNodeMapping.rules.values.forEach { rule ->
+            rule.gltfNodes.forEach { nodeName ->
+                assertTrue("Missing VANGUARD node $nodeName", nodeNames.contains(nodeName))
+            }
+        }
+
+        @Suppress("UNCHECKED_CAST")
+        val animsList = gltfMap["animations"] as List<Map<String, Any?>>
+        assertEquals(10, animsList.size)
+        val animNames = animsList.mapNotNull { it["name"] as? String }.toSet()
+        listOf("Idle", "Walk", "Run", "Turn", "Aim", "Shoot", "Melee", "HeavyAttack", "Stagger", "Destroyed").forEach {
+            assertTrue("Missing animation $it", animNames.contains(it))
+        }
+
+        assertEquals(7, (gltfMap["images"] as List<*>).size)
+        assertEquals(14, (gltfMap["materials"] as List<*>).size)
 
         val renderer: com.example.engine.GameRenderer = com.example.engine.TitanGLRenderer(null, previewOnly = true)
         assertEquals(com.example.engine.RendererBackend.OPENGL_ES_30, renderer.backend)
     }
 }
+

@@ -1,0 +1,188 @@
+[
+  {
+    "id": "Barrel_02",
+    "title": "Industrial Corrugated Fuel Drum 02",
+    "category": "environment_prop",
+    "target_role": "env_battlefield_cover_drum",
+    "source_library": "Poly Haven",
+    "source_url": "https://polyhaven.com/a/Barrel_02",
+    "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_02/Barrel_02_1k.gltf",
+    "author": "Jorge Camacho",
+    "license": "CC0 1.0 Universal (Public Domain Dedication)",
+    "license_url": "https://polyhaven.com/license",
+    "commercial_use": true,
+    "attribution_required": false,
+    "modification_allowed": true,
+    "raw_path": "game_assets/raw/environments/Barrel_02/Barrel_02_1k.gltf",
+    "processed_glb_path": "game_assets/processed/environments/Barrel_02_1k.glb",
+    "validation": {
+      "valid": true,
+      "glb_version": 2,
+      "file_bytes": 420564,
+      "sha256": "0af4d654fac09a20744f59a1e1960296145158176a07cae47e76d2dfd8239e13",
+      "mesh_count": 1,
+      "node_count": 1,
+      "node_names": [
+        "Barrel_02"
+      ],
+      "vertex_count": 1916,
+      "triangle_count": 2688,
+      "has_normals": true,
+      "has_uv0": true,
+      "material_count": 1,
+      "embedded_image_count": 3,
+      "embedded_mime_types": [
+        "image/jpeg"
+      ],
+      "bounds_min_m": [
+        -0.2441,
+        0.0046,
+        -0.2423
+      ],
+      "bounds_max_m": [
+        0.2441,
+        0.8846,
+        0.2423
+      ],
+      "dimensions_m": {
+        "width_x": 0.4882,
+        "height_y": 0.88,
+        "depth_z": 0.4846
+      },
+      "bin_chunk_bytes": 418884
+    }
+  },
+  {
+    "id": "steel_frame_shelves_01",
+    "title": "Industrial Steel Rack Shelves 01",
+    "category": "environment_prop",
+    "target_role": "env_hangar_industrial_rack",
+    "source_library": "Poly Haven",
+    "source_url": "https://polyhaven.com/a/steel_frame_shelves_01",
+    "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf",
+    "author": "James Ray Cock",
+    "license": "CC0 1.0 Universal (Public Domain Dedication)",
+    "license_url": "https://polyhaven.com/license",
+    "commercial_use": true,
+    "attribution_required": false,
+    "modification_allowed": true,
+    "raw_path": "game_assets/raw/environments/steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf",
+    "processed_glb_path": "game_assets/processed/environments/steel_frame_shelves_01_1k.glb",
+    "validation": {
+      "valid": true,
+      "glb_version": 2,
+      "file_bytes": 1596352,
+      "sha256": "8e06d5556c5e0ae3ec03e260c5d8b58e0538b0a587397b0bcfe784f0abf807db",
+      "mesh_count": 1,
+      "node_count": 1,
+      "node_names": [
+        "steel_frame_shelves_01"
+      ],
+      "vertex_count": 3632,
+      "triangle_count": 4348,
+      "has_normals": true,
+      "has_uv0": true,
+      "material_count": 1,
+      "embedded_image_count": 3,
+      "embedded_mime_types": [
+        "image/jpeg"
+      ],
+      "bounds_min_m": [
+        -5.4869,
+        -0.0107,
+        -2.5106
+      ],
+      "bounds_max_m": [
+        5.4873,
+        21.3943,
+        2.5106
+      ],
+      "dimensions_m": {
+        "width_x": 10.9741,
+        "height_y": 21.405,
+        "depth_z": 5.0212
+      },
+      "bin_chunk_bytes": 1594592
+    }
+  },
+  {
+    "id": "utility_box_02",
+    "title": "Urban Street Utility Cabinet 02",
+    "category": "environment_prop",
+    "target_role": "env_city_street_cabinet",
+    "source_library": "Poly Haven",
+    "source_url": "https://polyhaven.com/a/utility_box_02",
+    "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/utility_box_02/utility_box_02_1k.gltf",
+    "author": "James Ray Cock",
+    "license": "CC0 1.0 Universal (Public Domain Dedication)",
+    "license_url": "https://polyhaven.com/license",
+    "commercial_use": true,
+    "attribution_required": false,
+    "modification_allowed": true,
+    "raw_path": "game_assets/raw/environments/utility_box_02/utility_box_02_1k.gltf",
+    "processed_glb_path": "game_assets/processed/environments/utility_box_02_1k.glb",
+    "validation": {
+      "valid": true,
+      "glb_version": 2,
+      "file_bytes": 2028236,
+      "sha256": "05897a5b8ae685e36758dedc33df39bf3c942d793993e45c273288d5ccb3556e",
+      "mesh_count": 1,
+      "node_count": 1,
+      "node_names": [
+        "utility_box_02"
+      ],
+      "vertex_count": 5068,
+      "triangle_count": 6268,
+      "has_normals": true,
+      "has_uv0": true,
+      "material_count": 1,
+      "embedded_image_count": 3,
+      "embedded_mime_types": [
+        "image/jpeg"
+      ],
+      "bounds_min_m": [
+        -0.46,
+        0,
+        -0.21
+      ],
+      "bounds_max_m": [
+        0.46,
+        1.1203,
+        0.222
+      ],
+      "dimensions_m": {
+        "width_x": 0.92,
+        "height_y": 1.1203,
+        "depth_z": 0.432
+      },
+      "bin_chunk_bytes": 2026480
+    }
+  },
+  {
+    "id": "Asphalt012",
+    "title": "Ruined City Road Asphalt012 (1K JPG)",
+    "category": "pbr_material",
+    "target_role": "pbr_battlefield_road_asphalt",
+    "source_library": "ambientCG",
+    "source_url": "https://ambientcg.com/view?id=Asphalt012",
+    "download_url": "https://ambientcg.com/get?file=Asphalt012_1K-JPG.zip",
+    "author": "Lennart Demes (ambientCG)",
+    "license": "CC0 1.0 Universal (Public Domain Dedication)",
+    "license_url": "https://docs.ambientcg.com/license/",
+    "commercial_use": true,
+    "attribution_required": false,
+    "modification_allowed": true,
+    "raw_path": "game_assets/raw/materials/Asphalt012_1K-JPG.zip",
+    "processed_dir": "game_assets/processed/materials/Asphalt012",
+    "pbr_maps": [
+      "Asphalt012.png",
+      "Asphalt012_1K-JPG_Color.jpg",
+      "Asphalt012_1K-JPG_Displacement.jpg",
+      "Asphalt012_1K-JPG_NormalGL.jpg",
+      "Asphalt012_1K-JPG_Opacity.jpg",
+      "Asphalt012_1K-JPG_Roughness.jpg"
+    ],
+    "file_bytes": 8507722,
+    "sha256": "c077e5d1b21a4333829bb655043ee6a45ddcf82fef850528f91f4305ac11193d"
+  }
+]

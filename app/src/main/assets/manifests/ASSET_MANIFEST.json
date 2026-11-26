@@ -1,6 +1,6 @@
 {
   "project": "TITAN: LAST PILOT",
-  "generated_utc": "2026-11-25T17:32:10.625620+00:00",
+  "generated_utc": "2026-11-26T15:36:31.958264+00:00",
   "strict_license_policy": "CC0 1.0 Universal ONLY for all downloaded external art/3D/HDRI/texture assets",
   "rejected_sources": [
     "Quaternius (Rejected: Quaternius Attribution License / non-CC0 on newer packs)",
@@ -9,19 +9,29 @@
   ],
   "shortage_gaps": [
     {
-      "category": "mechs/vanguard, mechs/phantom, mechs/artillery, mechs/berserker, mechs/guardian",
-      "status": "NO_VERIFIED_CC0_AAA_RIGGED_MECH_AVAILABLE",
-      "fallback": "Preserved modular TitanGLRenderer ProceduralMeshBuilder + provided VANGUARD_ROOT Blender rigging spec."
+      "category": "mechs/vanguard",
+      "status": "INTEGRATED_IN_FILAMENT_LAB",
+      "note": "vanguard_modular_1k.glb (6,384 tris, 22 nodes, 10 animation clips, 9-part damage synced, 1K textures verified) in APK; awaiting Redmi 15 5G QA."
+    },
+    {
+      "category": "mechs/phantom, mechs/artillery, mechs/berserker, mechs/guardian",
+      "status": "PROCEDURAL_GLES_ACTIVE_NO_CC0_GLB_YET",
+      "fallback": "ProceduralMeshBuilder.kt provides full 3D combat gameplay; convert to modular GLBs after Redmi 15 5G QA passes on VANGUARD."
     },
     {
       "category": "humans/pilot_character",
-      "status": "NO_VERIFIED_CC0_RIGGED_SCIFI_SOLDIER_AVAILABLE",
-      "fallback": "Preserved Human Mode articulated mesh in ProceduralMeshBuilder."
+      "status": "PROCEDURAL_GLES_ACTIVE_NO_VERIFIED_CC0_RIGGED_SOLDIER",
+      "fallback": "Human Mode articulated rig in ProceduralMeshBuilder.kt (strict CC0 policy blocks Mixamo/QAL)."
     },
     {
       "category": "enemies, bosses/xenon",
-      "status": "NO_VERIFIED_CC0_ALIEN_BOSS_OR_COMBAT_BOT_AVAILABLE",
-      "fallback": "Preserved 4-tier Enemy & Boss XENON meshes + phase/hit-flash shaders."
+      "status": "PROCEDURAL_GLES_ACTIVE_NO_VERIFIED_CC0_ALIEN_BOSS",
+      "fallback": "4 Enemy classes + Boss XENON multi-phase shaders in ProceduralMeshBuilder.kt."
+    },
+    {
+      "category": "audio/sfx_wav_ogg",
+      "status": "PROCEDURAL_PCM_ACTIVE_CC0_PACK_OPTIONAL",
+      "fallback": "ProceduralAudioEngine.kt provides low-latency synthesized combat & UI audio offline."
     }
   ],
   "assets": [
@@ -322,6 +332,359 @@
       ],
       "file_bytes": 3657575,
       "sha256": "5839d284d94ffb8d2a56df742ec522b13dd311c52dbd42b8fd33f0409ceedb81"
+    },
+    {
+      "id": "modular_industrial_pipes_01",
+      "title": "Modular Industrial Pipes 01 (Hydraulic Manifolds)",
+      "category": "mech_component_cc0",
+      "target_role": "vanguard_coolant_pipes_back_reactor",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_1k.gltf",
+      "author": "Jorge Camacho",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/mech_parts/modular_industrial_pipes_01/modular_industrial_pipes_01_1k.gltf",
+      "file_bytes": 530174,
+      "sha256": "2e11e1a7dabd56b1e158364f48b0b388bf316fcab61a01274740db75dbafa448"
+    },
+    {
+      "id": "old_military_compressor",
+      "title": "Military Pressure Compressor (Reactor Canisters & Valves)",
+      "category": "mech_component_cc0",
+      "target_role": "vanguard_back_fusion_canisters",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/old_military_compressor",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_military_compressor/old_military_compressor_1k.gltf",
+      "author": "Brian Speight",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/mech_parts/old_military_compressor/old_military_compressor_1k.gltf",
+      "file_bytes": 2346354,
+      "sha256": "cb4f99372897713112e468283fa399a4122adf145b8059c8d57b057def4408a3"
+    },
+    {
+      "id": "power_box_01",
+      "title": "Armored Industrial Power Junction Box",
+      "category": "mech_component_cc0",
+      "target_role": "vanguard_torso_junction_housing",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/power_box_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/power_box_01/power_box_01_1k.gltf",
+      "author": "Rico Cilliers, Yann Kervran",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/mech_parts/power_box_01/power_box_01_1k.gltf",
+      "file_bytes": 786513,
+      "sha256": "b46efdf668ec2d4e04ff51604b5f1486caf20df632f442aab62601718058db05"
+    },
+    {
+      "id": "vintage_spacecraft_instrument",
+      "title": "Spacecraft Avionics & Sensor Instrument Panel",
+      "category": "mech_component_cc0",
+      "target_role": "vanguard_head_sensor_avionics",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/vintage_spacecraft_instrument",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_spacecraft_instrument/vintage_spacecraft_instrument_1k.gltf",
+      "author": "Michał Wiśniewski",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/mech_parts/vintage_spacecraft_instrument/vintage_spacecraft_instrument_1k.gltf",
+      "file_bytes": 1734037,
+      "sha256": "db5ce4010cef968778a8d27cf53cbcd9f96af8f770c0da3ce49e49b5a0f709d6"
+    },
+    {
+      "id": "rusted_wheel_rim_01",
+      "title": "Heavy Steel Rotary Wheel Hub",
+      "category": "mech_component_cc0",
+      "target_role": "vanguard_rotary_joint_actuators",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/rusted_wheel_rim_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rusted_wheel_rim_01/rusted_wheel_rim_01_1k.gltf",
+      "author": "John Hutcheson",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/mech_parts/rusted_wheel_rim_01/rusted_wheel_rim_01_1k.gltf",
+      "file_bytes": 657796,
+      "sha256": "2dd5797a812d482f432b2a475c78dfddaa1a3e88f27d8d2d2cfebc3852737f5e"
+    },
+    {
+      "id": "DiamondPlate008C",
+      "title": "Heavy Steel Tactical Diamond Plate Armor (1K JPG)",
+      "category": "pbr_material",
+      "target_role": "pbr_vanguard_layered_armor",
+      "source_library": "ambientCG",
+      "source_url": "https://ambientcg.com/view?id=DiamondPlate008C",
+      "download_url": "https://ambientcg.com/get?file=DiamondPlate008C_1K-JPG.zip",
+      "author": "Lennart Demes (ambientCG)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/materials/DiamondPlate008C_1K-JPG.zip",
+      "processed_dir": "game_assets/processed/materials/DiamondPlate008C",
+      "pbr_maps": [
+        "DiamondPlate008C.png",
+        "DiamondPlate008C_1K-JPG_AmbientOcclusion.jpg",
+        "DiamondPlate008C_1K-JPG_Color.jpg",
+        "DiamondPlate008C_1K-JPG_Displacement.jpg",
+        "DiamondPlate008C_1K-JPG_Metalness.jpg",
+        "DiamondPlate008C_1K-JPG_NormalDX.jpg",
+        "DiamondPlate008C_1K-JPG_NormalGL.jpg",
+        "DiamondPlate008C_1K-JPG_Roughness.jpg"
+      ],
+      "file_bytes": 7925288,
+      "sha256": "1e0e3f7fa2350fdb69969e74f3fb8f851d2770778d1ab9e6f7011b586162e159"
+    },
+    {
+      "id": "vanguard_modular_1k",
+      "title": "TITAN-01 VANGUARD MK-IV Modular Assault Mech",
+      "category": "mech_modular_rigged",
+      "target_role": "player_titan_vanguard",
+      "source_library": "TITAN Modular Mech Factory (Poly Haven + ambientCG CC0 Composite)",
+      "source_url": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "source_components": [
+        "https://polyhaven.com/a/modular_industrial_pipes_01",
+        "https://ambientcg.com/view?id=Metal049A",
+        "https://ambientcg.com/view?id=DiamondPlate008C"
+      ],
+      "author": "Jorge Camacho (Poly Haven), Lennart Demes (ambientCG), TITAN Studio Factory",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "processed_glb_path": "game_assets/processed/mechs/vanguard_modular_1k.glb",
+      "apk_asset_path": "models/vanguard_modular_1k.glb",
+      "validation": {
+        "valid": true,
+        "glb_version": 2,
+        "file_bytes": 5663468,
+        "sha256": "cf5f2e608b399861c18bfc575c5aebb00c658bd438cc26df6c2e88e1f8d622e8",
+        "mesh_count": 14,
+        "node_count": 22,
+        "animation_count": 10,
+        "animation_names": [
+          "Idle",
+          "Walk",
+          "Run",
+          "Turn",
+          "Aim",
+          "Shoot",
+          "Melee",
+          "HeavyAttack",
+          "Stagger",
+          "Destroyed"
+        ],
+        "vertex_count": 8236,
+        "triangle_count": 6384,
+        "material_count": 14,
+        "embedded_image_count": 7,
+        "has_normals": true,
+        "has_uv0": true
+      }
+    },
+    {
+      "id": "Barrel_02",
+      "title": "Industrial Corrugated Fuel Drum 02",
+      "category": "environment_prop",
+      "target_role": "env_battlefield_cover_drum",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/Barrel_02",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Barrel_02/Barrel_02_1k.gltf",
+      "author": "Jorge Camacho",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/environments/Barrel_02/Barrel_02_1k.gltf",
+      "processed_glb_path": "game_assets/processed/environments/Barrel_02_1k.glb",
+      "validation": {
+        "valid": true,
+        "glb_version": 2,
+        "file_bytes": 420564,
+        "sha256": "0af4d654fac09a20744f59a1e1960296145158176a07cae47e76d2dfd8239e13",
+        "mesh_count": 1,
+        "node_count": 1,
+        "node_names": [
+          "Barrel_02"
+        ],
+        "vertex_count": 1916,
+        "triangle_count": 2688,
+        "has_normals": true,
+        "has_uv0": true,
+        "material_count": 1,
+        "embedded_image_count": 3,
+        "embedded_mime_types": [
+          "image/jpeg"
+        ],
+        "bounds_min_m": [
+          -0.2441,
+          0.0046,
+          -0.2423
+        ],
+        "bounds_max_m": [
+          0.2441,
+          0.8846,
+          0.2423
+        ],
+        "dimensions_m": {
+          "width_x": 0.4882,
+          "height_y": 0.88,
+          "depth_z": 0.4846
+        },
+        "bin_chunk_bytes": 418884
+      }
+    },
+    {
+      "id": "steel_frame_shelves_01",
+      "title": "Industrial Steel Rack Shelves 01",
+      "category": "environment_prop",
+      "target_role": "env_hangar_industrial_rack",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/steel_frame_shelves_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf",
+      "author": "James Ray Cock",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/environments/steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf",
+      "processed_glb_path": "game_assets/processed/environments/steel_frame_shelves_01_1k.glb",
+      "validation": {
+        "valid": true,
+        "glb_version": 2,
+        "file_bytes": 1596352,
+        "sha256": "8e06d5556c5e0ae3ec03e260c5d8b58e0538b0a587397b0bcfe784f0abf807db",
+        "mesh_count": 1,
+        "node_count": 1,
+        "node_names": [
+          "steel_frame_shelves_01"
+        ],
+        "vertex_count": 3632,
+        "triangle_count": 4348,
+        "has_normals": true,
+        "has_uv0": true,
+        "material_count": 1,
+        "embedded_image_count": 3,
+        "embedded_mime_types": [
+          "image/jpeg"
+        ],
+        "bounds_min_m": [
+          -5.4869,
+          -0.0107,
+          -2.5106
+        ],
+        "bounds_max_m": [
+          5.4873,
+          21.3943,
+          2.5106
+        ],
+        "dimensions_m": {
+          "width_x": 10.9741,
+          "height_y": 21.405,
+          "depth_z": 5.0212
+        },
+        "bin_chunk_bytes": 1594592
+      }
+    },
+    {
+      "id": "utility_box_02",
+      "title": "Urban Street Utility Cabinet 02",
+      "category": "environment_prop",
+      "target_role": "env_city_street_cabinet",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/utility_box_02",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/utility_box_02/utility_box_02_1k.gltf",
+      "author": "James Ray Cock",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/environments/utility_box_02/utility_box_02_1k.gltf",
+      "processed_glb_path": "game_assets/processed/environments/utility_box_02_1k.glb",
+      "validation": {
+        "valid": true,
+        "glb_version": 2,
+        "file_bytes": 2028236,
+        "sha256": "05897a5b8ae685e36758dedc33df39bf3c942d793993e45c273288d5ccb3556e",
+        "mesh_count": 1,
+        "node_count": 1,
+        "node_names": [
+          "utility_box_02"
+        ],
+        "vertex_count": 5068,
+        "triangle_count": 6268,
+        "has_normals": true,
+        "has_uv0": true,
+        "material_count": 1,
+        "embedded_image_count": 3,
+        "embedded_mime_types": [
+          "image/jpeg"
+        ],
+        "bounds_min_m": [
+          -0.46,
+          0,
+          -0.21
+        ],
+        "bounds_max_m": [
+          0.46,
+          1.1203,
+          0.222
+        ],
+        "dimensions_m": {
+          "width_x": 0.92,
+          "height_y": 1.1203,
+          "depth_z": 0.432
+        },
+        "bin_chunk_bytes": 2026480
+      }
+    },
+    {
+      "id": "Asphalt012",
+      "title": "Ruined City Road Asphalt012 (1K JPG)",
+      "category": "pbr_material",
+      "target_role": "pbr_battlefield_road_asphalt",
+      "source_library": "ambientCG",
+      "source_url": "https://ambientcg.com/view?id=Asphalt012",
+      "download_url": "https://ambientcg.com/get?file=Asphalt012_1K-JPG.zip",
+      "author": "Lennart Demes (ambientCG)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/materials/Asphalt012_1K-JPG.zip",
+      "processed_dir": "game_assets/processed/materials/Asphalt012",
+      "pbr_maps": [
+        "Asphalt012.png",
+        "Asphalt012_1K-JPG_Color.jpg",
+        "Asphalt012_1K-JPG_Displacement.jpg",
+        "Asphalt012_1K-JPG_NormalGL.jpg",
+        "Asphalt012_1K-JPG_Opacity.jpg",
+        "Asphalt012_1K-JPG_Roughness.jpg"
+      ],
+      "file_bytes": 8507722,
+      "sha256": "c077e5d1b21a4333829bb655043ee6a45ddcf82fef850528f91f4305ac11193d"
     }
-  ]
+  ],
+  "library_version": "Universal Military Sci-Fi Asset Library - V1"
 }

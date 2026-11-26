@@ -1,0 +1,186 @@
+{
+  "policy": "CC0 1.0 Universal ONLY for external assets",
+  "verified_count": 18,
+  "evidence": [
+    {
+      "id": "ammo_box",
+      "title": "Military Ammo Box",
+      "creator": "DanKit",
+      "source_url": "https://polyhaven.com/a/ammo_box",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "ee8ca2bfefb1aafc2272076d77f4074c8229012474f5dacaf3523dfa25187874",
+      "verified": true
+    },
+    {
+      "id": "Barrel_01",
+      "title": "Industrial Hazard Barrel 01",
+      "creator": "Jorge Camacho",
+      "source_url": "https://polyhaven.com/a/Barrel_01",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "61d722dff328ef7b3e6fa737dcbdf97cb830eb0c053120caed521b14b19472f5",
+      "verified": true
+    },
+    {
+      "id": "utility_box_01",
+      "title": "Industrial Utility Junction Box",
+      "creator": "James Ray Cock",
+      "source_url": "https://polyhaven.com/a/utility_box_01",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "83fdf8d786c72e41a3e03e865398351fdc17dcba45f93e53c62bdf1a737d9552",
+      "verified": true
+    },
+    {
+      "id": "portable_generator",
+      "title": "Field Portable Power Generator",
+      "creator": "James Ray Cock",
+      "source_url": "https://polyhaven.com/a/portable_generator",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "7ffec8f85344a84c8f0b63498af70465f76ba72359baf18ce5b1ea16f8d5b199",
+      "verified": true
+    },
+    {
+      "id": "abandoned_tank_farm_01",
+      "title": "Abandoned Tank Farm 01 (1K HDRI)",
+      "creator": "Sergej Majboroda",
+      "source_url": "https://polyhaven.com/a/abandoned_tank_farm_01",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "6cc11a88e0a6a0059114eb6574d442c6f06a05e4320fc7891195cc2a1a9d7f89",
+      "verified": true
+    },
+    {
+      "id": "Metal049A",
+      "title": "Brushed Industrial Steel Metal049A (1K JPG)",
+      "creator": "Lennart Demes (ambientCG)",
+      "source_url": "https://ambientcg.com/view?id=Metal049A",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "license": "CC0 1.0 Universal",
+      "sha256": "4f6a79e535261ab55cc6feefed0037124885720ce7b781fc2efa3fa22792af42",
+      "verified": true
+    },
+    {
+      "id": "Concrete034",
+      "title": "Damaged Ruin Concrete034 (1K JPG)",
+      "creator": "Lennart Demes (ambientCG)",
+      "source_url": "https://ambientcg.com/view?id=Concrete034",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "license": "CC0 1.0 Universal",
+      "sha256": "5839d284d94ffb8d2a56df742ec522b13dd311c52dbd42b8fd33f0409ceedb81",
+      "verified": true
+    },
+    {
+      "id": "modular_industrial_pipes_01",
+      "title": "Modular Industrial Pipes 01 (Hydraulic Manifolds)",
+      "creator": "Jorge Camacho",
+      "source_url": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "2e11e1a7dabd56b1e158364f48b0b388bf316fcab61a01274740db75dbafa448",
+      "verified": true
+    },
+    {
+      "id": "old_military_compressor",
+      "title": "Military Pressure Compressor (Reactor Canisters & Valves)",
+      "creator": "Brian Speight",
+      "source_url": "https://polyhaven.com/a/old_military_compressor",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "cb4f99372897713112e468283fa399a4122adf145b8059c8d57b057def4408a3",
+      "verified": true
+    },
+    {
+      "id": "power_box_01",
+      "title": "Armored Industrial Power Junction Box",
+      "creator": "Rico Cilliers, Yann Kervran",
+      "source_url": "https://polyhaven.com/a/power_box_01",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "b46efdf668ec2d4e04ff51604b5f1486caf20df632f442aab62601718058db05",
+      "verified": true
+    },
+    {
+      "id": "vintage_spacecraft_instrument",
+      "title": "Spacecraft Avionics & Sensor Instrument Panel",
+      "creator": "Micha\u0142 Wi\u015bniewski",
+      "source_url": "https://polyhaven.com/a/vintage_spacecraft_instrument",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "db5ce4010cef968778a8d27cf53cbcd9f96af8f770c0da3ce49e49b5a0f709d6",
+      "verified": true
+    },
+    {
+      "id": "rusted_wheel_rim_01",
+      "title": "Heavy Steel Rotary Wheel Hub",
+      "creator": "John Hutcheson",
+      "source_url": "https://polyhaven.com/a/rusted_wheel_rim_01",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "2dd5797a812d482f432b2a475c78dfddaa1a3e88f27d8d2d2cfebc3852737f5e",
+      "verified": true
+    },
+    {
+      "id": "DiamondPlate008C",
+      "title": "Heavy Steel Tactical Diamond Plate Armor (1K JPG)",
+      "creator": "Lennart Demes (ambientCG)",
+      "source_url": "https://ambientcg.com/view?id=DiamondPlate008C",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "license": "CC0 1.0 Universal",
+      "sha256": "1e0e3f7fa2350fdb69969e74f3fb8f851d2770778d1ab9e6f7011b586162e159",
+      "verified": true
+    },
+    {
+      "id": "vanguard_modular_1k",
+      "title": "TITAN-01 VANGUARD MK-IV Modular Assault Mech",
+      "creator": "Jorge Camacho (Poly Haven), Lennart Demes (ambientCG), TITAN Studio Factory",
+      "source_url": "https://polyhaven.com/a/modular_industrial_pipes_01",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "cf5f2e608b399861c18bfc575c5aebb00c658bd438cc26df6c2e88e1f8d622e8",
+      "verified": true
+    },
+    {
+      "id": "Barrel_02",
+      "title": "Industrial Corrugated Fuel Drum 02",
+      "creator": "Jorge Camacho",
+      "source_url": "https://polyhaven.com/a/Barrel_02",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "0af4d654fac09a20744f59a1e1960296145158176a07cae47e76d2dfd8239e13",
+      "verified": true
+    },
+    {
+      "id": "steel_frame_shelves_01",
+      "title": "Industrial Steel Rack Shelves 01",
+      "creator": "James Ray Cock",
+      "source_url": "https://polyhaven.com/a/steel_frame_shelves_01",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "8e06d5556c5e0ae3ec03e260c5d8b58e0538b0a587397b0bcfe784f0abf807db",
+      "verified": true
+    },
+    {
+      "id": "utility_box_02",
+      "title": "Urban Street Utility Cabinet 02",
+      "creator": "James Ray Cock",
+      "source_url": "https://polyhaven.com/a/utility_box_02",
+      "license_url": "https://polyhaven.com/license",
+      "license": "CC0 1.0 Universal",
+      "sha256": "05897a5b8ae685e36758dedc33df39bf3c942d793993e45c273288d5ccb3556e",
+      "verified": true
+    },
+    {
+      "id": "Asphalt012",
+      "title": "Ruined City Road Asphalt012 (1K JPG)",
+      "creator": "Lennart Demes (ambientCG)",
+      "source_url": "https://ambientcg.com/view?id=Asphalt012",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "license": "CC0 1.0 Universal",
+      "sha256": "c077e5d1b21a4333829bb655043ee6a45ddcf82fef850528f91f4305ac11193d",
+      "verified": true
+    }
+  ]
+}
