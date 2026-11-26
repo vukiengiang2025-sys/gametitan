@@ -53,10 +53,21 @@ jobs:
       - name: Build APK
         run: gradle --no-daemon --stacktrace :app:assembleDebug
 
+      - name: Verify APK output
+        run: test -s app/build/outputs/apk/debug/app-debug.apk
+
       - name: Upload debug APK
+        id: upload_apk
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: titan-last-pilot-debug-${{ github.sha }}
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 1
+
+      - name: Report artifact upload warning
+        if: steps.upload_apk.outcome == 'failure'
+        run: |
+          echo 'APK build succeeded, but GitHub did not retain the APK artifact. Check the upload step logs for storage-quota or artifact-path errors.' >> "$GITHUB_STEP_SUMMARY"
+          echo '::warning title=APK artifact unavailable::The debug APK was built but could not be retained as a workflow artifact.'
