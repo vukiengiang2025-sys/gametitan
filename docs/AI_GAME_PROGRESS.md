@@ -15,7 +15,7 @@
 
 ## Trạng thái test
 
-- Python asset suite: **58 test**, tất cả offline.
+- Python asset suite: **61 test**, tất cả offline.
 - Device QA: **BLOCKED** — `adb devices` không có thiết bị.
 - CI packaging: run `46165615766` success (trước V3).
 

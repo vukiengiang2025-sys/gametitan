@@ -26,3 +26,7 @@
 - Device QA: không có Redmi 15 5G kết nối ADB.
 - KTX2/ETC2, mesh decimation, LOD: thiếu tool nhẹ / RAM.
 - Skeletal loader: cần thiết kế + gate FPS trên thiết bị.
+
+## Cycle 5 — Runtime integrity tests
+- Thêm `test_runtime_assets.py`: `TMSH` header/vertex count khớp tam giác GLB nguồn, texture runtime 512² JPEG, renderer tham chiếu đủ 7 mesh.
+- Suite: **61 test**.
