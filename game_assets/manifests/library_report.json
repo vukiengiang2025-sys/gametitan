@@ -1,0 +1,281 @@
+{
+  "library": {
+    "total": 22,
+    "by_category": {
+      "audio_sfx": 1,
+      "environment_prop": 3,
+      "hdri_environment": 1,
+      "mech_component_cc0": 5,
+      "mech_modular_rigged": 1,
+      "pbr_material": 4,
+      "prop": 6,
+      "props": 1
+    },
+    "by_status": {
+      "INBOX": 1,
+      "INTEGRATED_GAMEPLAY_AUDIO_UNQA": 1,
+      "INTEGRATED_GAMEPLAY_GLES_UNQA": 7,
+      "UNKNOWN": 13
+    },
+    "assets": [
+      {
+        "id": "Asphalt012",
+        "category": "pbr_material",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/materials/Asphalt012_1K-JPG.zip",
+          null
+        ]
+      },
+      {
+        "id": "Barrel_01",
+        "category": "prop",
+        "status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/props/Barrel_01/Barrel_01_1k.gltf",
+          "game_assets/processed/props/Barrel_01_1k.glb",
+          "app/src/main/assets/scenery/barrel_01.mesh",
+          "app/src/main/assets/scenery/barrel_01_mat0_base.jpg"
+        ]
+      },
+      {
+        "id": "Barrel_02",
+        "category": "environment_prop",
+        "status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/environments/Barrel_02/Barrel_02_1k.gltf",
+          "game_assets/processed/environments/Barrel_02_1k.glb",
+          "app/src/main/assets/scenery/barrel_02.mesh",
+          "app/src/main/assets/scenery/barrel_02_mat0_base.jpg"
+        ]
+      },
+      {
+        "id": "Concrete034",
+        "category": "pbr_material",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/materials/Concrete034_1K-JPG.zip",
+          null
+        ]
+      },
+      {
+        "id": "DiamondPlate008C",
+        "category": "pbr_material",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/materials/DiamondPlate008C_1K-JPG.zip",
+          null
+        ]
+      },
+      {
+        "id": "Metal049A",
+        "category": "pbr_material",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/materials/Metal049A_1K-JPG.zip",
+          null
+        ]
+      },
+      {
+        "id": "abandoned_tank_farm_01",
+        "category": "hdri_environment",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/environments/abandoned_tank_farm_01_1k.hdr",
+          null
+        ]
+      },
+      {
+        "id": "ammo_box",
+        "category": "prop",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/props/ammo_box/ammo_box_1k.gltf",
+          "game_assets/processed/props/ammo_box_1k.glb"
+        ]
+      },
+      {
+        "id": "barrel_03",
+        "category": "prop",
+        "status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/props/barrel_03/barrel_03.gltf",
+          "game_assets/processed/props/barrel_03_1k.glb",
+          "app/src/main/assets/scenery/barrel_03.mesh",
+          "app/src/main/assets/scenery/barrel_03_mat0_base.jpg"
+        ]
+      },
+      {
+        "id": "modular_industrial_pipes_01",
+        "category": "mech_component_cc0",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/mech_parts/modular_industrial_pipes_01/modular_industrial_pipes_01_1k.gltf",
+          null
+        ]
+      },
+      {
+        "id": "oga_sci_fi_sfx_pack",
+        "category": "audio_sfx",
+        "status": "INTEGRATED_GAMEPLAY_AUDIO_UNQA",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/audio/sci-fi-sfx.zip",
+          null
+        ]
+      },
+      {
+        "id": "old_military_compressor",
+        "category": "mech_component_cc0",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/mech_parts/old_military_compressor/old_military_compressor_1k.gltf",
+          null
+        ]
+      },
+      {
+        "id": "plastic_crate_02",
+        "category": "prop",
+        "status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/crates/plastic_crate_02/plastic_crate_02_1k.gltf",
+          "game_assets/processed/props/plastic_crate_02_1k.glb",
+          "app/src/main/assets/scenery/plastic_crate_02.mesh",
+          "app/src/main/assets/scenery/plastic_crate_02_mat0_base.jpg"
+        ]
+      },
+      {
+        "id": "polyhaven:barrel_03",
+        "category": "props",
+        "status": "INBOX",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "/home/vukgg04/game-workspace/gametitan/game_assets/inbox/polyhaven/barrel_03/barrel_03.gltf"
+        ]
+      },
+      {
+        "id": "portable_generator",
+        "category": "prop",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/props/portable_generator/portable_generator_1k.gltf",
+          "game_assets/processed/props/portable_generator_1k.glb"
+        ]
+      },
+      {
+        "id": "power_box_01",
+        "category": "mech_component_cc0",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/mech_parts/power_box_01/power_box_01_1k.gltf",
+          null
+        ]
+      },
+      {
+        "id": "rusted_wheel_rim_01",
+        "category": "mech_component_cc0",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/mech_parts/rusted_wheel_rim_01/rusted_wheel_rim_01_1k.gltf",
+          null
+        ]
+      },
+      {
+        "id": "steel_frame_shelves_01",
+        "category": "environment_prop",
+        "status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/environments/steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf",
+          "game_assets/processed/environments/steel_frame_shelves_01_1k.glb",
+          "app/src/main/assets/scenery/steel_frame_shelves_01.mesh",
+          "app/src/main/assets/scenery/steel_frame_shelves_01_mat0_base.jpg"
+        ]
+      },
+      {
+        "id": "utility_box_01",
+        "category": "prop",
+        "status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/props/utility_box_01/utility_box_01_1k.gltf",
+          "game_assets/processed/props/utility_box_01_1k.glb",
+          "app/src/main/assets/scenery/utility_box_01.mesh",
+          "app/src/main/assets/scenery/utility_box_01_mat0_base.jpg"
+        ]
+      },
+      {
+        "id": "utility_box_02",
+        "category": "environment_prop",
+        "status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/environments/utility_box_02/utility_box_02_1k.gltf",
+          "game_assets/processed/environments/utility_box_02_1k.glb",
+          "app/src/main/assets/scenery/utility_box_02.mesh",
+          "app/src/main/assets/scenery/utility_box_02_mat0_base.jpg"
+        ]
+      },
+      {
+        "id": "vanguard_modular_1k",
+        "category": "mech_modular_rigged",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          null,
+          "game_assets/processed/mechs/vanguard_modular_1k.glb"
+        ]
+      },
+      {
+        "id": "vintage_spacecraft_instrument",
+        "category": "mech_component_cc0",
+        "status": "UNKNOWN",
+        "license": "CC0 1.0 Universal (Public Domain Dedication)",
+        "paths": [
+          "game_assets/raw/mech_parts/vintage_spacecraft_instrument/vintage_spacecraft_instrument_1k.gltf",
+          null
+        ]
+      }
+    ]
+  },
+  "apk": {
+    "total_bytes": 18576789,
+    "file_count": 29,
+    "model_files": [
+      "models/Barrel_01_1k.glb",
+      "models/ammo_box_1k.glb",
+      "models/portable_generator_1k.glb",
+      "models/utility_box_01_1k.glb",
+      "models/vanguard_modular_1k.glb"
+    ],
+    "large_files": [
+      {
+        "path": "models/vanguard_modular_1k.glb",
+        "bytes": 5663468
+      },
+      {
+        "path": "models/portable_generator_1k.glb",
+        "bytes": 4185568
+      }
+    ],
+    "warnings": [
+      "models/vanguard_modular_1k.glb is 5663468 bytes",
+      "models/portable_generator_1k.glb is 4185568 bytes"
+    ]
+  }
+}

@@ -84,6 +84,22 @@ license gate (GREEN/YELLOW/RED/blocked provider), phân loại category/engine/m
 
 Toàn bộ suite asset: 28 test, không cần mạng.
 
+## 6b. Lệnh V2
+
+```bash
+python3 game_assets/scripts/harvest.py probe        # kiểm tra reachability provider
+python3 game_assets/scripts/harvest.py list --status INBOX
+python3 game_assets/scripts/harvest.py show polyhaven:barrel_03
+python3 game_assets/scripts/harvest.py review polyhaven:barrel_03 --note "visual check"
+python3 game_assets/scripts/harvest.py approve polyhaven:barrel_03 --note "fits art direction"
+python3 game_assets/scripts/harvest.py reject <id> --reason "..."
+python3 game_assets/scripts/harvest.py score --compare props
+python3 game_assets/scripts/harvest.py catalog --out docs/asset_catalog
+python3 game_assets/scripts/harvest.py library
+```
+
+Chi tiết: `docs/ASSET_INTELLIGENCE_V2.md`.
+
 ## 7. Giới hạn đã biết
 
 - OpenGameArt không có API JSON: adapter đọc HTML trang công khai, giới hạn 1 request/giây và chỉ lấy metadata/link; cần review license từng asset trước khi promote.

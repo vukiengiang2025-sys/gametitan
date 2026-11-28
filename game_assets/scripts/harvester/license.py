@@ -12,9 +12,9 @@ PROVIDER_LICENSES = {
 # Providers that cannot be used by this pipeline, with the binding reason.
 BLOCKED_PROVIDERS = {
     "sonniss": "Sonniss GDC bundle EULA forbids AI/ML training use; not cleared for this automated pipeline",
-    "sketchfab": "Requires account/API token; no automated acquisition without credentials",
+    "sketchfab": "Public listing API, but model downloads require OAuth; disabled without credentials",
     "polypizza": "Requires API key; no automated acquisition without credentials",
-    "kenney": "Site unreachable from this environment (403/timeout); manual ingest only",
+    "kenney": "No public API; asset pages need manual per-asset license verification before ingest",
     "quaternius": "No official API; per-pack license must be verified manually before ingest",
 }
 

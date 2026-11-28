@@ -33,6 +33,10 @@ from harvester import (  # noqa: E402
     inspect_archive,
 )
 from harvester.adapters import ADAPTERS, provider_status  # noqa: E402
+from harvester.catalog import build_catalog  # noqa: E402
+from harvester.library import write_library_report  # noqa: E402
+from harvester.score import rank, score_asset  # noqa: E402
+from harvester.status import STATUSES, TransitionError  # noqa: E402
 
 SAFE_ID = re.compile(r"[^A-Za-z0-9._-]+")
 
@@ -132,6 +136,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     metadata["file_format"] = infer_format(primary["file"])
     metadata["triangle_count"] = candidate.metadata.get("polycount")
     assessment = assess_asset(metadata)
+    assessment["triangle_count"] = metadata.get("triangle_count") or 0
 
     record = {
         "id": candidate.identity(),
@@ -152,6 +157,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
         "path": primary["file"],
         "files": files,
         "format": metadata["file_format"],
+        "metadata": metadata,
         "specs": assessment,
         "harvested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "status": "INBOX",
@@ -176,6 +182,143 @@ def cmd_report(args: argparse.Namespace) -> int:
     destination = Path(args.out) if args.out else store.inbox / "harvest_report.json"
     destination.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {destination}")
+    return 0
+
+
+def _store() -> HarvestStore:
+    return HarvestStore(ROOT / "game_assets")
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    store = _store()
+    rows = store.records()
+    if args.status:
+        rows = [r for r in rows if r.get("status") == args.status]
+    if args.category:
+        rows = [r for r in rows if r.get("category") == args.category]
+    if args.provider:
+        rows = [r for r in rows if r.get("provider") == args.provider]
+    if args.license:
+        rows = [r for r in rows if r.get("license_level") == args.license]
+    if args.json:
+        print(json.dumps(rows, indent=2, ensure_ascii=False))
+        return 0
+    for record in rows:
+        print(
+            f"{record.get('status',''):<22} {record.get('license_level',''):<6} "
+            f"{record.get('category',''):<14} {record.get('size',0):>9} "
+            f"{record.get('id','')}"
+        )
+    if not rows:
+        print("(no matching assets)")
+    return 0
+
+
+def cmd_show(args: argparse.Namespace) -> int:
+    record = _store().find(args.asset_id)
+    if record is None:
+        print(f"not found: {args.asset_id}", file=sys.stderr)
+        return 1
+    print(json.dumps(record, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _transition_command(asset_id: str, new_status: str, note: str) -> int:
+    try:
+        record = _store().apply_transition(asset_id, new_status, note)
+    except (KeyError, TransitionError) as exc:
+        print(f"REFUSED: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps({"id": record.get("id"), "status": record.get("status")}, indent=2))
+    return 0
+
+
+def cmd_review(args: argparse.Namespace) -> int:
+    return _transition_command(args.asset_id, "REVIEWED", args.note)
+
+
+def cmd_approve(args: argparse.Namespace) -> int:
+    return _transition_command(args.asset_id, "APPROVED", args.note)
+
+
+def cmd_reject(args: argparse.Namespace) -> int:
+    return _transition_command(args.asset_id, "REJECTED", args.reason)
+
+
+def cmd_quarantine(args: argparse.Namespace) -> int:
+    return _transition_command(args.asset_id, "QUARANTINED", args.reason)
+
+
+def cmd_block_license(args: argparse.Namespace) -> int:
+    return _transition_command(args.asset_id, "LICENSE_BLOCKED", args.reason)
+
+
+def cmd_mark(args: argparse.Namespace) -> int:
+    return _transition_command(args.asset_id, args.status, args.note)
+
+
+def cmd_score(args: argparse.Namespace) -> int:
+    store = _store()
+    rows = store.records()
+    if args.category:
+        rows = [r for r in rows if r.get("category") == args.category]
+    ranked = rank(rows)
+    if args.compare:
+        ranked = [row for row in ranked if row["category"] == args.compare]
+    print(json.dumps(ranked, indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_catalog(args: argparse.Namespace) -> int:
+    out_dir = Path(args.out) if args.out else ROOT / "docs" / "asset_catalog"
+    result = build_catalog(
+        ROOT / "game_assets/manifests/ASSET_MANIFEST.json",
+        ROOT / "game_assets/inbox/harvest_state.json",
+        out_dir,
+        fetch_thumbs=not args.no_thumbs,
+    )
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def cmd_library(args: argparse.Namespace) -> int:
+    out_path = Path(args.out) if args.out else ROOT / "game_assets/manifests/library_report.json"
+    payload = write_library_report(
+        ROOT / "game_assets/manifests/ASSET_MANIFEST.json",
+        ROOT / "game_assets/inbox/harvest_state.json",
+        ROOT / "app/src/main/assets",
+        out_path,
+    )
+    print(json.dumps({"library": payload["library"]["by_status"], "apk_bytes": payload["apk"]["total_bytes"],
+                      "large_files": payload["apk"]["large_files"]}, indent=2))
+    return 0
+
+
+def cmd_probe(_: argparse.Namespace) -> int:
+    import urllib.error
+    import urllib.request
+
+    targets = {
+        "polyhaven_api": "https://api.polyhaven.com/assets?t=models",
+        "ambientcg_api": "https://ambientcg.com/api/v3/assets?limit=1",
+        "opengameart": "https://opengameart.org/",
+        "kenney": "https://kenney.nl/assets",
+        "quaternius": "https://quaternius.com/",
+        "polypizza_api": "https://api.poly.pizza/v1.1/search/gun",
+        "sketchfab_api": "https://api.sketchfab.com/v3/models?count=1",
+        "sonniss": "https://sonniss.com/gameaudiogdc/",
+    }
+    rows = []
+    for name, url in targets.items():
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": "TitanAssetHarvester/1.0"})
+            with urllib.request.urlopen(request, timeout=10) as response:
+                rows.append({"provider": name, "http": response.status})
+        except urllib.error.HTTPError as exc:
+            rows.append({"provider": name, "http": exc.code})
+        except Exception as exc:  # network timeout, DNS, TLS
+            rows.append({"provider": name, "http": 0, "error": type(exc).__name__})
+    print(json.dumps(rows, indent=2))
     return 0
 
 
@@ -207,6 +350,65 @@ def main() -> int:
     report = sub.add_parser("report", help="export harvest state as JSON")
     report.add_argument("--out")
     report.set_defaults(func=cmd_report)
+
+    listing = sub.add_parser("list", help="list harvested assets by status/category/provider/license")
+    listing.add_argument("--status", choices=sorted(STATUSES))
+    listing.add_argument("--category")
+    listing.add_argument("--provider")
+    listing.add_argument("--license", choices=["GREEN", "YELLOW", "RED"])
+    listing.add_argument("--json", action="store_true")
+    listing.set_defaults(func=cmd_list)
+
+    show = sub.add_parser("show", help="show one harvested asset record")
+    show.add_argument("asset_id")
+    show.set_defaults(func=cmd_show)
+
+    review = sub.add_parser("review", help="mark INBOX asset as REVIEWED")
+    review.add_argument("asset_id")
+    review.add_argument("--note", required=True)
+    review.set_defaults(func=cmd_review)
+
+    approve = sub.add_parser("approve", help="approve a GREEN-licensed REVIEWED asset")
+    approve.add_argument("asset_id")
+    approve.add_argument("--note", required=True)
+    approve.set_defaults(func=cmd_approve)
+
+    reject = sub.add_parser("reject", help="reject an asset and keep the reason")
+    reject.add_argument("asset_id")
+    reject.add_argument("--reason", required=True)
+    reject.set_defaults(func=cmd_reject)
+
+    quarantine = sub.add_parser("quarantine", help="quarantine an asset pending investigation")
+    quarantine.add_argument("asset_id")
+    quarantine.add_argument("--reason", required=True)
+    quarantine.set_defaults(func=cmd_quarantine)
+
+    block = sub.add_parser("block-license", help="block an asset for license reasons")
+    block.add_argument("asset_id")
+    block.add_argument("--reason", required=True)
+    block.set_defaults(func=cmd_block_license)
+
+    mark = sub.add_parser("mark", help="explicit status change (state machine enforced)")
+    mark.add_argument("asset_id")
+    mark.add_argument("status", choices=sorted(STATUSES))
+    mark.add_argument("--note", required=True)
+    mark.set_defaults(func=cmd_mark)
+
+    score = sub.add_parser("score", help="score assets 0-100 with evidence")
+    score.add_argument("--category")
+    score.add_argument("--compare", help="only rank assets in this category")
+    score.set_defaults(func=cmd_score)
+
+    catalog = sub.add_parser("catalog", help="build thumbnail/HTML catalog and contact sheets")
+    catalog.add_argument("--out")
+    catalog.add_argument("--no-thumbs", action="store_true")
+    catalog.set_defaults(func=cmd_catalog)
+
+    library = sub.add_parser("library", help="build library index and APK asset audit")
+    library.add_argument("--out")
+    library.set_defaults(func=cmd_library)
+
+    sub.add_parser("probe", help="probe provider reachability without credentials").set_defaults(func=cmd_probe)
 
     args = parser.parse_args()
     return args.func(args)

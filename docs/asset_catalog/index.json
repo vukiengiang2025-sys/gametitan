@@ -1,0 +1,1414 @@
+{
+  "generated": true,
+  "count": 21,
+  "assets": [
+    {
+      "key": "polyhaven:abandoned_tank_farm_01",
+      "id": "abandoned_tank_farm_01",
+      "title": "Abandoned Tank Farm 01 (1K HDRI)",
+      "provider": "Poly Haven",
+      "category": "hdri",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 1522831,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/abandoned_tank_farm_01.png?width=320&height=240",
+      "score": {
+        "total": 44,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 0,
+            "max": 20,
+            "evidence": "titan keywords matched: none"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=hdri_environment"
+          },
+          "visual_quality": {
+            "score": 5,
+            "max": 10,
+            "evidence": "preview=True, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/abandoned_tank_farm_01.png"
+    },
+    {
+      "key": "titanmodularmechfactorypolyhavenambientcgcc0composite:vanguard_modular_1k",
+      "id": "vanguard_modular_1k",
+      "title": "TITAN-01 VANGUARD MK-IV Modular Assault Mech",
+      "provider": "TITAN Modular Mech Factory (Poly Haven + ambientCG CC0 Composite)",
+      "category": "mechs",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 5663468,
+      "triangles": 6384,
+      "node_count": 22,
+      "material_count": 14,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "FITS_PROP_BUDGET",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "FITS_PROP_BUDGET"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/vanguard_modular_1k.png?width=320&height=240",
+      "score": {
+        "total": 64,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 12,
+            "max": 15,
+            "evidence": "6384 tris <= 8000 prop budget"
+          },
+          "texture_budget": {
+            "score": 10,
+            "max": 10,
+            "evidence": "max texture 1024px"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: mech"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=mech_modular_rigged"
+          },
+          "visual_quality": {
+            "score": 10,
+            "max": 10,
+            "evidence": "preview=True, materials=14, embedded_images=7"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": ""
+    },
+    {
+      "key": "ambientcg:metal049a",
+      "id": "Metal049A",
+      "title": "Brushed Industrial Steel Metal049A (1K JPG)",
+      "provider": "ambientCG",
+      "category": "pbr_materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 2744738,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "",
+      "score": {
+        "total": 47,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 8,
+            "max": 20,
+            "evidence": "titan keywords matched: industrial, metal"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=pbr_material"
+          },
+          "visual_quality": {
+            "score": 0,
+            "max": 10,
+            "evidence": "preview=False, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": ""
+    },
+    {
+      "key": "ambientcg:concrete034",
+      "id": "Concrete034",
+      "title": "Damaged Ruin Concrete034 (1K JPG)",
+      "provider": "ambientCG",
+      "category": "pbr_materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 3657575,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "",
+      "score": {
+        "total": 47,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 8,
+            "max": 20,
+            "evidence": "titan keywords matched: concrete, ruin"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=pbr_material"
+          },
+          "visual_quality": {
+            "score": 0,
+            "max": 10,
+            "evidence": "preview=False, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": ""
+    },
+    {
+      "key": "ambientcg:diamondplate008c",
+      "id": "DiamondPlate008C",
+      "title": "Heavy Steel Tactical Diamond Plate Armor (1K JPG)",
+      "provider": "ambientCG",
+      "category": "pbr_materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 7925288,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "",
+      "score": {
+        "total": 39,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 0,
+            "max": 20,
+            "evidence": "titan keywords matched: none"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=pbr_material"
+          },
+          "visual_quality": {
+            "score": 0,
+            "max": 10,
+            "evidence": "preview=False, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": ""
+    },
+    {
+      "key": "ambientcg:asphalt012",
+      "id": "Asphalt012",
+      "title": "Ruined City Road Asphalt012 (1K JPG)",
+      "provider": "ambientCG",
+      "category": "pbr_materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 8507722,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "",
+      "score": {
+        "total": 51,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 12,
+            "max": 20,
+            "evidence": "titan keywords matched: city, ruin, ruined"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=pbr_material"
+          },
+          "visual_quality": {
+            "score": 0,
+            "max": 10,
+            "evidence": "preview=False, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": ""
+    },
+    {
+      "key": "polyhaven:power_box_01",
+      "id": "power_box_01",
+      "title": "Armored Industrial Power Junction Box",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 786513,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/power_box_01.png?width=320&height=240",
+      "score": {
+        "total": 48,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: industrial"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=mech_component_cc0"
+          },
+          "visual_quality": {
+            "score": 5,
+            "max": 10,
+            "evidence": "preview=True, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/power_box_01.png"
+    },
+    {
+      "key": "polyhaven:barrel_03",
+      "id": "polyhaven:barrel_03",
+      "title": "Barrel 03",
+      "provider": "polyhaven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INBOX",
+      "size": 2638,
+      "triangles": 1473,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "REQUIRES_CONVERSION_CHECK",
+      "mobile": "FITS_PROP_BUDGET",
+      "specs": {
+        "dimension": "3d",
+        "rigged": null,
+        "engine_compatibility": "REQUIRES_CONVERSION_CHECK",
+        "mobile_suitability": "FITS_PROP_BUDGET",
+        "triangle_count": 1473
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/barrel_03.png?width=320&height=240",
+      "score": {
+        "total": 75,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 12,
+            "max": 20,
+            "evidence": "engine_compatibility=REQUIRES_CONVERSION_CHECK"
+          },
+          "mobile_performance": {
+            "score": 15,
+            "max": 15,
+            "evidence": "1473 tris <= 3000"
+          },
+          "texture_budget": {
+            "score": 10,
+            "max": 10,
+            "evidence": "max texture 1024px"
+          },
+          "art_direction": {
+            "score": 8,
+            "max": 20,
+            "evidence": "titan keywords matched: barrel, industrial"
+          },
+          "reusability": {
+            "score": 10,
+            "max": 10,
+            "evidence": "category=props"
+          },
+          "visual_quality": {
+            "score": 5,
+            "max": 10,
+            "evidence": "preview=True, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/polyhaven_barrel_03.png"
+    },
+    {
+      "key": "polyhaven:portable_generator",
+      "id": "portable_generator",
+      "title": "Field Portable Power Generator",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 4185568,
+      "triangles": 26419,
+      "node_count": 4,
+      "material_count": 2,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "OVER_PROP_BUDGET",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "OVER_PROP_BUDGET"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/portable_generator.png?width=320&height=240",
+      "score": {
+        "total": 52,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 0,
+            "max": 15,
+            "evidence": "26419 tris over 15000 mobile threshold"
+          },
+          "texture_budget": {
+            "score": 10,
+            "max": 10,
+            "evidence": "max texture 1024px"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: generator"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=prop"
+          },
+          "visual_quality": {
+            "score": 10,
+            "max": 10,
+            "evidence": "preview=True, materials=2, embedded_images=5"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/portable_generator.png"
+    },
+    {
+      "key": "polyhaven:rusted_wheel_rim_01",
+      "id": "rusted_wheel_rim_01",
+      "title": "Heavy Steel Rotary Wheel Hub",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 657796,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/rusted_wheel_rim_01.png?width=320&height=240",
+      "score": {
+        "total": 44,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 0,
+            "max": 20,
+            "evidence": "titan keywords matched: none"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=mech_component_cc0"
+          },
+          "visual_quality": {
+            "score": 5,
+            "max": 10,
+            "evidence": "preview=True, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/rusted_wheel_rim_01.png"
+    },
+    {
+      "key": "polyhaven:barrel_02",
+      "id": "Barrel_02",
+      "title": "Industrial Corrugated Fuel Drum 02",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 420564,
+      "triangles": 2688,
+      "node_count": 1,
+      "material_count": 1,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "FITS_PROP_BUDGET",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "FITS_PROP_BUDGET"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/Barrel_02.png?width=320&height=240",
+      "score": {
+        "total": 67,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 15,
+            "max": 15,
+            "evidence": "2688 tris <= 3000"
+          },
+          "texture_budget": {
+            "score": 10,
+            "max": 10,
+            "evidence": "max texture 1024px"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: industrial"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=environment_prop"
+          },
+          "visual_quality": {
+            "score": 10,
+            "max": 10,
+            "evidence": "preview=True, materials=1, embedded_images=3"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/Barrel_02.png"
+    },
+    {
+      "key": "polyhaven:barrel_01",
+      "id": "Barrel_01",
+      "title": "Industrial Hazard Barrel 01",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 691964,
+      "triangles": 2682,
+      "node_count": 1,
+      "material_count": 1,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "FITS_PROP_BUDGET",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "FITS_PROP_BUDGET"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/Barrel_01.png?width=320&height=240",
+      "score": {
+        "total": 71,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 15,
+            "max": 15,
+            "evidence": "2682 tris <= 3000"
+          },
+          "texture_budget": {
+            "score": 10,
+            "max": 10,
+            "evidence": "max texture 1024px"
+          },
+          "art_direction": {
+            "score": 8,
+            "max": 20,
+            "evidence": "titan keywords matched: barrel, industrial"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=prop"
+          },
+          "visual_quality": {
+            "score": 10,
+            "max": 10,
+            "evidence": "preview=True, materials=1, embedded_images=3"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/Barrel_01.png"
+    },
+    {
+      "key": "polyhaven:plastic_crate_02",
+      "id": "plastic_crate_02",
+      "title": "Industrial Plastic Crate 02",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 1837700,
+      "triangles": 5840,
+      "node_count": 1,
+      "material_count": 1,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "FITS_PROP_BUDGET",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "FITS_PROP_BUDGET"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/plastic_crate_02.png?width=320&height=240",
+      "score": {
+        "total": 68,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 12,
+            "max": 15,
+            "evidence": "5840 tris <= 8000 prop budget"
+          },
+          "texture_budget": {
+            "score": 10,
+            "max": 10,
+            "evidence": "max texture 1024px"
+          },
+          "art_direction": {
+            "score": 8,
+            "max": 20,
+            "evidence": "titan keywords matched: crate, industrial"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=prop"
+          },
+          "visual_quality": {
+            "score": 10,
+            "max": 10,
+            "evidence": "preview=True, materials=1, embedded_images=3"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/plastic_crate_02.png"
+    },
+    {
+      "key": "polyhaven:steel_frame_shelves_01",
+      "id": "steel_frame_shelves_01",
+      "title": "Industrial Steel Rack Shelves 01",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 1596352,
+      "triangles": 4348,
+      "node_count": 1,
+      "material_count": 1,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "FITS_PROP_BUDGET",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "FITS_PROP_BUDGET"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/steel_frame_shelves_01.png?width=320&height=240",
+      "score": {
+        "total": 64,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 12,
+            "max": 15,
+            "evidence": "4348 tris <= 8000 prop budget"
+          },
+          "texture_budget": {
+            "score": 10,
+            "max": 10,
+            "evidence": "max texture 1024px"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: industrial"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=environment_prop"
+          },
+          "visual_quality": {
+            "score": 10,
+            "max": 10,
+            "evidence": "preview=True, materials=1, embedded_images=3"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/steel_frame_shelves_01.png"
+    },
+    {
+      "key": "polyhaven:utility_box_01",
+      "id": "utility_box_01",
+      "title": "Industrial Utility Junction Box",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 1976064,
+      "triangles": 4404,
+      "node_count": 1,
+      "material_count": 1,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "FITS_PROP_BUDGET",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "FITS_PROP_BUDGET"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/utility_box_01.png?width=320&height=240",
+      "score": {
+        "total": 64,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 12,
+            "max": 15,
+            "evidence": "4404 tris <= 8000 prop budget"
+          },
+          "texture_budget": {
+            "score": 10,
+            "max": 10,
+            "evidence": "max texture 1024px"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: industrial"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=prop"
+          },
+          "visual_quality": {
+            "score": 10,
+            "max": 10,
+            "evidence": "preview=True, materials=1, embedded_images=3"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/utility_box_01.png"
+    },
+    {
+      "key": "polyhaven:ammo_box",
+      "id": "ammo_box",
+      "title": "Military Ammo Box",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 1469152,
+      "triangles": 4382,
+      "node_count": 5,
+      "material_count": 1,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "FITS_PROP_BUDGET",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "FITS_PROP_BUDGET"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/ammo_box.png?width=320&height=240",
+      "score": {
+        "total": 64,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 12,
+            "max": 15,
+            "evidence": "4382 tris <= 8000 prop budget"
+          },
+          "texture_budget": {
+            "score": 10,
+            "max": 10,
+            "evidence": "max texture 1024px"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: military"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=prop"
+          },
+          "visual_quality": {
+            "score": 10,
+            "max": 10,
+            "evidence": "preview=True, materials=1, embedded_images=3"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/ammo_box.png"
+    },
+    {
+      "key": "polyhaven:old_military_compressor",
+      "id": "old_military_compressor",
+      "title": "Military Pressure Compressor (Reactor Canisters & Valves)",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 2346354,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/old_military_compressor.png?width=320&height=240",
+      "score": {
+        "total": 48,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: military"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=mech_component_cc0"
+          },
+          "visual_quality": {
+            "score": 5,
+            "max": 10,
+            "evidence": "preview=True, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/old_military_compressor.png"
+    },
+    {
+      "key": "polyhaven:modular_industrial_pipes_01",
+      "id": "modular_industrial_pipes_01",
+      "title": "Modular Industrial Pipes 01 (Hydraulic Manifolds)",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 530174,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/modular_industrial_pipes_01.png?width=320&height=240",
+      "score": {
+        "total": 48,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: industrial"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=mech_component_cc0"
+          },
+          "visual_quality": {
+            "score": 5,
+            "max": 10,
+            "evidence": "preview=True, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/modular_industrial_pipes_01.png"
+    },
+    {
+      "key": "polyhaven:vintage_spacecraft_instrument",
+      "id": "vintage_spacecraft_instrument",
+      "title": "Spacecraft Avionics & Sensor Instrument Panel",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 1734037,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/vintage_spacecraft_instrument.png?width=320&height=240",
+      "score": {
+        "total": 44,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 0,
+            "max": 20,
+            "evidence": "titan keywords matched: none"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=mech_component_cc0"
+          },
+          "visual_quality": {
+            "score": 5,
+            "max": 10,
+            "evidence": "preview=True, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/vintage_spacecraft_instrument.png"
+    },
+    {
+      "key": "polyhaven:utility_box_02",
+      "id": "utility_box_02",
+      "title": "Urban Street Utility Cabinet 02",
+      "provider": "Poly Haven",
+      "category": "props",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 2028236,
+      "triangles": 6268,
+      "node_count": 1,
+      "material_count": 1,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "FITS_PROP_BUDGET",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "FITS_PROP_BUDGET"
+      },
+      "preview_url": "https://cdn.polyhaven.com/asset_img/thumbs/utility_box_02.png?width=320&height=240",
+      "score": {
+        "total": 64,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 12,
+            "max": 15,
+            "evidence": "6268 tris <= 8000 prop budget"
+          },
+          "texture_budget": {
+            "score": 10,
+            "max": 10,
+            "evidence": "max texture 1024px"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: urban"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=environment_prop"
+          },
+          "visual_quality": {
+            "score": 10,
+            "max": 10,
+            "evidence": "preview=True, materials=1, embedded_images=3"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": "thumbs/utility_box_02.png"
+    },
+    {
+      "key": "opengameart:oga_sci_fi_sfx_pack",
+      "id": "oga_sci_fi_sfx_pack",
+      "title": "50 CC0 Sci-Fi SFX (9 cues used)",
+      "provider": "OpenGameArt",
+      "category": "sound_effects",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_level": "GREEN",
+      "status": "INTEGRATED",
+      "size": 2436465,
+      "triangles": 0,
+      "node_count": 0,
+      "material_count": 0,
+      "rigged": false,
+      "engine": "NOT_APPLICABLE",
+      "mobile": "UNKNOWN",
+      "specs": {
+        "dimension": "unknown",
+        "rigged": null,
+        "engine_compatibility": "NOT_APPLICABLE",
+        "mobile_suitability": "UNKNOWN"
+      },
+      "preview_url": "",
+      "score": {
+        "total": 43,
+        "max": 100,
+        "components": {
+          "license_confidence": {
+            "score": 15,
+            "max": 15,
+            "evidence": "license_level=GREEN"
+          },
+          "technical_compatibility": {
+            "score": 10,
+            "max": 20,
+            "evidence": "engine_compatibility=NOT_APPLICABLE"
+          },
+          "mobile_performance": {
+            "score": 6,
+            "max": 15,
+            "evidence": "triangle count unknown"
+          },
+          "texture_budget": {
+            "score": 5,
+            "max": 10,
+            "evidence": "texture resolution unknown"
+          },
+          "art_direction": {
+            "score": 4,
+            "max": 20,
+            "evidence": "titan keywords matched: sci-fi"
+          },
+          "reusability": {
+            "score": 3,
+            "max": 10,
+            "evidence": "category=audio_sfx"
+          },
+          "visual_quality": {
+            "score": 0,
+            "max": 10,
+            "evidence": "preview=False, materials=0, embedded_images=0"
+          }
+        },
+        "notes": "Score reflects evidence available at review time; rerun after validation."
+      },
+      "thumb": ""
+    }
+  ]
+}

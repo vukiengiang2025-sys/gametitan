@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .status import transition
+
 STATE_VERSION = 1
 
 
@@ -72,6 +74,23 @@ class HarvestStore:
             for record in self.state["assets"].values()
             if not Path(record["path"]).is_file()
         ]
+
+    def records(self) -> list[dict[str, Any]]:
+        return list(self.state["assets"].values())
+
+    def find(self, asset_id: str) -> dict[str, Any] | None:
+        for record in self.records():
+            if record.get("id") == asset_id or record.get("asset_id") == asset_id:
+                return record
+        return None
+
+    def apply_transition(self, asset_id: str, new_status: str, note: str = "") -> dict[str, Any]:
+        record = self.find(asset_id)
+        if record is None:
+            raise KeyError(f"asset not found in harvest state: {asset_id}")
+        transition(record, new_status, note)
+        self.save()
+        return record
 
     def summary(self) -> dict[str, Any]:
         by_level: dict[str, int] = {}
