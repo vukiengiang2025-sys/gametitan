@@ -11,7 +11,7 @@
 - **PHASE 8 — ANDROID OPTIMIZATION & VERIFICATION:** Preset Low/Medium/High, bảng đo FPS/Draw Calls/RAM, biên dịch APK và kiểm thử Robolectric. *(Hoàn tất)*
 - **PHASE 9 — ASSET PIPELINE V1 (Stage 3):** Prop CC0 tĩnh thay placeholder, font tiếng Việt, manifest/license/catalog tự động, CI build APK. *(Hoàn tất — chờ QA thiết bị)*
 - **PHASE 10 — AUDIO CC0 (Stage 4):** 9 cue âm thanh thật qua SoundPool + fallback tổng hợp + test license/mapping. *(Hoàn tất — chờ nghe trên thiết bị)*
-- **PHASE 11 — VFX & PARTICLE BATCHING (Stage 5):** gom particle thành batch, thêm spark/smoke, giữ draw call thấp. *(Kế hoạch)*
+- **PHASE 11 — VFX & PARTICLE BATCHING (Stage 5):** loại hạt spark/smoke/debris đã có; batch particle thành VBO đơn còn lại. *(Đang làm)*
 - **PHASE 12 — STATIC WEAPON ATTACHMENT (Stage 6):** gắn mesh vũ khí tĩnh vào mech qua slot, dùng pipeline `TMSH`. *(Kế hoạch)*
 - **PHASE 13 — SKELETAL LOADER (Stage 7):** đọc GLB có skin, CPU skinning tối thiểu, gate FPS trên Redmi 15 5G. *(Kế hoạch — rủi ro cao nhất)*
 - **PHASE 14 — MATERIAL/VFX NÂNG CAO (Stage 8):** normal/emissive map, ETC2, billboard additive. *(Kế hoạch)*

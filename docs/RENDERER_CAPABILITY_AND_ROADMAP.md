@@ -38,9 +38,9 @@
 - 9 cue OGG từ OpenGameArt CC0, fallback tổng hợp giữ nguyên.
 - Tiêu chí đạt: test mapping/license tự động pass; APK build xanh trên CI.
 
-### Stage 5 — VFX nhẹ, không đổi kiến trúc (ưu tiên kế tiếp)
-- Gom particle thành 1 VBO batch mỗi frame, giữ nguyên hình học cube.
-- Thêm 2 loại hạt: spark (nhỏ, nhanh) và smoke (lớn, chậm, alpha).
+### Stage 5 — VFX nhẹ, không đổi kiến trúc (đang làm)
+- *(đã làm)* Thêm `ParticleKind`: `IMPACT`, `SPARK`, `SMOKE`, `DEBRIS`; smoke bay lên và nở dần, spark rơi nhanh và teo dần; va chạm đạn dùng spark, nổ lớn dùng smoke.
+- *(chưa làm)* Gom particle thành 1 VBO batch mỗi frame — hiện vẫn 1 draw call/hạt.
 - Tiêu chí: draw call particle ≤ 4 ở preset HIGH; FPS không giảm trên thiết bị.
 
 ### Stage 6 — Static attachment cho vũ khí

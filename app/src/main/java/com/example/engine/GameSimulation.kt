@@ -91,6 +91,8 @@ data class ProjectileEntity(
     var life: Float = 2.6f
 )
 
+enum class ParticleKind { IMPACT, SPARK, SMOKE, DEBRIS }
+
 data class ParticleEntity(
     var x: Float,
     var y: Float,
@@ -101,9 +103,10 @@ data class ParticleEntity(
     val r: Float,
     val g: Float,
     val b: Float,
-    val size: Float,
+    var size: Float,
     var life: Float,
-    val maxLife: Float
+    val maxLife: Float,
+    val kind: ParticleKind = ParticleKind.IMPACT
 )
 
 @Immutable
@@ -769,7 +772,7 @@ class GameSimulation(
                 ) {
                     if (b.isDestructible && p.fromPlayer) {
                         b.hp -= p.damage
-                        spawnBurstParticles(p.x, p.y, p.z, 1.0f, 0.5f, 0.1f, 6)
+                        spawnBurstParticles(p.x, p.y, p.z, 1.0f, 0.5f, 0.1f, 6, ParticleKind.SPARK)
                     }
                     hitBlock = true
                     break
@@ -807,11 +810,11 @@ class GameSimulation(
                         }
                         enemy.hp = (enemy.hp - dmg).coerceAtLeast(0f)
                         enemy.hitFlashTimer = 0.14f
-                        spawnBurstParticles(p.x, p.y, p.z, 0.0f, 0.9f, 1.0f, 7)
+                        spawnBurstParticles(p.x, p.y, p.z, 0.0f, 0.9f, 1.0f, 7, ParticleKind.SPARK)
                         if (enemy.hp <= 0f) {
                             enemy.aiState = EnemyAiState.DESTROYED
                             score += if (enemy.type.isBoss) 1200 else 200
-                            spawnBurstParticles(enemy.x, 3.0f, enemy.z, 1.0f, 0.5f, 0.1f, 24)
+                            spawnBurstParticles(enemy.x, 3.0f, enemy.z, 1.0f, 0.5f, 0.1f, 24, ParticleKind.SMOKE)
                             audioEngine.play(SoundCue.MELEE_IMPACT, stereoPan = computeStereoPan(enemy.x, enemy.z))
                         }
                         hitEnemy = true
@@ -888,25 +891,69 @@ class GameSimulation(
             pt.x += pt.vx * dt
             pt.y += pt.vy * dt
             pt.z += pt.vz * dt
-            pt.vy -= 9.8f * dt
+            when (pt.kind) {
+                ParticleKind.SMOKE -> {
+                    pt.vy += 1.2f * dt // buoyancy: smoke rises instead of falling
+                    pt.vx *= (1f - 0.9f * dt).coerceIn(0f, 1f)
+                    pt.vz *= (1f - 0.9f * dt).coerceIn(0f, 1f)
+                    pt.size = (pt.size + 0.6f * dt).coerceAtMost(1.6f)
+                }
+                ParticleKind.SPARK -> {
+                    pt.vy -= 14f * dt
+                    pt.size = (pt.size - 0.15f * dt).coerceAtLeast(0.02f)
+                }
+                ParticleKind.DEBRIS -> pt.vy -= 9.8f * dt
+                ParticleKind.IMPACT -> pt.vy -= 9.8f * dt
+            }
             pt.life -= dt
             if (pt.life <= 0f) iter.remove()
         }
     }
 
-    private fun spawnBurstParticles(x: Float, y: Float, z: Float, r: Float, g: Float, b: Float, count: Int) {
+    private fun spawnBurstParticles(
+        x: Float,
+        y: Float,
+        z: Float,
+        r: Float,
+        g: Float,
+        b: Float,
+        count: Int,
+        kind: ParticleKind = ParticleKind.IMPACT
+    ) {
         val allowed = (settings.graphicsPreset.maxParticles - particles.size).coerceAtLeast(0).coerceAtMost(count)
+        val spread = when (kind) {
+            ParticleKind.SPARK -> 12.5f
+            ParticleKind.SMOKE -> 3.2f
+            else -> 9f
+        }
         for (i in 0 until allowed) {
+            val lift = when (kind) {
+                ParticleKind.SMOKE -> 0.8f + Random.nextFloat() * 1.4f
+                ParticleKind.SPARK -> Random.nextFloat() * 5f + 1f
+                else -> Random.nextFloat() * 7f + 1.5f
+            }
+            val size = when (kind) {
+                ParticleKind.SPARK -> 0.08f + Random.nextFloat() * 0.10f
+                ParticleKind.SMOKE -> 0.50f + Random.nextFloat() * 0.60f
+                ParticleKind.DEBRIS -> 0.30f + Random.nextFloat() * 0.30f
+                ParticleKind.IMPACT -> 0.24f + Random.nextFloat() * 0.25f
+            }
+            val life = when (kind) {
+                ParticleKind.SPARK -> 0.25f + Random.nextFloat() * 0.25f
+                ParticleKind.SMOKE -> 1.0f + Random.nextFloat() * 0.6f
+                else -> 0.45f + Random.nextFloat() * 0.35f
+            }
             particles.add(
                 ParticleEntity(
                     x = x, y = y, z = z,
-                    vx = (Random.nextFloat() - 0.5f) * 9f,
-                    vy = Random.nextFloat() * 7f + 1.5f,
-                    vz = (Random.nextFloat() - 0.5f) * 9f,
+                    vx = (Random.nextFloat() - 0.5f) * spread,
+                    vy = lift,
+                    vz = (Random.nextFloat() - 0.5f) * spread,
                     r = r, g = g, b = b,
-                    size = 0.24f + Random.nextFloat() * 0.25f,
-                    life = 0.45f + Random.nextFloat() * 0.35f,
-                    maxLife = 0.8f
+                    size = size,
+                    life = life,
+                    maxLife = life,
+                    kind = kind
                 )
             )
         }
@@ -1035,7 +1082,7 @@ class GameSimulation(
                 if (d <= 7.2f) {
                     e.hp = (e.hp - dmg).coerceAtLeast(0f)
                     e.hitFlashTimer = 0.16f
-                    spawnBurstParticles(e.x, 2.5f, e.z, 1.0f, 0.7f, 0.2f, 12)
+                    spawnBurstParticles(e.x, 2.5f, e.z, 1.0f, 0.7f, 0.2f, 12, ParticleKind.SMOKE)
                     hitAny = true
                     if (e.hp <= 0f) {
                         e.aiState = EnemyAiState.DESTROYED
@@ -1096,7 +1143,7 @@ class GameSimulation(
                                 score += 200
                             }
                         }
-                    spawnBurstParticles(titanX, 2.8f, titanZ, 1.0f, 0.25f, 0.25f, 22)
+                    spawnBurstParticles(titanX, 2.8f, titanZ, 1.0f, 0.25f, 0.25f, 22, ParticleKind.SMOKE)
                 }
             }
         }
