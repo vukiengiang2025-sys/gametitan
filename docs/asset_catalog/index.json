@@ -158,7 +158,7 @@
         "engine_compatibility": "NOT_APPLICABLE",
         "mobile_suitability": "UNKNOWN"
       },
-      "preview_url": "",
+      "preview_url": "https://ambientcg.com/api/metaimage-list?ratio=1.5&id=Metal049A",
       "score": {
         "total": 47,
         "max": 100,
@@ -201,7 +201,7 @@
         },
         "notes": "Score reflects evidence available at review time; rerun after validation."
       },
-      "thumb": ""
+      "thumb": "thumbs/Metal049A.png"
     },
     {
       "key": "ambientcg:concrete034",
@@ -225,7 +225,7 @@
         "engine_compatibility": "NOT_APPLICABLE",
         "mobile_suitability": "UNKNOWN"
       },
-      "preview_url": "",
+      "preview_url": "https://ambientcg.com/api/metaimage-list?ratio=1.5&id=Concrete034",
       "score": {
         "total": 47,
         "max": 100,
@@ -268,7 +268,7 @@
         },
         "notes": "Score reflects evidence available at review time; rerun after validation."
       },
-      "thumb": ""
+      "thumb": "thumbs/Concrete034.png"
     },
     {
       "key": "ambientcg:diamondplate008c",
@@ -292,7 +292,7 @@
         "engine_compatibility": "NOT_APPLICABLE",
         "mobile_suitability": "UNKNOWN"
       },
-      "preview_url": "",
+      "preview_url": "https://ambientcg.com/api/metaimage-list?ratio=1.5&id=DiamondPlate008C",
       "score": {
         "total": 39,
         "max": 100,
@@ -335,7 +335,7 @@
         },
         "notes": "Score reflects evidence available at review time; rerun after validation."
       },
-      "thumb": ""
+      "thumb": "thumbs/DiamondPlate008C.png"
     },
     {
       "key": "ambientcg:asphalt012",
@@ -359,7 +359,7 @@
         "engine_compatibility": "NOT_APPLICABLE",
         "mobile_suitability": "UNKNOWN"
       },
-      "preview_url": "",
+      "preview_url": "https://ambientcg.com/api/metaimage-list?ratio=1.5&id=Asphalt012",
       "score": {
         "total": 51,
         "max": 100,
@@ -402,7 +402,7 @@
         },
         "notes": "Score reflects evidence available at review time; rerun after validation."
       },
-      "thumb": ""
+      "thumb": "thumbs/Asphalt012.png"
     },
     {
       "key": "polyhaven:power_box_01",

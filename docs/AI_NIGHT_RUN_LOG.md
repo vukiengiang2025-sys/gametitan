@@ -1,0 +1,28 @@
+# AI NIGHT RUN LOG — 2026-11-28
+
+## Cycle 0 — P0 verification
+- `git status` sạch; HEAD `ebe10e2`.
+- CI `46165615766`: cả 2 job success (debug + release packaging).
+- `adb devices`: không có thiết bị → **DEVICE_QA_BLOCKED**.
+- RAM: 3.776 MB tổng, ~1.217 MB available → chỉ chạy tác vụ Python nhẹ; không build Android local.
+
+## Cycle 1 — Asset Processing V3 (code)
+- Thêm `asset_processor/inspect.py`, `optimize.py`, CLI `process_assets.py`.
+- Test mới `test_asset_processor.py` (8 test): 57/57 toàn suite.
+
+## Cycle 2 — Chạy trên asset thật
+- `report game_assets/processed`: 10 GLB, 1 asset vượt budget (`portable_generator_1k`, 26.419 tris).
+- Tối ưu staging `barrel_03`: 573.188 B → 185.240 B (−67,7%), 3 texture 1024→512, geometry hash không đổi.
+
+## Cycle 3 — Asset Intelligence cải thiện
+- Thumbnail ambientCG qua endpoint preview chính thức (`metaimage-list`): catalog 15→19/21 thumbnail, thêm contact sheet `pbr_materials`.
+- Thêm test ngân sách APK (main ≤10 MB, file đơn ≤6 MB, debug-only ≤12 MB): 58/58 test.
+
+## Cycle 4 — Tài liệu + commit + CI
+- `docs/ASSET_PROCESSING_V3.md`, `docs/AI_GAME_PROGRESS.md`, `docs/AI_GAME_ROADMAP.md`, log này.
+- Commit và push; theo dõi CI (kết quả ghi trong `AI_NIGHT_RUN_REPORT.md`).
+
+## Chưa làm (blocked / cần chủ sở hữu)
+- Device QA: không có Redmi 15 5G kết nối ADB.
+- KTX2/ETC2, mesh decimation, LOD: thiếu tool nhẹ / RAM.
+- Skeletal loader: cần thiết kế + gate FPS trên thiết bị.

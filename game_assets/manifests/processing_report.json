@@ -1,0 +1,583 @@
+{
+  "root": "game_assets/processed",
+  "count": 10,
+  "with_issues": 1,
+  "assets": [
+    {
+      "path": "game_assets/processed/environments/Barrel_02_1k.glb",
+      "kind": "glb",
+      "file_bytes": 420564,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "buffer_views": 7,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 2688,
+      "has_uv": true,
+      "max_texture_px": 1024,
+      "texture_reports": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 100819,
+          "status": "OK"
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 74005,
+          "status": "OK"
+        },
+        {
+          "index": 2,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 166615,
+          "status": "OK"
+        }
+      ],
+      "issues": [],
+      "budget": {
+        "triangles_ok": true,
+        "texture_ok": true,
+        "static_single_node": true
+      }
+    },
+    {
+      "path": "game_assets/processed/environments/steel_frame_shelves_01_1k.glb",
+      "kind": "glb",
+      "file_bytes": 1596352,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "buffer_views": 7,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 4348,
+      "has_uv": true,
+      "max_texture_px": 1024,
+      "texture_reports": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 318836,
+          "status": "OK"
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 477882,
+          "status": "OK"
+        },
+        {
+          "index": 2,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 655560,
+          "status": "OK"
+        }
+      ],
+      "issues": [],
+      "budget": {
+        "triangles_ok": true,
+        "texture_ok": true,
+        "static_single_node": true
+      }
+    },
+    {
+      "path": "game_assets/processed/environments/utility_box_02_1k.glb",
+      "kind": "glb",
+      "file_bytes": 2028236,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "buffer_views": 7,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 6268,
+      "has_uv": true,
+      "max_texture_px": 1024,
+      "texture_reports": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 552902,
+          "status": "OK"
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 553096,
+          "status": "OK"
+        },
+        {
+          "index": 2,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 720694,
+          "status": "OK"
+        }
+      ],
+      "issues": [],
+      "budget": {
+        "triangles_ok": true,
+        "texture_ok": true,
+        "static_single_node": true
+      }
+    },
+    {
+      "path": "game_assets/processed/mechs/vanguard_modular_1k.glb",
+      "kind": "glb",
+      "file_bytes": 5663468,
+      "nodes": 22,
+      "meshes": 14,
+      "primitives": 18,
+      "materials": 14,
+      "textures": 7,
+      "images": 7,
+      "buffer_views": 189,
+      "skins": 0,
+      "animations": 10,
+      "triangles": 6384,
+      "has_uv": true,
+      "max_texture_px": 1024,
+      "texture_reports": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 455982,
+          "status": "OK"
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 331693,
+          "status": "OK"
+        },
+        {
+          "index": 2,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 918111,
+          "status": "OK"
+        },
+        {
+          "index": 3,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 1470657,
+          "status": "OK"
+        },
+        {
+          "index": 4,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 553576,
+          "status": "OK"
+        },
+        {
+          "index": 5,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 674568,
+          "status": "OK"
+        },
+        {
+          "index": 6,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 860825,
+          "status": "OK"
+        }
+      ],
+      "issues": [],
+      "budget": {
+        "triangles_ok": true,
+        "texture_ok": true,
+        "static_single_node": false
+      }
+    },
+    {
+      "path": "game_assets/processed/props/Barrel_01_1k.glb",
+      "kind": "glb",
+      "file_bytes": 691964,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "buffer_views": 7,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 2682,
+      "has_uv": true,
+      "max_texture_px": 1024,
+      "texture_reports": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 185578,
+          "status": "OK"
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 179308,
+          "status": "OK"
+        },
+        {
+          "index": 2,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 243594,
+          "status": "OK"
+        }
+      ],
+      "issues": [],
+      "budget": {
+        "triangles_ok": true,
+        "texture_ok": true,
+        "static_single_node": true
+      }
+    },
+    {
+      "path": "game_assets/processed/props/ammo_box_1k.glb",
+      "kind": "glb",
+      "file_bytes": 1469152,
+      "nodes": 5,
+      "meshes": 5,
+      "primitives": 5,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "buffer_views": 23,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 4382,
+      "has_uv": true,
+      "max_texture_px": 1024,
+      "texture_reports": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 266201,
+          "status": "OK"
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 461002,
+          "status": "OK"
+        },
+        {
+          "index": 2,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 583082,
+          "status": "OK"
+        }
+      ],
+      "issues": [],
+      "budget": {
+        "triangles_ok": true,
+        "texture_ok": true,
+        "static_single_node": false
+      }
+    },
+    {
+      "path": "game_assets/processed/props/barrel_03_1k.glb",
+      "kind": "glb",
+      "file_bytes": 573188,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "buffer_views": 7,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 1473,
+      "has_uv": true,
+      "max_texture_px": 1024,
+      "texture_reports": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 126707,
+          "status": "OK"
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 149997,
+          "status": "OK"
+        },
+        {
+          "index": 2,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 249922,
+          "status": "OK"
+        }
+      ],
+      "issues": [],
+      "budget": {
+        "triangles_ok": true,
+        "texture_ok": true,
+        "static_single_node": true
+      }
+    },
+    {
+      "path": "game_assets/processed/props/plastic_crate_02_1k.glb",
+      "kind": "glb",
+      "file_bytes": 1837700,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "buffer_views": 7,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 5840,
+      "has_uv": true,
+      "max_texture_px": 1024,
+      "texture_reports": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 558561,
+          "status": "OK"
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 492862,
+          "status": "OK"
+        },
+        {
+          "index": 2,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 597561,
+          "status": "OK"
+        }
+      ],
+      "issues": [],
+      "budget": {
+        "triangles_ok": true,
+        "texture_ok": true,
+        "static_single_node": true
+      }
+    },
+    {
+      "path": "game_assets/processed/props/portable_generator_1k.glb",
+      "kind": "glb",
+      "file_bytes": 4185568,
+      "nodes": 4,
+      "meshes": 4,
+      "primitives": 5,
+      "materials": 2,
+      "textures": 7,
+      "images": 5,
+      "buffer_views": 25,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 26419,
+      "has_uv": true,
+      "max_texture_px": 1024,
+      "texture_reports": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "L",
+          "bytes": 23119,
+          "status": "OK"
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 818829,
+          "status": "OK"
+        },
+        {
+          "index": 2,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 755079,
+          "status": "OK"
+        },
+        {
+          "index": 3,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 887711,
+          "status": "OK"
+        },
+        {
+          "index": 4,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 755079,
+          "status": "OK"
+        }
+      ],
+      "issues": [
+        "26419 triangles exceed the 15k mobile threshold"
+      ],
+      "budget": {
+        "triangles_ok": false,
+        "texture_ok": true,
+        "static_single_node": false
+      }
+    },
+    {
+      "path": "game_assets/processed/props/utility_box_01_1k.glb",
+      "kind": "glb",
+      "file_bytes": 1976064,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "buffer_views": 7,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 4404,
+      "has_uv": true,
+      "max_texture_px": 1024,
+      "texture_reports": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 557001,
+          "status": "OK"
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 558681,
+          "status": "OK"
+        },
+        {
+          "index": 2,
+          "width": 1024,
+          "height": 1024,
+          "format": "JPEG",
+          "mode": "RGB",
+          "bytes": 716061,
+          "status": "OK"
+        }
+      ],
+      "issues": [],
+      "budget": {
+        "triangles_ok": true,
+        "texture_ok": true,
+        "static_single_node": true
+      }
+    }
+  ]
+}

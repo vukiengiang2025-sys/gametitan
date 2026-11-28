@@ -103,6 +103,15 @@ def merge_sources(manifest_path: Path, state_path: Path) -> list[dict]:
     return sorted(entries.values(), key=lambda entry: (entry["category"], entry["title"].lower()))
 
 
+def ambientcg_preview(asset_id: str) -> str:
+    """Official ambientCG preview endpoint used by the asset page's og:image meta tag."""
+    from urllib.parse import quote
+
+    if not asset_id:
+        return ""
+    return f"https://ambientcg.com/api/metaimage-list?ratio=1.5&id={quote(asset_id)}"
+
+
 def fetch_thumbnail(url: str, destination: Path) -> bool:
     if destination.is_file() and destination.stat().st_size > 0:
         return True
@@ -110,7 +119,7 @@ def fetch_thumbnail(url: str, destination: Path) -> bool:
         return False
     try:
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with urllib.request.urlopen(request, timeout=60) as response:
             data = response.read(THUMB_LIMIT + 1)
         if not data or len(data) > THUMB_LIMIT:
             return False
@@ -129,6 +138,8 @@ def build_catalog(manifest_path: Path, state_path: Path, out_dir: Path, fetch_th
     thumbs_dir = out_dir / "thumbs"
     for entry in entries:
         entry["thumb"] = ""
+        if fetch_thumbs and not entry["preview_url"] and "ambientcg" in entry["provider"].lower():
+            entry["preview_url"] = ambientcg_preview(str(entry["id"]))
         if fetch_thumbs and entry["preview_url"]:
             safe = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in entry["id"])
             target = thumbs_dir / f"{safe}.png"

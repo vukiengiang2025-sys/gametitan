@@ -54,6 +54,18 @@ class PackagingPolicyTest(unittest.TestCase):
         self.assertTrue({"orbitron.ttf", "space_grotesk.ttf", "jetbrains_mono.ttf"}.issubset(fonts))
         self.assertEqual(len([f for f in fonts if f.startswith("be_vietnam_pro_")]), 3)
 
+    def test_release_asset_budget_stays_bounded(self) -> None:
+        main_assets = REPO_ROOT / "app/src/main/assets"
+        files = [path for path in main_assets.rglob("*") if path.is_file()]
+        total = sum(path.stat().st_size for path in files)
+        largest = max(path.stat().st_size for path in files)
+        self.assertLessEqual(total, 10_000_000, f"release assets total {total} bytes")
+        self.assertLess(largest, 6_000_000, "no single release asset should exceed 6 MB")
+        debug_total = sum(
+            path.stat().st_size for path in (REPO_ROOT / "app/src/debug/assets").rglob("*") if path.is_file()
+        )
+        self.assertLessEqual(debug_total, 12_000_000, f"debug-only assets total {debug_total} bytes")
+
     def test_debug_source_set_is_registered_by_gradle_layout(self) -> None:
         self.assertTrue((REPO_ROOT / "app/src/debug/assets").is_dir())
         build_file = (REPO_ROOT / "app/build.gradle.kts").read_text(encoding="utf-8")
