@@ -32,6 +32,7 @@ from harvester import (  # noqa: E402
     infer_format,
     inspect_archive,
 )
+from asset_processor import AssetParseError, inspect_asset  # noqa: E402
 from harvester.adapters import ADAPTERS, provider_status  # noqa: E402
 from harvester.catalog import build_catalog  # noqa: E402
 from harvester.library import write_library_report  # noqa: E402
@@ -135,6 +136,15 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     metadata = dict(candidate.metadata)
     metadata["file_format"] = infer_format(primary["file"])
     metadata["triangle_count"] = candidate.metadata.get("polycount")
+
+    inspection = None
+    if metadata["file_format"] in {"glb", "gltf"}:
+        try:
+            inspection = inspect_asset(Path(primary["file"]))
+            _apply_inspection(metadata, inspection)
+        except (AssetParseError, OSError):
+            inspection = None
+
     assessment = assess_asset(metadata)
     assessment["triangle_count"] = metadata.get("triangle_count") or 0
 
@@ -158,6 +168,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
         "files": files,
         "format": metadata["file_format"],
         "metadata": metadata,
+        "inspection": inspection,
         "specs": assessment,
         "harvested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "status": "INBOX",
@@ -183,6 +194,16 @@ def cmd_report(args: argparse.Namespace) -> int:
     destination.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {destination}")
     return 0
+
+
+def _apply_inspection(metadata: dict, inspection: dict) -> dict:
+    """Fold structural GLB/glTF findings into the harvester classification input."""
+    metadata["node_count"] = inspection.get("nodes")
+    metadata["triangle_count"] = inspection.get("triangles")
+    metadata["material_count"] = inspection.get("materials")
+    metadata["rigged"] = bool(inspection.get("skins") or inspection.get("animations"))
+    metadata["has_uv"] = inspection.get("has_uv")
+    return metadata
 
 
 def _store() -> HarvestStore:
@@ -211,6 +232,21 @@ def cmd_list(args: argparse.Namespace) -> int:
         )
     if not rows:
         print("(no matching assets)")
+    return 0
+
+
+def cmd_inspect_asset(args: argparse.Namespace) -> int:
+    record = _store().find(args.asset_id)
+    if record is None:
+        print(f"not found: {args.asset_id}", file=sys.stderr)
+        return 1
+    path = Path(str(record.get("path", "")))
+    try:
+        report = inspect_asset(path)
+    except (AssetParseError, OSError) as exc:
+        print(f"FAILED: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps({"id": record.get("id"), **report}, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -364,6 +400,10 @@ def main() -> int:
     show = sub.add_parser("show", help="show one harvested asset record")
     show.add_argument("asset_id")
     show.set_defaults(func=cmd_show)
+
+    inspector = sub.add_parser("inspect", help="run the V3 structural inspection on a harvested asset")
+    inspector.add_argument("asset_id")
+    inspector.set_defaults(func=cmd_inspect_asset)
 
     review = sub.add_parser("review", help="mark INBOX asset as REVIEWED")
     review.add_argument("asset_id")

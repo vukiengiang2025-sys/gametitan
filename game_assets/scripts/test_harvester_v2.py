@@ -160,6 +160,20 @@ class LibraryAuditTest(unittest.TestCase):
             self.assertEqual(len(audit["large_files"]), 1)
             self.assertEqual(audit["model_files"], ["models/big.glb"])
 
+    def test_inspection_metadata_merge(self) -> None:
+        from harvest import _apply_inspection
+
+        metadata = {"polycount": 9999}
+        _apply_inspection(metadata, {
+            "nodes": 3, "triangles": 1200, "materials": 2,
+            "skins": [], "animations": [], "has_uv": True,
+        })
+        self.assertEqual(metadata["triangle_count"], 1200)
+        self.assertEqual(metadata["node_count"], 3)
+        self.assertEqual(metadata["material_count"], 2)
+        self.assertFalse(metadata["rigged"])
+        self.assertTrue(metadata["has_uv"])
+
     def test_library_index_counts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
