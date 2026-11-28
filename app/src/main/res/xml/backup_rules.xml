@@ -3,5 +3,5 @@
     <include domain="database" path="titan_last_pilot.db" />
     <include domain="database" path="titan_last_pilot.db-wal" />
     <include domain="database" path="titan_last_pilot.db-shm" />
-    <exclude domain="file" path="diagnostics/" />
+    <!-- Only the Room database files above are backed up; diagnostics/ is never included. -->
 </full-backup-content>
