@@ -52,7 +52,7 @@ class TitanViewModel(application: Application) : AndroidViewModel(application) {
 
     private val database = TitanDatabase.getInstance(application)
     val repository = TitanRepository(database.titanDao())
-    val audioEngine = ProceduralAudioEngine(application.cacheDir).apply { init() }
+    val audioEngine = ProceduralAudioEngine(application.cacheDir, application.assets).apply { init() }
     val simulation = GameSimulation(audioEngine)
 
     private val selectedCustomizeId = MutableStateFlow("mech_vanguard")

@@ -23,7 +23,7 @@
 | 3 | Model Human Pilot | Hình người procedural | Trung bình | Để mở — ưu tiên GLB tĩnh 1 node, ngân sách < 8k tris |
 | 4 | Enemy / Boss model | Procedural 4 lớp + boss | Thấp | Giữ procedural (nhất quán art direction) |
 | 5 | Animation | Animation bằng code (procedural) | Cao | Bị chặn bởi kiến trúc; không thể tích hợp clip GLB |
-| 6 | Âm thanh | Tổng hợp PCM | Trung bình | Bị chặn nguồn: Kenney không truy cập được, Freesound cần API key |
+| 6 | Âm thanh | Tổng hợp PCM + 9 cue OGG CC0 (Stage 4) | Trung bình | **Đã lấp một phần:** shoot/laser/explosion/beep/terminal; các cue còn lại giữ tổng hợp |
 | 7 | VFX / particle | Hạt procedural theo graphics preset | Thấp | Giữ nguyên |
 | 8 | Font tiếng Việt | 3 font OFL thiếu 54–55 glyph | Cao | **Đã lấp:** Be Vietnam Pro (OFL 1.1), phủ 100% glyph kiểm tra |
 | 9 | Icon / HUD | Material Icons + 2 ảnh studio | Thấp | Không cần thay |
@@ -35,7 +35,9 @@
 |---|---|---|
 | Poly Haven API | 200 OK | Dùng cho crate; metadata + license CC0 xác thực |
 | ambientCG | 200 OK | Đã có 4 bộ material từ trước |
-| OpenGameArt | 200 OK | Chưa dùng: cần kiểm tra license từng clip |
+| OpenGameArt | 200 OK | **Đã dùng:** pack 50 CC0 SFX của rubberduck (Stage 4) |
+| Quaternius | 200 OK | Model sci-fi phần lớn có rig — chờ Stage 7 |
+| Poly Pizza | 200 OK nhưng API trả 401 | Cần API key; không dùng |
 | Kenney | 403 / timeout | Không truy cập được từ môi trường này |
 | Freesound | Cần API key | Không dùng (không đăng ký tài khoản) |
 
@@ -50,6 +52,6 @@
 ## 5. Khoảng trống còn lại (roadmap)
 
 - **Ưu tiên 1:** GLB tĩnh cho Human Pilot và 4 lớp Titan dự bị (cùng tiêu chí mục 4).
-- **Ưu tiên 2:** Gói âm thanh CC0 có nguồn tải trực tiếp, kèm loader `SoundPool` và QA thiết bị.
+- **Ưu tiên 2:** ~~Gói âm thanh CC0 có nguồn tải trực tiếp~~ → đã làm Stage 4; còn thiếu ambient loop và footstep.
 - **Ưu tiên 3:** Bind material PBR khi shader có đủ kênh.
 - **Không làm:** thay enemy/boss procedural bằng model ngoài khi chưa có QA hình ảnh.

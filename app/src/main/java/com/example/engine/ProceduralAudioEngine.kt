@@ -1,5 +1,6 @@
 package com.example.engine
 
+import android.content.res.AssetManager
 import android.media.AudioAttributes
 import android.media.SoundPool
 import com.example.domain.model.GameSettings
@@ -39,7 +40,8 @@ enum class SoundCue(
 }
 
 class ProceduralAudioEngine(
-    private val cacheDir: File? = null
+    private val cacheDir: File? = null,
+    private val assetManager: AssetManager? = null
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var soundPool: SoundPool? = null
@@ -53,7 +55,7 @@ class ProceduralAudioEngine(
     fun init() {
         if (initialized) return
         initialized = true
-        val dir = cacheDir ?: return
+        val dir = cacheDir
 
         try {
             val attrs = AudioAttributes.Builder()
@@ -70,8 +72,16 @@ class ProceduralAudioEngine(
             soundPool = pool
 
             scope.launch {
-                val sfxDir = File(dir, "sfx_bank").apply { mkdirs() }
+                val sfxDir = dir?.let { File(it, "sfx_bank").apply { mkdirs() } }
                 for (cue in SoundCue.entries) {
+                    // Prefer the bundled CC0 recording; fall back to the synthesized cue
+                    // when the asset is missing or cannot be opened.
+                    val assetId = loadAssetCue(pool, cue)
+                    if (assetId > 0) {
+                        soundIds[cue] = assetId
+                        continue
+                    }
+                    if (sfxDir == null) continue
                     val wavFile = File(sfxDir, "cue_${cue.name.lowercase()}.wav")
                     if (!wavFile.exists() || wavFile.length() < 128L) {
                         val pcm = synthesizeTone(cue.startFreq, cue.endFreq, cue.durationSec, cue.noiseMix)
@@ -135,6 +145,16 @@ class ProceduralAudioEngine(
         try {
             pool.play(sampleId, leftVol, rightVol, cue.priority, 0, rate)
         } catch (_: Throwable) {
+        }
+    }
+
+    private fun loadAssetCue(pool: SoundPool, cue: SoundCue): Int {
+        val manager = assetManager ?: return -1
+        val path = ASSET_CUES[cue] ?: return -1
+        return try {
+            manager.openFd(path).use { descriptor -> pool.load(descriptor, 1) }
+        } catch (_: Throwable) {
+            -1
         }
     }
 
@@ -208,5 +228,21 @@ class ProceduralAudioEngine(
         soundIds.clear()
         loadedIds.clear()
         scope.cancel()
+    }
+
+    private companion object {
+        // CC0 1.0 recordings from "50 CC0 Sci-Fi SFX" by rubberduck (OpenGameArt).
+        // Cues without an entry keep the synthesized fallback.
+        val ASSET_CUES: Map<SoundCue, String> = mapOf(
+            SoundCue.WEAPON_AUTOCANNON to "sfx/shoot_01.ogg",
+            SoundCue.WEAPON_PLASMA to "sfx/retro_laser_01.ogg",
+            SoundCue.MELEE_IMPACT to "sfx/retro_explosion.ogg",
+            SoundCue.COCKPIT_SEAL to "sfx/terminal_01.ogg",
+            SoundCue.PART_FAILURE to "sfx/beep_03.ogg",
+            SoundCue.PICKUP_CHIME to "sfx/retro_beep_01.ogg",
+            SoundCue.BOSS_ROAR to "sfx/weird_05.ogg",
+            SoundCue.SHIELD_PULSE to "sfx/retro_beep_02.ogg",
+            SoundCue.DISTANT_ARTILLERY to "sfx/explosion_01.ogg"
+        )
     }
 }

@@ -776,6 +776,37 @@
         "app/src/main/assets/scenery/plastic_crate_02_mat0_base.jpg"
       ],
       "runtime_note": "Static single-node CC0 crate replaces the two procedural supply-crate instances at existing scenery slots 0 and 3; uniform runtime scale 3.4. Original GLB stays in the library and is not bundled into the APK. Device QA pending."
+    },
+    {
+      "id": "oga_sci_fi_sfx_pack",
+      "title": "50 CC0 Sci-Fi SFX (9 cues used)",
+      "category": "audio_sfx",
+      "target_role": "gameplay_sfx",
+      "source_library": "OpenGameArt",
+      "source_url": "https://opengameart.org/content/50-cc0-sci-fi-sfx",
+      "download_url": "https://opengameart.org/sites/default/files/sci-fi-sfx.zip",
+      "author": "rubberduck",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/audio/sci-fi-sfx.zip",
+      "file_bytes": 2436465,
+      "sha256": "7824c08e54b5b68d6c70ced9d8fe9e47f86ce19c1d8d47d093e1dc1b579f78ec",
+      "bundled_files": [
+        "app/src/main/assets/sfx/shoot_01.ogg",
+        "app/src/main/assets/sfx/retro_laser_01.ogg",
+        "app/src/main/assets/sfx/retro_explosion.ogg",
+        "app/src/main/assets/sfx/terminal_01.ogg",
+        "app/src/main/assets/sfx/beep_03.ogg",
+        "app/src/main/assets/sfx/retro_beep_01.ogg",
+        "app/src/main/assets/sfx/weird_05.ogg",
+        "app/src/main/assets/sfx/retro_beep_02.ogg",
+        "app/src/main/assets/sfx/explosion_01.ogg"
+      ],
+      "runtime_integration_status": "INTEGRATED_GAMEPLAY_AUDIO_UNQA",
+      "runtime_note": "Nine OGG Vorbis cues loaded through SoundPool from assets; every other SoundCue keeps the synthesized PCM fallback. Device QA pending."
     }
   ],
   "library_version": "Universal Military Sci-Fi Asset Library - V1"

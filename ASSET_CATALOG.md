@@ -34,3 +34,9 @@
 - **Font `Be Vietnam Pro`** (SIL OFL 1.1): `regular`/`medium`/`bold` trong `app/src/main/res/font/`; phủ 100% bộ ký tự tiếng Việt kiểm tra bằng fontTools; dùng cho `titleMedium`, `titleSmall`, `bodyLarge`, `bodyMedium` trong `Type.kt`. License text: `licenses/OFL-1.1-BeVietnamPro.txt`.
 - **Ứng viên bị loại:** `wooden_military_crate` (22.986 tris), `wooden_crate_02` (2 node, packer tĩnh không hỗ trợ), `old_military_crate` (10.476 tris). File nguồn giữ tại `game_assets/raw/crates/_rejected/`, không nằm trong manifest.
 - Chi tiết: `docs/ASSET_GAP_ANALYSIS.md` và `docs/ASSET_IMPORT_REPORT.md`.
+
+## 5. Stage 4 — Âm Thanh CC0 (2026-11-28)
+
+- **`oga_sci_fi_sfx_pack`** (OpenGameArt, tác giả rubberduck, CC0 1.0): 9 cue OGG Vorbis trong `app/src/main/assets/sfx/` — `shoot_01`, `retro_laser_01`, `retro_explosion`, `terminal_01`, `beep_03`, `retro_beep_01`, `weird_05`, `retro_beep_02`, `explosion_01`; tổng 252 KB. Archive gốc: `game_assets/raw/audio/sci-fi-sfx.zip`.
+- Tích hợp qua `ProceduralAudioEngine` (SoundPool) cho vũ khí, va chạm, UI, cảnh báo; `STEP_HEAVY`, `RADIO_STATIC`, `SERVO_HISS` vẫn dùng tổng hợp PCM làm fallback.
+- Kiểm thử: `game_assets/scripts/test_audio_assets.py`. Trạng thái `INTEGRATED_GAMEPLAY_AUDIO_UNQA` — chưa nghe trên thiết bị.

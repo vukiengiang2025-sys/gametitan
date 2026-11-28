@@ -11,5 +11,6 @@ Tuân thủ quy tắc **License and Copyright Safety**:
    - Kenney Space Kit / City Kit (CC0 1.0 Universal, no attribution legally required, credited in `ASSET_CATALOG.md`).
    - Quaternius Modular Sci-Fi / Mech Packs (CC0 1.0 Universal).
    - Poly Haven & ambientCG PBR Textures (CC0 1.0 Universal), including `plastic_crate_02` (Stage 3).
+   - OpenGameArt "50 CC0 Sci-Fi SFX" by rubberduck (`assets/sfx/*.ogg`, Stage 4) — CC0 1.0, không cần attribution.
    - Freesound CC0-only audio clips (verify individual clip license before bundling).
 4. **Prohibited Assets Policy:** Không sử dụng asset bóc tách (ripped), asset thương mại chưa cấp phép hoặc asset không rõ nguồn gốc.

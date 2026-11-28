@@ -76,3 +76,20 @@ File nguồn của 2 ứng viên bị loại được giữ tại `game_assets/r
 1. Build APK trên máy có JDK đầy đủ hoặc qua GitHub Actions.
 2. QA thiết bị: FPS, draw calls, texture upload, scale/hướng của crate tại slot 0/3.
 3. Nếu QA đạt: đổi trạng thái `UNQA` → `VERIFIED`.
+
+## 6. Stage 4 — Âm thanh CC0 (2026-11-28)
+
+| Trường | Giá trị |
+|---|---|
+| Nguồn | https://opengameart.org/content/50-cc0-sci-fi-sfx |
+| Tác giả | rubberduck (2018) |
+| License | CC0 1.0 — thương mại, sửa đổi, nhúng APK |
+| Archive gốc | `game_assets/raw/audio/sci-fi-sfx.zip` — 2.436.465 B, SHA-256 `7824c08e54b5b68d…` |
+| Cue dùng | `shoot_01`, `retro_laser_01`, `retro_explosion`, `terminal_01`, `beep_03`, `retro_beep_01`, `weird_05`, `retro_beep_02`, `explosion_01` |
+| Định dạng | OGG Vorbis, 44,1/48 kHz, stereo; tổng 252 KB trong APK |
+| Tích hợp | `ProceduralAudioEngine`: 9 cue map sang `assets/sfx/*.ogg` qua `SoundPool`; cue không map giữ tổng hợp PCM |
+| Fallback | Nếu asset thiếu/không mở được → tổng hợp như trước |
+| Kiểm thử | `game_assets/scripts/test_audio_assets.py`: mapping ↔ file, header `OggS`, kích thước, license ledger, không có file thừa |
+| Trạng thái | `INTEGRATED_GAMEPLAY_AUDIO_UNQA` — chưa nghe trên thiết bị |
+
+Ghi chú: `STEP_HEAVY`, `RADIO_STATIC`, `SERVO_HISS` chưa có clip phù hợp trong pack nên giữ tổng hợp; ambient loop và footstep để Stage 5.

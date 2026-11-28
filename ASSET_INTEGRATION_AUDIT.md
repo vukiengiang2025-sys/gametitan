@@ -50,3 +50,9 @@ Converter và asset metadata được kiểm tra ngoại tuyến. Chưa chạy A
 | 19 | `plastic_crate_02` — `game_assets/processed/props/plastic_crate_02_1k.glb` | **Gameplay GLES; device QA pending** | CC0 1.0, 5.840 tris, 1 node/1 material; runtime `scenery/plastic_crate_02.mesh` + JPEG 512 thay hai crate procedural tại slot 0/3; fallback procedural còn nguyên; không tăng draw call. GLB gốc không bundle vào APK. |
 
 Bổ sung ngoài renderer: font `Be Vietnam Pro` (OFL 1.1) thay bộ chữ body/title trong Compose vì ba font cũ thiếu 54–55 glyph tiếng Việt. Tổng asset gameplay GLES hiện là 6 mesh (trước Stage 3 là 5). Chưa build APK trong phiên này: JDK trên máy chỉ có JRE, thiếu `javac`; QA thiết bị vẫn thuộc `OPEN-06`.
+
+## Stage 4 — 2026-11-28 (âm thanh)
+
+- 9 cue OGG CC0 (`shoot_01`, `retro_laser_01`, `retro_explosion`, `terminal_01`, `beep_03`, `retro_beep_01`, `weird_05`, `retro_beep_02`, `explosion_01`) được `ProceduralAudioEngine` nạp từ `assets/sfx/` qua `SoundPool`.
+- Cue không có file giữ nguyên tổng hợp PCM; nếu asset lỗi, engine tự quay lại tổng hợp.
+- Tiêu chí "gameplay-integrated": âm thanh được gọi tại sự kiện gameplay qua `play(cue)`, không chỉ nằm trong APK. Kiểm thử tự động: `test_audio_assets.py`. Chưa nghe/đo trên Redmi 15 5G.
