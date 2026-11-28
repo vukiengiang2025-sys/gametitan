@@ -142,5 +142,5 @@ jobs:
             echo "### Release packaging check"
             echo "- Lab-only GLBs (vanguard_modular_1k, portable_generator_1k): excluded"
             echo "- Gameplay models, scenery and SFX: present"
-            stat -c '- Release APK size: %s bytes' app/build/outputs/apk/release/app-release.apk
+            echo "- Release APK size: $(stat -c '%s' app/build/outputs/apk/release/app-release.apk) bytes"
           } >> "$GITHUB_STEP_SUMMARY"
