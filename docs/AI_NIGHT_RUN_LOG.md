@@ -30,3 +30,13 @@
 ## Cycle 5 — Runtime integrity tests
 - Thêm `test_runtime_assets.py`: `TMSH` header/vertex count khớp tam giác GLB nguồn, texture runtime 512² JPEG, renderer tham chiếu đủ 7 mesh.
 - Suite: **61 test**.
+
+## Cycle 6 — Harvester × V3 integration
+- `harvest.py fetch` chạy inspector V3 trên GLB/glTF vừa tải, gộp node/triangle/material/UV/rig thật vào classification và lưu `inspection` trong record.
+- Thêm `harvest.py inspect <id>`; kiểm tra thật trên `polyhaven:barrel_03`: 1.473 tris, 1 node, 3 ảnh, UV có, 0 issue.
+- Suite: 62 test.
+
+## Cycle 7 — CI cuối
+- Run `46166814368`: success cả build debug và release packaging check.
+- Debug artifact 48.405.916 B; release APK 38.475.397 B (đo trong log CI).
+- Báo cáo phiên: `docs/AI_NIGHT_RUN_REPORT.md`.

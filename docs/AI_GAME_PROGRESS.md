@@ -10,14 +10,15 @@
 | Asset Harvester V1 | `2e03108` | Xong, CI xanh |
 | Asset Intelligence V2 | `cdc579d` | Xong, 44 test |
 | Packaging V2.1 (debug/release split) | `91539b8`, `0672e1e`, `ebe10e2` | Xong, CI 2 job xanh; release 38.475.397 B, debug 48.405.918 B |
-| Asset Processing V3 | (commit mới) | Xong code + 8 test; đã chạy trên 10 GLB thật |
-| Catalog: thumbnail ambientCG | (commit mới) | 19/21 asset có thumbnail, 3 contact sheet |
+| Asset Processing V3 | `989607f` | Xong code + 8 test; đã chạy trên 10 GLB thật |
+| Catalog: thumbnail ambientCG | `989607f` | 19/21 asset có thumbnail, 3 contact sheet |
+| Harvester × V3 inspection | `6193b0e` | Record có số liệu cấu trúc thật |
 
 ## Trạng thái test
 
-- Python asset suite: **61 test**, tất cả offline.
+- Python asset suite: **62 test**, tất cả offline.
 - Device QA: **BLOCKED** — `adb devices` không có thiết bị.
-- CI packaging: run `46165615766` success (trước V3).
+- CI packaging: run `46166814368` success sau V3 (debug + release).
 
 ## Vấn đề còn mở
 
