@@ -13,10 +13,11 @@
 | Asset Processing V3 | `989607f` | Xong code + 8 test; đã chạy trên 10 GLB thật |
 | Catalog: thumbnail ambientCG | `989607f` | 19/21 asset có thumbnail, 3 contact sheet |
 | Harvester × V3 inspection | `6193b0e` | Record có số liệu cấu trúc thật |
+| V3.1 spec validation (run 2) | commit mới | buffer/accessor/index/NaN/cycle + warnings |
 
 ## Trạng thái test
 
-- Python asset suite: **62 test**, tất cả offline.
+- Python asset suite: **67 test**, tất cả offline.
 - Device QA: **BLOCKED** — `adb devices` không có thiết bị.
 - CI packaging: run `46166814368` success sau V3 (debug + release).
 

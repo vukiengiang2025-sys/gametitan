@@ -14,6 +14,8 @@
 | UV | `inspect_asset` | phát hiện thiếu `TEXCOORD_0` |
 | Texture | `inspect_asset` | giải mã ảnh nhúng/ngoài, kích thước thực |
 | Reference lỗi | `inspect_asset` | image/texture/material thiếu, ảnh không giải mã được, URI ra ngoài thư mục |
+| Spec validation | `inspect_asset` | bufferView/accessor vượt biên, index vượt vertex count, POSITION NaN/Inf, node cycle, node/mesh thiếu |
+| Cảnh báo tối ưu | `inspect_asset` | image không được texture nào tham chiếu, primitive không phải TRIANGLES |
 | Budget | `inspect_asset` | >8k tris prop, >15k tris mobile, >1024px texture |
 | Tối ưu GLB | `optimize_glb` | resize texture nhúng, rebuild bufferView, giữ nguyên geometry |
 | Tối ưu glTF | `optimize_gltf_dir` | copy + resize texture ngoài, giữ .bin |
@@ -62,5 +64,7 @@ python3 game_assets/scripts/process_assets.py optimize <src.glb> --out <staging/
 
 ## 6. Test
 
-`game_assets/scripts/test_asset_processor.py` — 8 test offline:
-inspect (geometry/texture/budget/UV), GLB lỗi, texture thiếu, resize không đổi geometry, chặn ghi đè nguồn, không re-encode texture nhỏ, optimize glTF thư mục, chặn destination trùng thư mục nguồn.
+`game_assets/scripts/test_asset_processor.py` — 13 test offline:
+inspect (geometry/texture/budget/UV), GLB lỗi, texture thiếu, index vượt biên, POSITION NaN, image không dùng, node cycle, asset sạch, resize không đổi geometry, chặn ghi đè nguồn, không re-encode texture nhỏ, optimize glTF thư mục, chặn destination trùng thư mục nguồn.
+
+Quét lại 10 GLB trong `game_assets/processed`: chỉ `portable_generator_1k` có issue (26.419 tris), không có false positive mới.

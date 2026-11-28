@@ -34,9 +34,13 @@ def _pad(data: bytes, byte: bytes = b"\x00") -> bytes:
     return data + byte * ((4 - len(data) % 4) % 4)
 
 
-def build_glb(path: Path, texture_size: int = 2048) -> Path:
-    positions = struct.pack("<9f", 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0)
-    indices = struct.pack("<3H", 0, 1, 2)
+def build_glb(path: Path, texture_size: int = 2048, indices: tuple[int, int, int] = (0, 1, 2),
+              nan_position: bool = False) -> Path:
+    coords = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+    if nan_position:
+        coords[0] = float("nan")
+    positions = struct.pack("<9f", *coords)
+    indices = struct.pack("<3H", *indices)
     image = _png(texture_size)
     binary = _pad(positions) + _pad(indices) + _pad(image)
     view_pos = {"buffer": 0, "byteOffset": 0, "byteLength": len(positions)}
@@ -102,6 +106,49 @@ class InspectTest(unittest.TestCase):
             report = inspect_asset(gltf)
             self.assertTrue(any("MISSING" in row["status"] for row in report["texture_reports"]))
             self.assertTrue(any("image[0]" in issue for issue in report["issues"]))
+
+
+class SpecValidationTest(unittest.TestCase):
+    def test_out_of_range_index_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = build_glb(Path(tmp) / "bad_index.glb", texture_size=64, indices=(0, 1, 9))
+            report = inspect_asset(path)
+            self.assertTrue(any("exceeds vertex count" in issue for issue in report["issues"]))
+
+    def test_non_finite_positions_are_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = build_glb(Path(tmp) / "nan.glb", texture_size=64, nan_position=True)
+            report = inspect_asset(path)
+            self.assertTrue(any("non-finite" in issue for issue in report["issues"]))
+
+    def test_unused_image_is_a_warning(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            gltf = Path(tmp) / "asset.gltf"
+            gltf.write_text(json.dumps({
+                "asset": {"version": "2.0"},
+                "images": [{"uri": "a.png"}, {"uri": "b.png"}],
+                "textures": [{"source": 0}],
+                "meshes": [],
+            }), encoding="utf-8")
+            report = inspect_asset(gltf)
+            self.assertTrue(any("image[1]" in warning for warning in report["warnings"]))
+
+    def test_node_cycle_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            gltf = Path(tmp) / "cycle.gltf"
+            gltf.write_text(json.dumps({
+                "asset": {"version": "2.0"},
+                "nodes": [{"children": [1]}, {"children": [0]}],
+                "meshes": [],
+            }), encoding="utf-8")
+            report = inspect_asset(gltf)
+            self.assertTrue(any("cycle" in issue for issue in report["issues"]))
+
+    def test_clean_asset_has_no_warnings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = build_glb(Path(tmp) / "clean.glb", texture_size=64)
+            report = inspect_asset(path)
+            self.assertEqual(report["warnings"], [])
 
 
 class OptimizeGlbTest(unittest.TestCase):

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import struct
 from io import BytesIO
 from pathlib import Path
@@ -94,6 +95,24 @@ def _glb_image_bytes(image: dict, document: dict, binary: bytes) -> bytes | None
     return binary[start:start + view["byteLength"]]
 
 
+_COMPONENT_FORMATS = {5120: ("b", 1), 5121: ("B", 1), 5122: ("h", 2), 5123: ("H", 2), 5125: ("I", 4), 5126: ("f", 4)}
+_TYPE_WIDTHS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+
+def _read_accessor_values(document: dict, binary: bytes, accessor_index: int, limit: int = 200_000) -> list[tuple]:
+    accessor = document["accessors"][accessor_index]
+    view = document["bufferViews"][accessor["bufferView"]]
+    fmt, component_size = _COMPONENT_FORMATS[accessor["componentType"]]
+    width = _TYPE_WIDTHS[accessor["type"]]
+    stride = view.get("byteStride", component_size * width)
+    start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+    count = min(int(accessor.get("count", 0)), limit)
+    rows = []
+    for index in range(count):
+        rows.append(struct.unpack_from("<" + fmt * width, binary, start + index * stride))
+    return rows
+
+
 def inspect_asset(path: Path) -> dict[str, Any]:
     asset = load_asset(path)
     document = asset["document"]
@@ -101,6 +120,7 @@ def inspect_asset(path: Path) -> dict[str, Any]:
     base_dir = asset["base_dir"]
     kind = asset["kind"]
     issues: list[str] = []
+    warnings: list[str] = []
 
     accessors = document.get("accessors", [])
     meshes = document.get("meshes", [])
@@ -113,8 +133,8 @@ def inspect_asset(path: Path) -> dict[str, Any]:
     triangles = 0
     primitives = 0
     has_uv = False
-    for mesh in meshes:
-        for primitive in mesh.get("primitives", []):
+    for mesh_index, mesh in enumerate(meshes):
+        for primitive_index, primitive in enumerate(mesh.get("primitives", [])):
             primitives += 1
             attributes = primitive.get("attributes", {})
             if "TEXCOORD_0" in attributes:
@@ -123,6 +143,34 @@ def inspect_asset(path: Path) -> dict[str, Any]:
                 triangles += accessors[primitive["indices"]].get("count", 0) // 3
             elif "POSITION" in attributes and attributes["POSITION"] < len(accessors):
                 triangles += accessors[attributes["POSITION"]].get("count", 0) // 3
+
+            pos_index = attributes.get("POSITION")
+            if binary and pos_index is not None and pos_index < len(accessors):
+                try:
+                    values = _read_accessor_values(document, binary, pos_index)
+                    if any(not math.isfinite(component) for row in values for component in row):
+                        issues.append(f"mesh[{mesh_index}].primitive[{primitive_index}] has non-finite positions")
+                except (struct.error, KeyError, IndexError):
+                    issues.append(f"mesh[{mesh_index}].primitive[{primitive_index}] POSITION data is unreadable")
+
+            index_accessor = primitive.get("indices")
+            if (
+                binary
+                and pos_index is not None
+                and index_accessor is not None
+                and pos_index < len(accessors)
+                and index_accessor < len(accessors)
+            ):
+                try:
+                    indices = [row[0] for row in _read_accessor_values(document, binary, index_accessor)]
+                    vertex_count = int(accessors[pos_index].get("count", 0))
+                    if indices and max(indices) >= vertex_count:
+                        issues.append(
+                            f"mesh[{mesh_index}].primitive[{primitive_index}] index {max(indices)} "
+                            f"exceeds vertex count {vertex_count}"
+                        )
+                except (struct.error, KeyError, IndexError):
+                    issues.append(f"mesh[{mesh_index}].primitive[{primitive_index}] index data is unreadable")
 
     texture_reports = []
     max_texture = 0
@@ -157,6 +205,72 @@ def inspect_asset(path: Path) -> dict[str, Any]:
         if material is not None and material >= len(materials):
             issues.append(f"primitive[{index}] references missing material {material}")
 
+    # --- spec-level validation -------------------------------------------------
+    declared = int((document.get("buffers") or [{}])[0].get("byteLength") or len(binary))
+    for index, view in enumerate(buffer_views):
+        start = view.get("byteOffset", 0)
+        end = start + view.get("byteLength", 0)
+        if end > declared:
+            issues.append(f"bufferView[{index}] exceeds buffer length ({end} > {declared})")
+
+    stride_map = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
+    width_map = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+    for index, accessor in enumerate(accessors):
+        view_index = accessor.get("bufferView")
+        if view_index is None or view_index >= len(buffer_views):
+            if accessor.get("count", 0) > 0:
+                issues.append(f"accessor[{index}] has no valid bufferView")
+            continue
+        component = accessor.get("componentType")
+        width = width_map.get(accessor.get("type", ""), 0)
+        if component not in stride_map or width == 0:
+            issues.append(f"accessor[{index}] has unsupported componentType/type")
+            continue
+        size = stride_map[component] * width
+        view = buffer_views[view_index]
+        stride = view.get("byteStride") or size
+        count = accessor.get("count", 0)
+        needed = accessor.get("byteOffset", 0) + max(count - 1, 0) * stride + size
+        if needed > view.get("byteLength", 0):
+            issues.append(f"accessor[{index}] exceeds its bufferView ({needed} > {view.get('byteLength', 0)})")
+
+    for index, node in enumerate(nodes):
+        for child in node.get("children", []):
+            if child >= len(nodes):
+                issues.append(f"node[{index}] references missing child {child}")
+        if node.get("mesh") is not None and node["mesh"] >= len(meshes):
+            issues.append(f"node[{index}] references missing mesh {node['mesh']}")
+
+    # Node cycles make traversal recursive forever.
+    state = [0] * len(nodes)  # 0 unvisited, 1 in-stack, 2 done
+
+    def visit(node_index: int) -> bool:
+        if state[node_index] == 1:
+            return True
+        if state[node_index] == 2:
+            return False
+        state[node_index] = 1
+        for child in nodes[node_index].get("children", []):
+            if child < len(nodes) and visit(child):
+                return True
+        state[node_index] = 2
+        return False
+
+    if any(visit(index) for index in range(len(nodes)) if state[index] == 0):
+        issues.append("node hierarchy contains a cycle")
+
+    referenced_images = {texture.get("source") for texture in textures}
+    for index in range(len(images)):
+        if index not in referenced_images:
+            warnings.append(f"image[{index}] is not referenced by any texture")
+
+    for mesh_index, mesh in enumerate(meshes):
+        for primitive_index, primitive in enumerate(mesh.get("primitives", [])):
+            if primitive.get("mode", 4) != 4:
+                warnings.append(
+                    f"mesh[{mesh_index}].primitive[{primitive_index}] is not TRIANGLES"
+                )
+
     if triangles > 15_000:
         issues.append(f"{triangles} triangles exceed the 15k mobile threshold")
     elif triangles > PROP_TRI_BUDGET:
@@ -184,6 +298,7 @@ def inspect_asset(path: Path) -> dict[str, Any]:
         "max_texture_px": max_texture,
         "texture_reports": texture_reports,
         "issues": issues,
+        "warnings": warnings,
         "budget": {
             "triangles_ok": triangles <= PROP_TRI_BUDGET,
             "texture_ok": max_texture <= MOBILE_TEX_BUDGET,

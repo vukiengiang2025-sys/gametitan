@@ -40,3 +40,16 @@
 - Run `46166814368`: success cả build debug và release packaging check.
 - Debug artifact 48.405.916 B; release APK 38.475.397 B (đo trong log CI).
 - Báo cáo phiên: `docs/AI_NIGHT_RUN_REPORT.md`.
+
+---
+
+# RUN 2 — 2026-11-28 (tiếp)
+
+## Cycle 1 — P0
+- HEAD `fa9ebe2`, CI `46166999828` success; `adb devices` rỗng → DEVICE_QA_BLOCKED.
+- RAM trống ~2,2 GB.
+
+## Cycle 2 — V3.1 spec validation
+- Thêm kiểm tra: bufferView/accessor vượt biên, index vượt vertex count, POSITION NaN/Inf, node cycle, node/mesh thiếu, image không dùng, primitive không phải TRIANGLES.
+- 5 test mới; suite **67 test**.
+- Quét lại 10 GLB: chỉ `portable_generator_1k` vượt budget; không false positive.
