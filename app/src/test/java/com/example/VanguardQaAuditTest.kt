@@ -24,14 +24,20 @@ import kotlin.math.abs
 
 class VanguardQaAuditTest {
 
-    private fun locateAssetsRoot(): File {
-        val candidates = listOf(File("src/main/assets"), File("app/src/main/assets"))
-        return candidates.firstOrNull { it.exists() }
-            ?: error("Unable to locate app assets folder from working directory")
+    /** VANGUARD is a Lab-only model and lives in the debug source set. */
+    private fun assetFile(relativePath: String): File {
+        val roots = listOf(
+            File("src/main/assets"),
+            File("app/src/main/assets"),
+            File("src/debug/assets"),
+            File("app/src/debug/assets")
+        ).filter { it.exists() }
+        return roots.map { File(it, relativePath) }.firstOrNull { it.exists() }
+            ?: error("Unable to locate asset $relativePath from working directory")
     }
 
     private fun parseVanguardGltf(): Pair<Map<String, Any?>, ByteArray> {
-        val glbFile = File(locateAssetsRoot(), "models/vanguard_modular_1k.glb")
+        val glbFile = assetFile("models/vanguard_modular_1k.glb")
         assertTrue("Missing vanguard_modular_1k.glb", glbFile.exists())
         val bytes = glbFile.readBytes()
         val buf = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)

@@ -410,16 +410,21 @@ class TitanCoreSystemsTest {
         assertEquals(5, models.size)
         assertTrue(models.first().supportsNinePartDamage)
 
-        val assetsRoots = listOf(
+        // Lab-only models live in the debug source set; release APKs exclude them.
+        val assetRoots = listOf(
             java.io.File("src/main/assets"),
-            java.io.File("app/src/main/assets")
-        )
-        val assetsRoot = assetsRoots.firstOrNull { it.exists() }
-            ?: error("Could not locate Android assets directory")
+            java.io.File("app/src/main/assets"),
+            java.io.File("src/debug/assets"),
+            java.io.File("app/src/debug/assets")
+        ).filter { it.exists() }
+        require(assetRoots.isNotEmpty()) { "Could not locate Android assets directory" }
+        fun assetFile(relativePath: String): java.io.File =
+            assetRoots.map { java.io.File(it, relativePath) }.firstOrNull { it.exists() }
+                ?: error("Missing asset: $relativePath")
 
         models.forEach { info ->
             assertEquals("CC0 1.0 Universal", info.license)
-            val glbFile = java.io.File(assetsRoot, info.assetPath)
+            val glbFile = assetFile(info.assetPath)
             assertTrue("Missing GLB file: ${glbFile.path}", glbFile.exists())
             val bytes = glbFile.readBytes()
             assertTrue("GLB too small: ${info.assetPath}", bytes.size > 1024)
@@ -431,7 +436,7 @@ class TitanCoreSystemsTest {
         }
 
         // Parse VANGUARD GLB JSON chunk and verify exact 9-part node hierarchy & 10 animations
-        val vanguardBytes = java.io.File(assetsRoot, "models/vanguard_modular_1k.glb").readBytes()
+        val vanguardBytes = assetFile("models/vanguard_modular_1k.glb").readBytes()
         val vBuf = java.nio.ByteBuffer.wrap(vanguardBytes).order(java.nio.ByteOrder.LITTLE_ENDIAN)
         val jsonLen = vBuf.getInt(12)
         val jsonType = vBuf.getInt(16)

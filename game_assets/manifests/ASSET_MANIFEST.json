@@ -271,7 +271,9 @@
           "depth_z": 0.564
         },
         "bin_chunk_bytes": 4179396
-      }
+      },
+      "apk_build_scope": "debug",
+      "runtime_note": " Lab-only model packaged in the debug source set (app/src/debug/assets/models); excluded from release APK/AAB."
     },
     {
       "id": "abandoned_tank_farm_01",
@@ -512,7 +514,9 @@
         "embedded_image_count": 7,
         "has_normals": true,
         "has_uv0": true
-      }
+      },
+      "apk_build_scope": "debug",
+      "runtime_note": " Lab-only model packaged in the debug source set (app/src/debug/assets/models); excluded from release APK/AAB."
     },
     {
       "id": "Barrel_02",

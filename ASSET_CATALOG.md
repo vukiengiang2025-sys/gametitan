@@ -46,3 +46,11 @@
 - **Harvester:** `game_assets/scripts/harvest.py` + package `harvester/` — adapter Poly Haven/ambientCG/OpenGameArt, license gate GREEN/YELLOW/RED, download có giới hạn dung lượng, resume, SHA-256, kiểm tra archive, chống trùng lặp. Provider bị chặn: Sonniss (EULA cấm AI/ML), Sketchfab/Poly Pizza (cần token/API key), Kenney (không truy cập được), Quaternius (không có API).
 - **`barrel_03`** (Poly Haven CC0 1.0, Serhii Khromov, 1.473 tris, 1 node): lấy qua harvester → pack GLB → chuyển `TMSH`; dùng làm biến thể barrel ở slot 4 cho zone `INDUSTRIAL_YARD` và `MILITARY_BUNKER`, các zone khác vẫn dùng `barrel_01`. Không tăng draw call; fallback procedural giữ nguyên. Trạng thái `INTEGRATED_GAMEPLAY_GLES_UNQA`.
 - Test: `test_harvester.py` (16 test offline) + toàn bộ suite asset (28 test) đạt.
+
+## 7. Production Asset Hygiene (V2.1)
+
+- `vanguard_modular_1k.glb` (5,66 MB) và `portable_generator_1k.glb` (4,19 MB) chỉ còn trong `app/src/debug/assets/models/`; debug APK có đủ, release APK/AAB không đóng gói.
+- Filament Lab trong release chỉ hiển thị các model main (ammo_box, Barrel_01, utility_box_01); trong debug hiển thị đủ 5 nhờ `BuildConfig.DEBUG`.
+- Asset gameplay (scenery `.mesh`, sfx, font) giữ nguyên trong `main`.
+- Không xóa file khỏi Git, không xóa tính năng Lab.
+- Kiểm chứng: job CI `release-packaging-check` build release APK bằng keystore tạm và xác nhận 2 GLB vắng mặt; job debug xác nhận 2 GLB có mặt.

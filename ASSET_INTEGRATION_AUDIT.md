@@ -64,3 +64,7 @@ Bổ sung ngoài renderer: font `Be Vietnam Pro` (OFL 1.1) thay bộ chữ body/
 | 20 | `barrel_03` — `game_assets/processed/props/barrel_03_1k.glb` | **Gameplay GLES (zone variant); device QA pending** | Poly Haven CC0, 1.473 tris, 1 node/1 material; lấy qua `harvest.py` (license GREEN), không tải lại khi chạy lần hai; runtime `scenery/barrel_03.mesh` + JPEG, dùng ở slot 4 cho `INDUSTRIAL_YARD`/`MILITARY_BUNKER`. Không thêm draw call. |
 
 Harvester không tự đưa asset vào gameplay: mọi asset dừng ở `INBOX` cho đến khi được review, pack GLB, convert và gắn vào renderer như trường hợp `barrel_03`.
+
+## V2.1 — Packaging split (2026-11-28)
+
+`vanguard_modular_1k` và `portable_generator` là asset Lab-only, nay chỉ đóng gói trong debug (`app/src/debug/assets/models`). Release APK/AAB không chứa hai file này; 3 model còn lại và toàn bộ asset gameplay (scenery/sfx/font) vẫn nằm trong `main`. Manifest ghi `apk_build_scope: debug`; CI xác minh cả hai biến thể.

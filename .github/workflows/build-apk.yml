@@ -56,6 +56,16 @@ jobs:
       - name: Verify APK output
         run: test -s app/build/outputs/apk/debug/app-debug.apk
 
+      - name: Verify debug APK keeps Lab-only and gameplay assets
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          unzip -l "$APK" | grep -q 'assets/models/vanguard_modular_1k.glb'
+          unzip -l "$APK" | grep -q 'assets/models/portable_generator_1k.glb'
+          unzip -l "$APK" | grep -q 'assets/models/ammo_box_1k.glb'
+          unzip -l "$APK" | grep -q 'assets/scenery/barrel_03.mesh'
+          unzip -l "$APK" | grep -q 'assets/sfx/shoot_01.ogg'
+          echo "Debug APK contains Lab-only models and gameplay assets."
+
       - name: Upload debug APK
         id: upload_apk
         continue-on-error: true
@@ -71,3 +81,66 @@ jobs:
         run: |
           echo 'APK build succeeded, but GitHub did not retain the APK artifact. Check the upload step logs for storage-quota or artifact-path errors.' >> "$GITHUB_STEP_SUMMARY"
           echo '::warning title=APK artifact unavailable::The debug APK was built but could not be retained as a workflow artifact.'
+
+  release-packaging-check:
+    name: Verify release packaging (Lab assets excluded)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36.1 build-tools;36.0.0'
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Generate temporary release keystore
+        run: |
+          keytool -genkeypair -noprompt \
+            -keystore release-verify.jks \
+            -storepass verifypass -keypass verifypass \
+            -alias upload -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Release Verify,O=TITAN,C=US"
+
+      - name: Build release APK
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/release-verify.jks
+          STORE_PASSWORD: verifypass
+          KEY_PASSWORD: verifypass
+        run: gradle --no-daemon --stacktrace :app:assembleRelease
+
+      - name: Verify release APK excludes Lab-only models
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          if unzip -l "$APK" | grep -qE 'assets/models/(vanguard_modular_1k|portable_generator_1k)\.glb'; then
+            echo "Lab-only GLBs must not be packaged in release builds." >&2
+            exit 1
+          fi
+          unzip -l "$APK" | grep -q 'assets/models/ammo_box_1k.glb'
+          unzip -l "$APK" | grep -q 'assets/scenery/barrel_03.mesh'
+          unzip -l "$APK" | grep -q 'assets/sfx/shoot_01.ogg'
+          stat -c 'Release APK: %s bytes' "$APK"
+
+      - name: Summarize packaging split
+        run: |
+          {
+            echo "### Release packaging check"
+            echo "- Lab-only GLBs (vanguard_modular_1k, portable_generator_1k): excluded"
+            echo "- Gameplay models, scenery and SFX: present"
+            stat -c '- Release APK size: %s bytes' app/build/outputs/apk/release/app-release.apk
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -88,6 +88,14 @@ Quy ước thư mục hiện có (giữ nguyên, không di chuyển asset đang 
 
 Toàn bộ suite: **44 test**, không cần mạng.
 
+## 6b. V2.1 — Production packaging split
+
+- 2 GLB Lab-only (`vanguard_modular_1k.glb`, `portable_generator_1k.glb`) chuyển sang `app/src/debug/assets/models/` bằng `git mv`; vẫn nằm trong Git.
+- Debug APK merge `main` + `debug` assets → Lab đủ 5 model. Release APK/AAB chỉ còn 3 model gameplay.
+- `FilamentLabScreen` lọc `debugOnly` theo `BuildConfig.DEBUG` để release không tham chiếu file không tồn tại.
+- Manifest đánh dấu `apk_build_scope: debug` cho 2 record; CI job `release-packaging-check` build release có ký tạm và kiểm tra nội dung APK.
+- Số liệu đo từ cây nguồn: `app/src/main/assets` 8.728.093 B; `app/src/debug/assets` 9.849.036 B. Dung lượng APK thực tế do CI in ra; chưa dùng con số này để tuyên bố giảm 9,85 MB.
+
 ## 7. Giới hạn
 
 - Chưa có thumbnail cho asset không có preview chính thức; chưa render GLB cục bộ (tránh cài công cụ nặng).

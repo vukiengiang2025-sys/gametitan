@@ -17,5 +17,6 @@
 - **PHASE 14 — MATERIAL/VFX NÂNG CAO (Stage 8):** normal/emissive map, ETC2, billboard additive. *(Kế hoạch)*
 - **PHASE 15 — ASSET HARVESTER V1:** CLI + adapter Poly Haven/ambientCG/OpenGameArt, license gate, dedupe, tải an toàn; asset thật đầu tiên `barrel_03` đã tích hợp. *(Hoàn tất — chờ QA thiết bị)*
 - **PHASE 16 — ASSET INTELLIGENCE V2:** visual catalog (thumbnail/contact sheet/HTML), review state machine 8+4 trạng thái, scoring 0–100 có evidence, provider probe, library/APK audit. *(Hoàn tất — 44 test)*
+- **PHASE 17 — PRODUCTION ASSET HYGIENE (V2.1):** tách 2 GLB Lab-only sang `app/src/debug/assets/models`, release không đóng gói; Lab lọc theo `BuildConfig.DEBUG`; CI có job kiểm tra packaging debug/release. *(Hoàn tất — 49 test)*
 
 Chi tiết kỹ thuật và tiêu chí nghiệm thu: `docs/RENDERER_CAPABILITY_AND_ROADMAP.md`.

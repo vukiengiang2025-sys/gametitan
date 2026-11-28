@@ -254,13 +254,21 @@
     ]
   },
   "apk": {
-    "total_bytes": 18576789,
-    "file_count": 29,
+    "total_bytes": 8728093,
+    "file_count": 27,
     "model_files": [
       "models/Barrel_01_1k.glb",
       "models/ammo_box_1k.glb",
+      "models/utility_box_01_1k.glb"
+    ],
+    "large_files": [],
+    "warnings": []
+  },
+  "debug_apk": {
+    "total_bytes": 9849036,
+    "file_count": 2,
+    "model_files": [
       "models/portable_generator_1k.glb",
-      "models/utility_box_01_1k.glb",
       "models/vanguard_modular_1k.glb"
     ],
     "large_files": [

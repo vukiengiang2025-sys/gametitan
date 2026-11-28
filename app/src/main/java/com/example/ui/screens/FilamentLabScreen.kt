@@ -50,6 +50,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.BuildConfig
 import com.example.domain.model.MechCatalog
 import com.example.domain.model.MechPartHealth
 import com.example.domain.model.MechPartType
@@ -87,7 +88,8 @@ fun FilamentLabScreen(
 ) {
     BackHandler(onBack = onBack)
 
-    val models = remember { BundledCc0ModelCatalog.models }
+    // Lab-only GLBs live in app/src/debug/assets/models and are absent from release builds.
+    val models = remember { BundledCc0ModelCatalog.models.filter { !it.debugOnly || BuildConfig.DEBUG } }
     var selectedModelId by rememberSaveable { mutableStateOf(models.first().id) }
     val selectedModel = remember(selectedModelId) {
         models.firstOrNull { it.id == selectedModelId } ?: models.first()

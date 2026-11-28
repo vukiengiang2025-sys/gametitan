@@ -70,10 +70,17 @@ def library_index(manifest_path: Path, state_path: Path) -> dict:
     }
 
 
-def write_library_report(manifest_path: Path, state_path: Path, apk_assets_dir: Path, out_path: Path) -> dict:
+def write_library_report(
+    manifest_path: Path,
+    state_path: Path,
+    apk_assets_dir: Path,
+    out_path: Path,
+    debug_assets_dir: Path | None = None,
+) -> dict:
     payload = {
         "library": library_index(manifest_path, state_path),
         "apk": apk_asset_audit(apk_assets_dir),
+        "debug_apk": apk_asset_audit(debug_assets_dir) if debug_assets_dir else None,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

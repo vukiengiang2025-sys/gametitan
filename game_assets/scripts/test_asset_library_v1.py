@@ -60,7 +60,8 @@ class UniversalAssetLibraryV1Test(unittest.TestCase):
         self.assertFalse(parsed["within_1k_budget"])
 
     def test_03_vanguard_glb_deep_inspection_and_1k_textures(self) -> None:
-        vg_glb = ROOT / "app" / "src" / "main" / "assets" / "models" / "vanguard_modular_1k.glb"
+        # VANGUARD is Lab-only and ships from the debug source set (V2.1 packaging policy).
+        vg_glb = ROOT / "app" / "src" / "debug" / "assets" / "models" / "vanguard_modular_1k.glb"
         deep = inspect_glb_deep(vg_glb)
         self.assertTrue(deep["valid"])
         self.assertEqual(deep["node_count"], 22)
@@ -165,7 +166,7 @@ class UniversalAssetLibraryV1Test(unittest.TestCase):
         self.assertTrue(audit["audit_passed"], f"Audit errors: {audit['errors']}")
         self.assertEqual(audit["errors"], [])
         self.assertEqual(audit["unexpected_duplicates"], [])
-        self.assertEqual(audit["apk_bundled_glb_count"], 5)
+        self.assertEqual(audit["apk_bundled_glb_count"], 3)
 
 
 if __name__ == "__main__":

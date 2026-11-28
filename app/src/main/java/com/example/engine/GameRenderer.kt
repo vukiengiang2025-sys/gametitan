@@ -114,7 +114,8 @@ data class BundledGlbAssetInfo(
     val license: String,
     val triangles: Int,
     val dimensionsText: String,
-    val supportsNinePartDamage: Boolean = false
+    val supportsNinePartDamage: Boolean = false,
+    val debugOnly: Boolean = false
 )
 
 object BundledCc0ModelCatalog {
@@ -127,7 +128,8 @@ object BundledCc0ModelCatalog {
             license = "CC0 1.0 Universal",
             triangles = 6384,
             dimensionsText = "4.31 x 5.95 x 3.73 m",
-            supportsNinePartDamage = true
+            supportsNinePartDamage = true,
+            debugOnly = true
         ),
         BundledGlbAssetInfo(
             id = "ammo_box_1k",
@@ -163,7 +165,8 @@ object BundledCc0ModelCatalog {
             author = "James Ray Cock (Poly Haven)",
             license = "CC0 1.0 Universal",
             triangles = 26419,
-            dimensionsText = "0.82 x 0.59 x 0.56 m"
+            dimensionsText = "0.82 x 0.59 x 0.56 m",
+            debugOnly = true
         )
     )
 }

@@ -288,8 +288,10 @@ def cmd_library(args: argparse.Namespace) -> int:
         ROOT / "game_assets/inbox/harvest_state.json",
         ROOT / "app/src/main/assets",
         out_path,
+        ROOT / "app/src/debug/assets",
     )
-    print(json.dumps({"library": payload["library"]["by_status"], "apk_bytes": payload["apk"]["total_bytes"],
+    print(json.dumps({"library": payload["library"]["by_status"], "release_assets_bytes": payload["apk"]["total_bytes"],
+                      "debug_only_bytes": payload["debug_apk"]["total_bytes"],
                       "large_files": payload["apk"]["large_files"]}, indent=2))
     return 0
 
