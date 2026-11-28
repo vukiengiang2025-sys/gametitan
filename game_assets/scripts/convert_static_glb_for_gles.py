@@ -185,6 +185,7 @@ def main() -> None:
         ("props/Barrel_01_1k.glb", "barrel_01"),
         ("props/utility_box_01_1k.glb", "utility_box_01"),
         ("props/plastic_crate_02_1k.glb", "plastic_crate_02"),
+        ("props/barrel_03_1k.glb", "barrel_03"),
     )
     for relative_path, stem in assets:
         result = convert(args.source_dir / relative_path, args.output_dir, stem)

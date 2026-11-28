@@ -19,6 +19,7 @@ Policy: **Strict CC0 1.0 Universal** for all external 3D models, HDRIs, and PBR 
 | `DiamondPlate008C` | pbr_material | [ambientCG](https://ambientcg.com/view?id=DiamondPlate008C) | Lennart Demes (ambientCG) | [CC0 1.0](https://docs.ambientcg.com/license/) | No | `1e0e3f7fa2350fdb...` |
 | `vanguard_modular_1k` | mech_modular_rigged | [TITAN Modular Mech Factory (Poly Haven + ambientCG CC0 Composite)](https://polyhaven.com/a/modular_industrial_pipes_01) | Jorge Camacho (Poly Haven), Lennart Demes (ambientCG), TITAN Studio Factory | [CC0 1.0](https://polyhaven.com/license) | No | `cf5f2e608b399861...` |
 | `plastic_crate_02` | prop | [Poly Haven](https://polyhaven.com/a/plastic_crate_02) | Fabi_G | [CC0 1.0](https://polyhaven.com/license) | No | `0cbc8be3cca95894...` |
+| `barrel_03` | prop | [Poly Haven](https://polyhaven.com/a/barrel_03) | Serhii Khromov | [CC0 1.0](https://polyhaven.com/license) | No | `ac47c9c9a377d591...` |
 | `oga_sci_fi_sfx_pack` | audio_sfx | [OpenGameArt](https://opengameart.org/content/50-cc0-sci-fi-sfx) | rubberduck | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | No | `7824c08e54b5b68d...` |
 | `be_vietnam_pro` | font | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/bevietnampro) | The Be Vietnam Pro Project Authors | [SIL OFL 1.1](https://openfontlicense.org) | No | `cd1ef6e9d7db28ad...` |
 | `Barrel_02` | environment_prop | [Poly Haven](https://polyhaven.com/a/Barrel_02) | Jorge Camacho | [CC0 1.0](https://polyhaven.com/license) | No | `0af4d654fac09a20...` |

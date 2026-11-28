@@ -15,5 +15,6 @@
 - **PHASE 12 — STATIC WEAPON ATTACHMENT (Stage 6):** gắn mesh vũ khí tĩnh vào mech qua slot, dùng pipeline `TMSH`. *(Kế hoạch)*
 - **PHASE 13 — SKELETAL LOADER (Stage 7):** đọc GLB có skin, CPU skinning tối thiểu, gate FPS trên Redmi 15 5G. *(Kế hoạch — rủi ro cao nhất)*
 - **PHASE 14 — MATERIAL/VFX NÂNG CAO (Stage 8):** normal/emissive map, ETC2, billboard additive. *(Kế hoạch)*
+- **PHASE 15 — ASSET HARVESTER V1:** CLI + adapter Poly Haven/ambientCG/OpenGameArt, license gate, dedupe, tải an toàn; asset thật đầu tiên `barrel_03` đã tích hợp. *(Hoàn tất — chờ QA thiết bị)*
 
 Chi tiết kỹ thuật và tiêu chí nghiệm thu: `docs/RENDERER_CAPABILITY_AND_ROADMAP.md`.

@@ -26,6 +26,7 @@ class StaticGlbGlesConverterTest(unittest.TestCase):
             "props/Barrel_01_1k.glb": ("barrel_01", 2682),
             "props/utility_box_01_1k.glb": ("utility_box_01", 4404),
             "props/plastic_crate_02_1k.glb": ("plastic_crate_02", 5840),
+            "props/barrel_03_1k.glb": ("barrel_03", 1473),
         }
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp)

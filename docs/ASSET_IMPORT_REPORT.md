@@ -93,3 +93,21 @@ File nguồn của 2 ứng viên bị loại được giữ tại `game_assets/r
 | Trạng thái | `INTEGRATED_GAMEPLAY_AUDIO_UNQA` — chưa nghe trên thiết bị |
 
 Ghi chú: `STEP_HEAVY`, `RADIO_STATIC`, `SERVO_HISS` chưa có clip phù hợp trong pack nên giữ tổng hợp; ambient loop và footstep để Stage 5.
+
+## 7. Harvester V1 + `barrel_03` (2026-11-28)
+
+| Trường | Giá trị |
+|---|---|
+| Công cụ | `game_assets/scripts/harvest.py` (adapter Poly Haven, ambientCG, OpenGameArt) |
+| Nguồn | https://polyhaven.com/a/barrel_03 — Poly Haven CC0 1.0 |
+| Tác giả | Serhii Khromov |
+| License gate | GREEN (CC0) — không cần attribution |
+| Tải | 5 file (gltf, bin, 3 texture), 588 KB, tải 1 lần; lần 2 trả `ALREADY_HARVESTED` |
+| GLB | `game_assets/processed/props/barrel_03_1k.glb` — 573.188 B, SHA-256 `ac47c9c9a377d591…` |
+| Hình học | 1.473 tam giác, 1 node, 1 material; 0,634 × 0,931 × 0,639 m |
+| Runtime | `scenery/barrel_03.mesh` (212.124 B) + JPEG 512² (47.477 B) |
+| Tích hợp | Slot 4 trong `drawBattlefieldDressing`: zone `INDUSTRIAL_YARD`/`MILITARY_BUNKER` dùng `barrel_03`, zone khác dùng `barrel_01`; fallback procedural giữ nguyên |
+| Trạng thái | `INTEGRATED_GAMEPLAY_GLES_UNQA` |
+| Test | `test_harvester.py` 16 test + converter test cập nhật 8 asset; suite 28 test đạt |
+
+Harvester đã chạy thật với 3 API/website chính thức; chưa có asset nào vượt license gate ngoài CC0.

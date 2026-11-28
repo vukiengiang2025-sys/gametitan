@@ -40,3 +40,9 @@
 - **`oga_sci_fi_sfx_pack`** (OpenGameArt, tác giả rubberduck, CC0 1.0): 9 cue OGG Vorbis trong `app/src/main/assets/sfx/` — `shoot_01`, `retro_laser_01`, `retro_explosion`, `terminal_01`, `beep_03`, `retro_beep_01`, `weird_05`, `retro_beep_02`, `explosion_01`; tổng 252 KB. Archive gốc: `game_assets/raw/audio/sci-fi-sfx.zip`.
 - Tích hợp qua `ProceduralAudioEngine` (SoundPool) cho vũ khí, va chạm, UI, cảnh báo; `STEP_HEAVY`, `RADIO_STATIC`, `SERVO_HISS` vẫn dùng tổng hợp PCM làm fallback.
 - Kiểm thử: `game_assets/scripts/test_audio_assets.py`. Trạng thái `INTEGRATED_GAMEPLAY_AUDIO_UNQA` — chưa nghe trên thiết bị.
+
+## 6. Harvester V1 + `barrel_03` (2026-11-28)
+
+- **Harvester:** `game_assets/scripts/harvest.py` + package `harvester/` — adapter Poly Haven/ambientCG/OpenGameArt, license gate GREEN/YELLOW/RED, download có giới hạn dung lượng, resume, SHA-256, kiểm tra archive, chống trùng lặp. Provider bị chặn: Sonniss (EULA cấm AI/ML), Sketchfab/Poly Pizza (cần token/API key), Kenney (không truy cập được), Quaternius (không có API).
+- **`barrel_03`** (Poly Haven CC0 1.0, Serhii Khromov, 1.473 tris, 1 node): lấy qua harvester → pack GLB → chuyển `TMSH`; dùng làm biến thể barrel ở slot 4 cho zone `INDUSTRIAL_YARD` và `MILITARY_BUNKER`, các zone khác vẫn dùng `barrel_01`. Không tăng draw call; fallback procedural giữ nguyên. Trạng thái `INTEGRATED_GAMEPLAY_GLES_UNQA`.
+- Test: `test_harvester.py` (16 test offline) + toàn bộ suite asset (28 test) đạt.

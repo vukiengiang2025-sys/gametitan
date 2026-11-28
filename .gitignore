@@ -18,3 +18,4 @@ local.properties
 debug.keystore
 __pycache__/
 game_assets/raw/crates/_rejected/
+game_assets/inbox/

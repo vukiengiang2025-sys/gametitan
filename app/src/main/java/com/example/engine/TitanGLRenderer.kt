@@ -95,12 +95,14 @@ class TitanGLRenderer(
     private var fieldGeneratorMesh: GpuMesh? = null
     private var importedBarrelMesh: GpuMesh? = null
     private var importedBarrel01Mesh: GpuMesh? = null
+    private var importedBarrel03Mesh: GpuMesh? = null
     private var importedUtilityBoxMesh: GpuMesh? = null
     private var importedUtilityBox01Mesh: GpuMesh? = null
     private var importedShelvesMesh: GpuMesh? = null
     private var importedCrateMesh: GpuMesh? = null
     private var importedBarrelTexture = 0
     private var importedBarrel01Texture = 0
+    private var importedBarrel03Texture = 0
     private var importedUtilityBoxTexture = 0
     private var importedUtilityBox01Texture = 0
     private var importedShelvesTexture = 0
@@ -228,12 +230,14 @@ class TitanGLRenderer(
 
         importedBarrelMesh = loadPackedMesh("scenery/barrel_02.mesh")
         importedBarrel01Mesh = loadPackedMesh("scenery/barrel_01.mesh")
+        importedBarrel03Mesh = loadPackedMesh("scenery/barrel_03.mesh")
         importedUtilityBoxMesh = loadPackedMesh("scenery/utility_box_02.mesh")
         importedUtilityBox01Mesh = loadPackedMesh("scenery/utility_box_01.mesh")
         importedShelvesMesh = loadPackedMesh("scenery/steel_frame_shelves_01.mesh")
         importedCrateMesh = loadPackedMesh("scenery/plastic_crate_02.mesh")
         importedBarrelTexture = loadBaseColorTexture("scenery/barrel_02_mat0_base.jpg")
         importedBarrel01Texture = loadBaseColorTexture("scenery/barrel_01_mat0_base.jpg")
+        importedBarrel03Texture = loadBaseColorTexture("scenery/barrel_03_mat0_base.jpg")
         importedUtilityBoxTexture = loadBaseColorTexture("scenery/utility_box_02_mat0_base.jpg")
         importedUtilityBox01Texture = loadBaseColorTexture("scenery/utility_box_01_mat0_base.jpg")
         importedShelvesTexture = loadBaseColorTexture("scenery/steel_frame_shelves_01_mat0_base.jpg")
@@ -641,9 +645,18 @@ class TitanGLRenderer(
                     }
                 }
                 1, 4 -> {
-                    val isBarrel02 = i == 1
-                    val mesh = if (isBarrel02) importedBarrelMesh else importedBarrel01Mesh
-                    val texture = if (isBarrel02) importedBarrelTexture else importedBarrel01Texture
+                    val useBarrel03 = i == 4 &&
+                        (zone == DistrictZone.INDUSTRIAL_YARD || zone == DistrictZone.MILITARY_BUNKER)
+                    val mesh = when {
+                        i == 1 -> importedBarrelMesh
+                        useBarrel03 -> importedBarrel03Mesh
+                        else -> importedBarrel01Mesh
+                    }
+                    val texture = when {
+                        i == 1 -> importedBarrelTexture
+                        useBarrel03 -> importedBarrel03Texture
+                        else -> importedBarrel01Texture
+                    }
                     if (mesh != null && texture > 0) {
                         drawMesh(mesh, pos[0], 0f, pos[2], 0.25f, 1.45f, 1.15f, 1.45f,
                             tintR, tintG, tintB, textureId = texture)

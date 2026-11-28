@@ -56,3 +56,11 @@ Bổ sung ngoài renderer: font `Be Vietnam Pro` (OFL 1.1) thay bộ chữ body/
 - 9 cue OGG CC0 (`shoot_01`, `retro_laser_01`, `retro_explosion`, `terminal_01`, `beep_03`, `retro_beep_01`, `weird_05`, `retro_beep_02`, `explosion_01`) được `ProceduralAudioEngine` nạp từ `assets/sfx/` qua `SoundPool`.
 - Cue không có file giữ nguyên tổng hợp PCM; nếu asset lỗi, engine tự quay lại tổng hợp.
 - Tiêu chí "gameplay-integrated": âm thanh được gọi tại sự kiện gameplay qua `play(cue)`, không chỉ nằm trong APK. Kiểm thử tự động: `test_audio_assets.py`. Chưa nghe/đo trên Redmi 15 5G.
+
+## Harvester V1 — 2026-11-28
+
+| # | Asset | Trạng thái | Bằng chứng |
+|---:|---|---|---|
+| 20 | `barrel_03` — `game_assets/processed/props/barrel_03_1k.glb` | **Gameplay GLES (zone variant); device QA pending** | Poly Haven CC0, 1.473 tris, 1 node/1 material; lấy qua `harvest.py` (license GREEN), không tải lại khi chạy lần hai; runtime `scenery/barrel_03.mesh` + JPEG, dùng ở slot 4 cho `INDUSTRIAL_YARD`/`MILITARY_BUNKER`. Không thêm draw call. |
+
+Harvester không tự đưa asset vào gameplay: mọi asset dừng ở `INBOX` cho đến khi được review, pack GLB, convert và gắn vào renderer như trường hợp `barrel_03`.

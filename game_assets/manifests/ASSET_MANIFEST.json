@@ -807,6 +807,71 @@
       ],
       "runtime_integration_status": "INTEGRATED_GAMEPLAY_AUDIO_UNQA",
       "runtime_note": "Nine OGG Vorbis cues loaded through SoundPool from assets; every other SoundCue keeps the synthesized PCM fallback. Device QA pending."
+    },
+    {
+      "id": "barrel_03",
+      "title": "Barrel 03",
+      "category": "prop",
+      "target_role": "prop_explosive_barrel_variant",
+      "source_library": "Poly Haven",
+      "source_url": "https://polyhaven.com/a/barrel_03",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/barrel_03/barrel_03_1k.gltf",
+      "author": "Serhii Khromov",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "license_url": "https://polyhaven.com/license",
+      "commercial_use": true,
+      "attribution_required": false,
+      "modification_allowed": true,
+      "raw_path": "game_assets/raw/props/barrel_03/barrel_03.gltf",
+      "processed_glb_path": "game_assets/processed/props/barrel_03_1k.glb",
+      "validation": {
+        "valid": true,
+        "glb_version": 2,
+        "file_bytes": 573188,
+        "sha256": "ac47c9c9a377d5911c739338bef0cc8cdd325975a739668cecc21bf78029863b",
+        "mesh_count": 1,
+        "node_count": 1,
+        "node_names": [
+          "barrel_03"
+        ],
+        "vertex_count": 1126,
+        "triangle_count": 1473,
+        "has_normals": true,
+        "has_uv0": true,
+        "material_count": 1,
+        "embedded_image_count": 3,
+        "embedded_mime_types": [
+          "image/jpeg"
+        ],
+        "bounds_min_m": [
+          -0.317,
+          -0.0,
+          -0.3193
+        ],
+        "bounds_max_m": [
+          0.317,
+          0.9305,
+          0.3193
+        ],
+        "dimensions_m": {
+          "width_x": 0.6339,
+          "height_y": 0.9305,
+          "depth_z": 0.6386
+        },
+        "bin_chunk_bytes": 571504
+      },
+      "runtime_integration_status": "INTEGRATED_GAMEPLAY_GLES_UNQA",
+      "runtime_derivatives": [
+        "app/src/main/assets/scenery/barrel_03.mesh",
+        "app/src/main/assets/scenery/barrel_03_mat0_base.jpg"
+      ],
+      "runtime_note": "Harvested by game_assets/scripts/harvest.py (License GREEN), packed and converted offline. Used as the slot-4 barrel variant in INDUSTRIAL_YARD and MILITARY_BUNKER zones; barrel_01 remains the variant elsewhere. No extra draw calls. Device QA pending.",
+      "harvest": {
+        "pipeline": "game_assets/scripts/harvest.py",
+        "provider": "polyhaven",
+        "identity": "polyhaven:barrel_03",
+        "license_level": "GREEN"
+      }
     }
   ],
   "library_version": "Universal Military Sci-Fi Asset Library - V1"
