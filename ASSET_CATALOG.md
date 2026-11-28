@@ -27,3 +27,10 @@
 ## 3. Chính Sách Loại Trừ Nguồn Không Thuần CC0
 - **Từ chối:** Quaternius các gói áp dụng **Quaternius Attribution License (QAL)**, **Adobe Mixamo** (không phải CC0 1.0), và mọi mô hình Sketchfab không gắn nhãn **CC0 1.0 Public Domain** xác thực.
 - **Tài nguyên cần bổ sung giai đoạn tiếp theo (chỉ mở rộng sau khi QA Redmi 15 5G đạt chuẩn):** GLB riêng cho `Phantom` / `Artillery` / `Berserker` / `Guardian`, mô hình Human Pilot CC0 chuẩn, và gói âm thanh `.ogg` CC0 (Freesound CC0 / Kenney Audio).
+
+## 4. Stage 3 — Bổ Sung 2026-11-28
+
+- **`plastic_crate_02`** (Poly Haven CC0 1.0 — 5.840 tris, 1 node, 1 material): runtime `scenery/plastic_crate_02.mesh` (840.972 B) + JPEG 512×512 thay hai crate procedural tại scenery slot 0 và 3; scale runtime 3,4×; fallback `supplyCrateMesh` giữ nguyên; trạng thái `INTEGRATED_GAMEPLAY_GLES_UNQA`.
+- **Font `Be Vietnam Pro`** (SIL OFL 1.1): `regular`/`medium`/`bold` trong `app/src/main/res/font/`; phủ 100% bộ ký tự tiếng Việt kiểm tra bằng fontTools; dùng cho `titleMedium`, `titleSmall`, `bodyLarge`, `bodyMedium` trong `Type.kt`. License text: `licenses/OFL-1.1-BeVietnamPro.txt`.
+- **Ứng viên bị loại:** `wooden_military_crate` (22.986 tris), `wooden_crate_02` (2 node, packer tĩnh không hỗ trợ), `old_military_crate` (10.476 tris). File nguồn giữ tại `game_assets/raw/crates/_rejected/`, không nằm trong manifest.
+- Chi tiết: `docs/ASSET_GAP_ANALYSIS.md` và `docs/ASSET_IMPORT_REPORT.md`.

@@ -1,0 +1,49 @@
+{
+  "stage": "stage3_crate_imports",
+  "generated_at": "2026-11-28T14:27:32+00:00",
+  "license_policy": "CC0 1.0 only",
+  "assets": [
+    {
+      "asset_id": "plastic_crate_02",
+      "title": "Plastic Crate 02",
+      "type": "3d_static_prop",
+      "target_role": "prop_supply_crate",
+      "author": "Fabi_G",
+      "source_url": "https://polyhaven.com/a/plastic_crate_02",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/plastic_crate_02/plastic_crate_02_1k.gltf",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://polyhaven.com/license",
+      "downloaded_at": "2026-11-28T14:27:32+00:00",
+      "attribution_required": false,
+      "modifications": "glTF 2.0 packed into GLB; no geometry edits",
+      "raw_path": "game_assets/raw/crates/plastic_crate_02/plastic_crate_02_1k.gltf",
+      "processed_glb_path": "game_assets/processed/props/plastic_crate_02_1k.glb",
+      "file_bytes": 1837700,
+      "sha256": "0cbc8be3cca9589411a08c937d204b6fb7dbc13828b7f2338553bf906c2033b0",
+      "triangle_count": 5840,
+      "vertex_count": 4744,
+      "material_count": 1,
+      "embedded_image_count": 3,
+      "dimensions_m": {
+        "width_x": 0.5055,
+        "height_y": 0.2541,
+        "depth_z": 0.4055
+      },
+      "integration_status": "STAGED"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "asset_id": "wooden_military_crate",
+      "reason": "22986 triangles > 8000 budget"
+    },
+    {
+      "asset_id": "wooden_crate_02",
+      "reason": "multi-node GLB, static packer requires a single root"
+    },
+    {
+      "asset_id": "old_military_crate",
+      "reason": "10476 triangles > 8000 budget"
+    }
+  ]
+}

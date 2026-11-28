@@ -16,3 +16,5 @@
 local.properties
 .env
 debug.keystore
+__pycache__/
+game_assets/raw/crates/_rejected/

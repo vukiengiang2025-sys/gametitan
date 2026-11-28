@@ -42,3 +42,11 @@ Chỉ tính asset là gameplay-integrated khi `TitanGLRenderer` GLES tải runti
 Converter và asset metadata được kiểm tra ngoại tuyến. Chưa chạy Android build, emulator hoặc thiết bị thật trong phiên này (không có Gradle wrapper/Android SDK/ADB trong môi trường). Shader compile, culling/scale trên màn hình, GL errors, texture upload/memory, FPS, nhiệt độ và trải nghiệm trên Redmi 15 5G vẫn thuộc QA gate hiện hành `OPEN-06`; chưa đánh dấu device verified.
 
 `text5.txt` là định hướng và nguồn gợi ý, không phải danh sách tất cả asset đã tải/được cấp phép/bắt buộc phải dùng. Phân loại trên chỉ áp dụng cho 18 record trong manifest; asset chưa tải hoặc nguồn chưa được xác thực không được tính là asset đã tích hợp.
+
+## Stage 3 — 2026-11-28
+
+| # | Asset / vị trí nguồn | Trạng thái gameplay hiện tại | Bằng chứng / lý do |
+|---:|---|---|---|
+| 19 | `plastic_crate_02` — `game_assets/processed/props/plastic_crate_02_1k.glb` | **Gameplay GLES; device QA pending** | CC0 1.0, 5.840 tris, 1 node/1 material; runtime `scenery/plastic_crate_02.mesh` + JPEG 512 thay hai crate procedural tại slot 0/3; fallback procedural còn nguyên; không tăng draw call. GLB gốc không bundle vào APK. |
+
+Bổ sung ngoài renderer: font `Be Vietnam Pro` (OFL 1.1) thay bộ chữ body/title trong Compose vì ba font cũ thiếu 54–55 glyph tiếng Việt. Tổng asset gameplay GLES hiện là 6 mesh (trước Stage 3 là 5). Chưa build APK trong phiên này: JDK trên máy chỉ có JRE, thiếu `javac`; QA thiết bị vẫn thuộc `OPEN-06`.

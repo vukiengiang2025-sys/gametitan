@@ -98,11 +98,13 @@ class TitanGLRenderer(
     private var importedUtilityBoxMesh: GpuMesh? = null
     private var importedUtilityBox01Mesh: GpuMesh? = null
     private var importedShelvesMesh: GpuMesh? = null
+    private var importedCrateMesh: GpuMesh? = null
     private var importedBarrelTexture = 0
     private var importedBarrel01Texture = 0
     private var importedUtilityBoxTexture = 0
     private var importedUtilityBox01Texture = 0
     private var importedShelvesTexture = 0
+    private var importedCrateTexture = 0
     // Non-collidable scenery instances; positions stay away from the combat lane.
     private val environmentPropPositions = arrayOf(
         floatArrayOf(-27f, 0f, -19f), floatArrayOf(27f, 0f, -19f),
@@ -229,11 +231,13 @@ class TitanGLRenderer(
         importedUtilityBoxMesh = loadPackedMesh("scenery/utility_box_02.mesh")
         importedUtilityBox01Mesh = loadPackedMesh("scenery/utility_box_01.mesh")
         importedShelvesMesh = loadPackedMesh("scenery/steel_frame_shelves_01.mesh")
+        importedCrateMesh = loadPackedMesh("scenery/plastic_crate_02.mesh")
         importedBarrelTexture = loadBaseColorTexture("scenery/barrel_02_mat0_base.jpg")
         importedBarrel01Texture = loadBaseColorTexture("scenery/barrel_01_mat0_base.jpg")
         importedUtilityBoxTexture = loadBaseColorTexture("scenery/utility_box_02_mat0_base.jpg")
         importedUtilityBox01Texture = loadBaseColorTexture("scenery/utility_box_01_mat0_base.jpg")
         importedShelvesTexture = loadBaseColorTexture("scenery/steel_frame_shelves_01_mat0_base.jpg")
+        importedCrateTexture = loadBaseColorTexture("scenery/plastic_crate_02_mat0_base.jpg")
 
         enemyScoutMesh = uploadMesh(
             ProceduralMeshBuilder.combine(
@@ -627,7 +631,15 @@ class TitanGLRenderer(
             val pos = environmentPropPositions[i]
             if (hypot(pos[0] - targetX, pos[2] - targetZ) > maxCullDist) continue
             when (i) {
-                0, 3 -> supplyCrateMesh?.let { drawMesh(it, pos[0], 0.78f, pos[2], 0.15f, 1f, 1f, 1f) }
+                0, 3 -> {
+                    val mesh = importedCrateMesh
+                    if (mesh != null && importedCrateTexture > 0) {
+                        drawMesh(mesh, pos[0], 0f, pos[2], if (i == 0) 0.15f else -0.35f,
+                            3.4f, 3.4f, 3.4f, tintR, tintG, tintB, textureId = importedCrateTexture)
+                    } else supplyCrateMesh?.let {
+                        drawMesh(it, pos[0], 0.78f, pos[2], 0.15f, 1f, 1f, 1f)
+                    }
+                }
                 1, 4 -> {
                     val isBarrel02 = i == 1
                     val mesh = if (isBarrel02) importedBarrelMesh else importedBarrel01Mesh
